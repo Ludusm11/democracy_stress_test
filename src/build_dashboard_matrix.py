@@ -25,17 +25,19 @@ for o in outcomes:
     if o["id"] in EB105:
         o["fr"], o["fr_year"] = round(float(EB105[o["id"]]), 1), 2026
 G = {"robust": "r", "probable": "p", "suggestive": "s", "none": "n"}
+# lenient standard: the earlier Benjamini-Hochberg q (before the placebo calibration)
+R["grade_len"] = np.where((R.q_bh <= 0.10) & R.stable & ~R.timing_ambiguous & (R.loo_share >= 0.9), "robust", np.where(R.q_bh <= 0.10, "probable", np.where(R.p < 0.10, "suggestive", "none")))
 cells = []
 for r in R.itertuples():
     cells.append({"i": r.input, "o": r.outcome, "n": int(r.n), "c": int(r.countries), "sx": round(r.sd_x, 3), "sy": round(r.sd_y, 3),
                   "b": round(r.beta_sd, 4), "lo": round(r.lo_sd, 4), "hi": round(r.hi_sd, 4), "s": round(r.std_beta, 3), "p": round(r.p, 4), "q": round(r.q, 4),
-                  "g": G[r.grade], "st": bool(r.stable), "tm": bool(r.timing_ambiguous), "ind": bool(r.independent), "loo": None if pd.isna(r.loo_share) else round(r.loo_share, 2),
+                  "g": G[r.grade], "gl": G[r.grade_len], "ql": round(r.q_bh, 4), "st": bool(r.stable), "tm": bool(r.timing_ambiguous), "ind": bool(r.independent), "loo": None if pd.isna(r.loo_share) else round(r.loo_share, 2),
                   "be": None if pd.isna(r.beta_early_sd) else round(r.beta_early_sd, 3), "bl": None if pd.isna(r.beta_late_sd) else round(r.beta_late_sd, 3)})
 inputs = []
 for k, g in R.groupby("input"):
     t = g.iloc[0]; inputs.append({"id": k, "label": t.input_label, "group": t.input_group, "unit": t.input_unit})
 cal = pd.read_csv(OUT / "matrix_calibration.csv"); weak_fdr = float(cal[cal.p_threshold <= 0.10].fdr.iloc[-1])
-D = {"meta": {"built": "2026-11-27", "families": FAMILY, "cells": len(cells), "tests": int(len(R)), "fdr": 0.10, "draws": 999, "perms": 60, "weak_fdr": round(weak_fdr, 2),
+D = {"meta": {"built": "2026-11-27", "families": FAMILY, "cells": len(cells), "tests": int(len(R)), "fdr": 0.10, "draws": 999, "perms": 60, "n_cal": int(R.grade.isin(["robust", "probable"]).sum()), "n_len": int(R.grade_len.isin(["robust", "probable"]).sum()), "weak_fdr": round(weak_fdr, 2),
               "years": [int(inp.year.min()), int(inp.year.max())], "countries": 26, "held_out": "France"},
      "inputs": inputs, "outcomes": outcomes, "cells": cells}
 (ROOT / "dashboard/data.js").write_text("// Built by src/build_dashboard_matrix.py from outputs/model/matrix.csv. Do not edit by hand.\nwindow.MATRIX = " + json.dumps(D, separators=(",", ":")) + ";\n", encoding="utf8")

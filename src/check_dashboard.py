@@ -18,6 +18,8 @@ for c in D["cells"]:
     if c["q"] < c["p"] - 1e-9: err.append(f"{k}: q < p")
     if c["g"] in ("r", "p") and c["q"] > 0.10: err.append(f"{k}: graded {c['g']} but q = {c['q']}")
     if c["g"] == "s" and not (c["p"] < 0.10 and c["q"] > 0.10): err.append(f"{k}: graded suggestive but p = {c['p']}, q = {c['q']}")
+    if c["gl"] in ("r", "p") and c["ql"] > 0.10: err.append(f"{k}: lenient grade {c['gl']} but ql = {c['ql']}")
+    if c["g"] in ("r", "p") and c["gl"] == "n": err.append(f"{k}: calibrated grade stricter-than-lenient inconsistency")
     if c["g"] == "n" and c["p"] < 0.10: err.append(f"{k}: graded none but p = {c['p']}")
     if c["g"] == "r" and not (c["st"] and not c["tm"] and (c["loo"] or 0) >= 0.9): err.append(f"{k}: graded robust without passing the checks")
 for o in D["outcomes"]:
