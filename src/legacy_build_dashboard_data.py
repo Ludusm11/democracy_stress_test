@@ -18,7 +18,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/model"
-DASH = ROOT / "dashboard"
+DASH = ROOT / "dashboard/legacy"
 ID = {"trust_gov": "trust_gov", "trust_parl": "trust_parl", "trust_parties": "trust_parties", "swd": "satisf_dem"}   # notebook id -> dashboard id
 
 src = (DASH / "data_original.js").read_text(encoding="utf8")

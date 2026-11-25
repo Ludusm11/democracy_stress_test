@@ -98,21 +98,13 @@ In VS Code, open the folder and select the **Capstone (.venv Python 3.12)** kern
 
 **Get teammates' changes / share yours:** `git pull` before you start; `git add -A`, `git commit -m "what changed"` and `git push` when you are done. (or just ask ai to commit and push to GitHub for you)
 
-## Shock analyses
+## Shock analyses and the dashboard
 
-Run from the project folder with `.venv/bin/python` (notebooks: `jupyter nbconvert --execute --inplace --ExecutePreprocessor.kernel_name=capstone-democracy`). Order matters only where noted.
+Run from the project folder with `.venv/bin/python` (notebooks: `jupyter nbconvert --execute --inplace --ExecutePreprocessor.kernel_name=capstone-democracy`). Scripts need `PYTHONPATH=src`.
 
-| Step | What | Output |
-| --- | --- | --- |
-| 1 | `src/build_radical_vote_panel.py` (radical vote at every EU election) | `data/processed/radical_vote_panel.csv` |
-| 2 | `notebooks/Shock_1_gov_collapse.ipynb` (team's S1), `Shock_1b_timing_clean_events.ipynb`, then `src/build_s1_grid.py` | `outputs/model/s1_*.csv` |
-| 3 | `notebooks/Shock_E_energy_price.ipynb` (decisions in `docs/E_decisions.md`) | `outputs/model/e_*.csv` |
-| 4 | `notebooks/Shock_2_financial_crisis_analysis.ipynb` | `outputs/model/s2_*.csv` |
-| 5 | `src/build_vote_effects.py` (vote outcomes for S1 and E: election pairs) | `outputs/model/vote_effects.csv`, `vote_pairs.csv` |
-| 5b | `PYTHONPATH=src src/build_input_race.py` (horse race of eight inputs, placebo, dynamics, who is hurt, France back-cast), then `src/build_u_grid.py` (combined unemployment, inflation, energy model) | `outputs/model/input_*.csv`, `placebo_leads.csv`, `dynamics.csv`, `heterogeneity.csv`, `france_backcast.csv`, `u_grid.csv` |
-| 6 | `src/build_dashboard_data.py`, then `src/check_dashboard.py` | `dashboard/data.js` |
-| once | `src/freeze_e_forecast_2026.py` (refuses to overwrite) | `outputs/forecast/` |
-| parked | `notebooks/Shock_3_integrity_scandal.ipynb` | `outputs/model/s3_*.csv` |
+**Main product: the "what moves democracy" dashboard** (see [dashboard/README.md](dashboard/README.md)). Build order: `build_radical_vote_panel.py` → `build_annual_inputs.py` → `build_outcome_panels.py` → `build_matrix.py` → `build_dashboard_matrix.py` → `check_dashboard.py`. Inputs are in `data/processed/country_year_inputs.csv` (Eurostat; extra downloads in `data/raw/eurostat_inputs/`), outcomes in `data/processed/outcomes_long.csv` (Eurobarometer, ESS, V-Dem, elections), results in `outputs/model/matrix.csv`.
+
+**Earlier event-based studies** (kept as supporting evidence, not part of the dashboard): `notebooks/Shock_1_gov_collapse.ipynb`, `Shock_1b_timing_clean_events.ipynb`, `Shock_E_energy_price.ipynb`, `Shock_2_financial_crisis_analysis.ipynb`, `Shock_3_integrity_scandal.ipynb` (parked); `src/build_s1_grid.py`, `build_vote_effects.py`, `build_continuous_panel.py`, `build_input_race.py`, `build_u_grid.py`; `src/freeze_e_forecast_2026.py` (frozen 2026 energy forecast, `outputs/forecast/`).
 
 ## What remains open
 

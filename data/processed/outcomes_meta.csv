@@ -1,0 +1,36 @@
+family,outcome,label,unit,good_if_up,source,n,countries
+eb,eb_trust_government,Trust in national government,% of respondents,True,Eurobarometer 2001-2026 (GESIS),1380,27
+eb,eb_trust_parliament,Trust in national parliament,% of respondents,True,Eurobarometer 2001-2026 (GESIS),1367,27
+eb,eb_trust_parties,Trust in political parties,% of respondents,True,Eurobarometer 2001-2026 (GESIS),1259,27
+eb,eb_satisfied_democracy,Satisfied with democracy,% of respondents,True,Eurobarometer 2001-2026 (GESIS),1094,27
+ess,ess_trust_politicians,Trust in politicians (0-10),points 0-10,True,European Social Survey rounds 1-11,220,26
+ess,ess_trust_parliament,Trust in parliament (0-10),points 0-10,True,European Social Survey rounds 1-11,220,26
+ess,ess_trust_parties,Trust in political parties (0-10),points 0-10,True,European Social Survey rounds 1-11,202,26
+ess,ess_trust_legal,Trust in the legal system (0-10),points 0-10,True,European Social Survey rounds 1-11,220,26
+ess,ess_trust_ep,Trust in the European Parliament (0-10),points 0-10,True,European Social Survey rounds 1-11,220,26
+ess,ess_satisfied_democracy,Satisfaction with democracy (0-10),points 0-10,True,European Social Survey rounds 1-11,220,26
+ess,ess_satisfied_government,Satisfaction with the government (0-10),points 0-10,True,European Social Survey rounds 1-11,219,26
+ess,ess_satisfied_economy,Satisfaction with the economy (0-10),points 0-10,True,European Social Survey rounds 1-11,220,26
+ess,ess_political_interest,Interested in politics,% of respondents,True,European Social Survey rounds 1-11,220,26
+ess,ess_voted,Voted in the last national election,% of eligible,True,European Social Survey rounds 1-11,220,26
+ess,ess_close_to_party,Feels close to a party,% of respondents,True,European Social Survey rounds 1-11,220,26
+ess,ess_extreme_placement,Places themselves at the left or right extreme,% of respondents,False,European Social Survey rounds 1-11,220,26
+ess,ess_lr_spread,Spread of left-right placement (SD),points 0-10,False,European Social Survey rounds 1-11,220,26
+vdem,vdem_liberal_democracy,Liberal democracy index,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_electoral_democracy,Electoral democracy index,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_clean_elections,Clean elections index,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_free_expression,Freedom of expression and alternative sources,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_judicial_constraints,Judicial constraints on the executive,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_legislative_constraints,Legislative constraints on the executive,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_civil_society,Civil society participation,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_rule_of_law,Rule of law index,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_physical_integrity,Freedom from political violence,points 0-100,True,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_corruption,Political corruption index,points 0-100,False,"V-Dem v16 (expert-coded, country-year)",702,27
+vdem,vdem_polarization,Polarization of society (0-4),points 0-4,False,"V-Dem v16 (expert-coded, country-year)",702,27
+election,el_radical_vote,"Radical vote (far right + far left), change at the next election",points of vote,False,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",140,27
+election,el_far_right_vote,"Far-right vote, change at the next election",points of vote,False,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",140,27
+election,el_far_left_vote,"Far-left vote, change at the next election",points of vote,False,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",140,27
+election,el_populist_vote,"Populist vote, change at the next election",points of vote,False,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",140,27
+election,el_incumbent_vote,"Vote of the parties in government, change at the next election",points of vote,True,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",113,27
+election,el_turnout,"Turnout, change at the next election",points,True,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",106,22
+election,el_party_fragmentation,"Effective number of parties, change at the next election",parties,False,"ParlGov, PopuList 4.0, PPEG; change between consecutive elections",132,26
