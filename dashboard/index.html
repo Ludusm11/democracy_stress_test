@@ -112,6 +112,12 @@ svg text{fill:var(--muted);font-family:var(--f-data);font-size:10.5px}
 .dev code{font-family:var(--f-data);font-size:12px;background:var(--navy-soft);padding:1px 4px;border-radius:4px}
 .dev .loader{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .file{font:inherit}
+.verdict{margin:0 0 10px;padding:9px 12px;border-radius:8px;background:var(--navy-soft);font-size:13.5px}
+.verdict b{font-weight:650}
+.about{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;background:var(--panel,transparent)}
+.about summary{cursor:pointer;font-weight:650}
+.about ul{margin:6px 0 0;padding-left:18px}
+.slidernote{font-size:12px;color:var(--warn);margin-top:6px}
 @media (prefers-reduced-motion:no-preference){.bar-fill{transition:all .2s ease}}
 </style>
 
@@ -124,6 +130,16 @@ svg text{fill:var(--muted);font-family:var(--f-data);font-size:10.5px}
     <span class="ph" id="phBadge">Placeholder data · format only, not results</span>
   </header>
 
+  <details class="about" open>
+    <summary>What this tool is, and is not</summary>
+    <ul>
+      <li><b>It is</b> a set of readings estimated from past EU episodes (about 2001–2026), each with a 90% range, for France as a held-out case: nothing here is fitted to France.</li>
+      <li><b>It is not</b> a forecast. A reading is "what happened, on average, in countries that went through this", and the range is the uncertainty of that average. For one country's single outcome, the range is wider (see Reliability).</li>
+      <li>A result of <b>"not distinguishable from zero"</b> means the data cannot say, not that nothing happens. Survey outcomes are only called detectable when the range excludes zero <i>and</i> the change exceeds survey noise.</li>
+      <li>The model estimates are associations across countries, not experiments. Read "Read this reading with care" before quoting a number.</li>
+    </ul>
+  </details>
+
   <div class="grid">
     <aside class="controls">
       <section class="panel step" aria-labelledby="s1h">
@@ -133,6 +149,7 @@ svg text{fill:var(--muted);font-family:var(--f-data);font-size:10.5px}
       <section class="panel step" aria-labelledby="s2h">
         <div class="step-h"><span class="step-n">2</span><span class="step-t" id="s2h">Set the shock</span></div>
         <div id="params" class="step"></div>
+        <div class="slidernote" id="sliderNote" hidden></div>
         <div class="param">
           <div class="row"><label for="horizon">Read the effect after</label></div>
           <select id="horizon">
@@ -169,6 +186,7 @@ svg text{fill:var(--muted);font-family:var(--f-data);font-size:10.5px}
 
       <section class="panel" aria-labelledby="b2">
         <div class="bh"><h2 id="b2">Baseline and stressed reading</h2><span class="k" id="b2k"></span></div>
+        <div class="verdict" id="verdict"></div>
         <div class="tbl"><table>
           <thead><tr><th>Outcome</th><th class="num">Today</th><th class="num">Change</th><th class="rangecell">Range</th><th class="num">After</th><th>Signal</th></tr></thead>
           <tbody id="readTable"></tbody>
@@ -355,6 +373,13 @@ function render(){
       <td class="rangecell">${rangeBar(r,o.kind,smax)}<div style="font-family:var(--f-data);font-size:11px;color:var(--muted)">${fmt(r.lo)} to ${fmt(r.hi)} pts</div></td>
       <td class="num">${after==null?'–':after.toFixed(1)+'%'}</td>
       <td><span class="pill ${sg.cls}">${sg.txt}</span></td></tr>`;}).join('');
+
+  const dets=res.filter(x=>!x.r.na && x.r.used && signal(x.o,x.r).cls==='p-det');
+  const vb=document.getElementById('verdict');
+  vb.innerHTML = dets.length
+    ? `<b>${dets.length} of ${res.length} outcomes show a detectable change at this setting:</b> ${dets.map(x=>esc(x.o.label)+' ('+fmt(x.r.c)+')').join(', ')}. The other ${res.length-dets.length} are within survey noise or not distinguishable from zero: do not read their direction.`
+    : `<b>No outcome shows a change the data can distinguish from zero at this setting.</b> The bars below show where the model's best guess falls inside a range that includes zero; do not read their direction.`;
+  const sn=document.getElementById('sliderNote'); sn.textContent=s.slider_note||''; sn.hidden=!s.slider_note;
 
   drawPath(); drawDose();
 

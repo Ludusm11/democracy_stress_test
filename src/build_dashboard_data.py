@@ -37,7 +37,10 @@ for o in D["outcomes"]:
     elif o["id"] == "turnout":
         o["baseline"], o["date"], o["source"] = round(float(turnout), 1), "Legislative election 2024, first round", "International IDEA"
     elif o["id"] == "radical_vote":
-        o["baseline"], o["source"] = None, "Not set: the far-right and far-left classification still needs a team decision"
+        fr = pd.read_csv(ROOT / "data/reference/france_radical_baseline_2024.csv").set_index("version")
+        o["baseline"], o["date"] = float(fr.loc["lower_bound_strict", "radical_vote_pct"]), "Legislative election 2024, first round"
+        o["source"] = ("PPEG, strict class (RN, UXD, Reconquete, other far left/right); a lower bound: radical parties inside the NFP alliance are not counted "
+                       f"and LR is disputed. With LR {fr.loc['with_disputed_LR', 'radical_vote_pct']:.0f}%; upper bound with all of NFP {fr.loc['upper_bound_with_all_NFP', 'radical_vote_pct']:.0f}%")
 
 # ---- scenario E -----------------------------------------------------------------------------------------------------------------
 grid = pd.read_csv(OUT / "e_grid.csv")
@@ -54,6 +57,17 @@ for (o, h), g in grid.groupby(["outcome", "horizon"]):
     cells[f"{ID[o]}|{int(h)}"] = {k: [round(float(v), 2) for v in g[k]] for k in ["line", "line_low", "line_high", "bend", "bend_low", "bend_high"]}
     cells[f"{ID[o]}|{int(h)}"]["n"] = int(g.n_events.iloc[0])
 D["grid"] = {"E": {"params": ["energy_yoy", "duration_m"], "axes": [ys, ms], "shapes": True, "cells": cells}}
+
+# vote outcomes at the next election, from src/build_vote_effects.py (election-pair panel, period effects, France left out)
+ve = pd.read_csv(OUT / "vote_effects.csv")
+ve = ve[ve.fixed_effects == "period"].set_index(["shock", "outcome"])
+VOTE_IDS = {"radical_vote": "radical_vote", "turnout": "turnout"}
+for oid in VOTE_IDS:
+    r = ve.loc[("E", oid)]
+    xs_ = [(y - thr) * m / 12 for y in ys for m in ms]            # energy excess in points x years
+    cells[f"{oid}|0"] = {"line": [round(float(r.effect * x), 2) for x in xs_], "line_low": [round(float(r.ci_low * x), 2) for x in xs_],
+                         "line_high": [round(float(r.ci_high * x), 2) for x in xs_], "n": int(r.n_pairs)}
+    cells[f"{oid}|0"].update({"bend": cells[f"{oid}|0"]["line"], "bend_low": cells[f"{oid}|0"]["line_low"], "bend_high": cells[f"{oid}|0"]["line_high"]})
 
 E = next(s for s in D["scenarios"] if s["id"] == "E")
 fr_gas = float(expo.loc["FRA", "gas_share_pct"])
@@ -93,6 +107,9 @@ E.update({
                  "Duration is only known when a surge ends: treat that slider as a what-if, not a forecast.",
                  "This is an association across countries, not an experiment: overall inflation and the war are not controlled for after the shock, because the specification measures the total effect."],
 })
+rE, tE = ve.loc[("E", "radical_vote")], ve.loc[("E", "turnout")]
+E["cautions"].append(f"Vote outcomes (next election, {int(rE.n_pairs)} election pairs, not just the surges): each point-year of energy inflation above the threshold moves the radical vote by {rE.effect:+.2f} points "
+                     f"({rE.ci_low:+.2f} to {rE.ci_high:+.2f}) and turnout by {tE.effect:+.2f} ({tE.ci_low:+.2f} to {tE.ci_high:+.2f}): not distinguishable from zero. The vote ranges are wide at the top of the sliders; only 16 election pairs saw more than 5 point-years.")
 D["effects"] = [r for r in D["effects"] if r["scenario"] != "E"]
 
 # ---- back-test and France check for E: prediction +/- the conformal half-width (calibrated to cover ~90% of past episodes) ----------
@@ -117,6 +134,10 @@ for (o, h), g in g1.groupby(["outcome", "horizon"]):
     g = g.set_index(["days", "falls24", "early"]).reindex([(d, f, e) for d in ds for f in fs for e in (0, 1)])
     cells1[f"{ID[o]}|{int(h)}"] = {"line": [round(float(v), 2) for v in g.reading], "line_low": [round(float(v), 2) for v in g.ci_low],
                                     "line_high": [round(float(v), 2) for v in g.ci_high], "n": int(g.n_events.iloc[0])}
+for oid in VOTE_IDS:
+    r = ve.loc[("S1", oid)]
+    k = len(ds) * len(fs) * 2
+    cells1[f"{oid}|0"] = {"line": [round(float(r.effect), 2)] * k, "line_low": [round(float(r.ci_low), 2)] * k, "line_high": [round(float(r.ci_high), 2)] * k, "n": int(r.n_pairs)}
 D["grid"]["S1"] = {"params": ["days_no_gov", "cabinet_falls_24m", "early_election"], "axes": [ds, fs, [0, 1]], "shapes": False, "cells": cells1}
 S1 = next(x for x in D["scenarios"] if x["id"] == "S1")
 n1 = int(g1.n_events.iloc[0])
@@ -139,6 +160,7 @@ S1.update({
     "sources": ["PPEG 2025 (cabinet termination codes) and the team's case review (data/reference)", "Eurobarometer respondent files (GESIS), 2005–2025: trust and satisfaction with democracy",
                 "Eurostat: unemployment, growth and inflation as controls"],
     "country_note": "",
+    "slider_note": "These three settings barely move the reading: the model does not beat 'no change' for most outcomes, so moving a slider changes the picture less than the range does.",
     "backtest_note": "back-test: held-out falls (trust in government, this horizon) whose real outcome fell inside the calibrated single-episode range",
     "fc_note": "The out-of-sample check on France's falls (Barnier, Bayrou) is only available for the first wave after: later waves already contain the next fall.",
     "single_q": {f"{ID[o]}|{h}": round(q, 1) for (o, h), q in q1.items()},
@@ -149,6 +171,10 @@ S1.update({
                  "The falls are dated from news and encyclopedia sources and have not been checked against official records."],
 })
 sc = [r for r in D["scenarios"] if r["id"] == "S1"]
+rS, tS = ve.loc[("S1", "radical_vote")], ve.loc[("S1", "turnout")]
+S1["cautions"].append(f"Vote outcomes (next election, {int(rS.n_pairs)} election pairs, 30 with a fall): one government fall between two elections goes with {tS.effect:+.1f} points of turnout "
+                      f"({tS.ci_low:+.1f} to {tS.ci_high:+.1f}), the one detectable S1 result; it holds dropping any single country. The radical vote moves {rS.effect:+.1f} ({rS.ci_low:+.1f} to {rS.ci_high:+.1f}): not distinguishable from zero. "
+                      "The vote readings do not depend on the sliders (the panel has only the number of falls). Elections called by the fall are part of this effect.")
 D["effects"] = [r for r in D["effects"] if r["scenario"] != "S1"]
 bt1 = pd.read_csv(OUT / "s1_backtest.csv")
 bt1_rows = [{"scenario": "S1", "outcome": ID[r.outcome], "horizon": int(r.horizon), "episode": r.episode,
