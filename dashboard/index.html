@@ -20,6 +20,7 @@ h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
 .lead{color:var(--ink2);margin:6px 0 22px;max-width:680px}
 .tabs{display:flex;gap:6px;margin-bottom:18px}
 .tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);border:1px solid var(--line);background:var(--card)}
+.tg{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--ink2);cursor:pointer}.tg input{accent-color:var(--ink);width:16px;height:16px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 :is(button,summary,input,select,.row):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -91,7 +92,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
 <div class="wrap">
   <h1>What moves democracy?</h1>
   <p class="lead">Across <span id="nc"></span> EU countries (<span id="yr"></span>), which economic and social conditions go with lower or higher trust, voting and democratic quality? France is left out of the estimates.</p>
-  <div class="tabs" id="tabs"><button data-t="out" aria-pressed="true">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button></div>
+  <div class="tabs" id="tabs"><button data-t="out" aria-pressed="true">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button><label class="tg"><input type="checkbox" id="showall"> Also show outcomes with little or nothing clear</label></div>
 
   <div id="view-out">
     <section class="card">
@@ -118,6 +119,8 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <div class="legend"><span><i style="background:var(--red);border-radius:50%;width:11px"></i>worse</span><span><i style="background:var(--green);border-radius:50%;width:11px"></i>better</span><span>Solid: solid evidence · striped: likely · dashed ring: weak sign</span></div>
     </section>
   </div>
+
+  <p class="cap" id="emptynote" style="margin:16px 4px 0;font-size:13px"></p>
 
   <details>
     <summary>What do the numbers mean?</summary>
@@ -155,15 +158,24 @@ const IN=Object.fromEntries(D.inputs.map(i=>[i.id,i])),OU=Object.fromEntries(D.o
 const CELL={};D.cells.forEach(c=>CELL[c.i+'|'+c.o]=c);
 const FAMS={eb:'Trust (Eurobarometer)',ess:'Attitudes and participation (ESS)',election:'Elections',vdem:'Democracy quality (V-Dem)'};
 const BADGE={r:['Solid evidence','bd-r'],p:['Likely','bd-p'],s:['Weak sign','bd-s'],n:['No clear effect','bd-n']};
-const state={o:'eb_trust_government',i:null,x:1,tab:'out'};
+const state={o:'eb_trust_government',i:null,x:1,tab:'out',all:false};
+const CLEAR={};D.outcomes.forEach(o=>CLEAR[o.id]=D.inputs.filter(i=>{const c=CELL[i.id+'|'+o.id];return c&&(c.g==='r'||c.g==='p');}).length);
+const visible=()=>D.outcomes.filter(o=>state.all||CLEAR[o.id]>=2);
 const dirOf=c=>((c.b>0)===OU[c.o].good_up)?'g':'w';
 const clean=l=>l.replace(/ \((0-10|0-100|0-4)\)/,'').replace(/, change at the next election/,' (change at the next election)');
 const U=o=>o.unit==='parties'?'parties':'pts';
 const dec=v=>Math.abs(v)>=10?0:Math.abs(v)>=1?1:2;
 
-/* outcome picker */
-$('osel').innerHTML=Object.keys(FAMS).map(f=>`<optgroup label="${esc(FAMS[f])}">`+D.outcomes.filter(o=>o.family===f).map(o=>`<option value="${o.id}">${esc(clean(o.label))}</option>`).join('')+'</optgroup>').join('');
+/* outcome picker: outcomes where at least two inputs have a clear effect, unless the box is ticked */
+function buildSelect(){
+  const V=visible(); if(!V.some(o=>o.id===state.o)){state.o=V[0].id;state.i=null;}
+  $('osel').innerHTML=Object.keys(FAMS).map(f=>{const L=V.filter(o=>o.family===f);return L.length?`<optgroup label="${esc(FAMS[f])}">`+L.map(o=>`<option value="${o.id}">${esc(clean(o.label))} · ${CLEAR[o.id]} clear</option>`).join('')+'</optgroup>':'';}).join('');
+  $('osel').value=state.o;
+  const hidden=D.outcomes.filter(o=>!V.includes(o));
+  $('emptynote').innerHTML=hidden.length?`<b>Hidden because little or nothing is clear:</b> ${hidden.map(o=>esc(clean(o.label).replace(/ \(change at the next election\)/,''))).join('; ')}. For these, no input moves the outcome by more than could be chance, which is itself a result.`:'';
+}
 $('osel').onchange=e=>{state.o=e.target.value;state.i=null;state.x=1;render();};
+$('showall').onchange=e=>{state.all=e.target.checked;render();};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;render();});
 
 function bars(){
@@ -219,11 +231,11 @@ function detail(info){
 }
 
 function overview(){
-  const fams=Object.keys(FAMS),O=fams.flatMap(f=>D.outcomes.filter(o=>o.family===f));
+  const V=visible(),fams=Object.keys(FAMS).filter(f=>V.some(o=>o.family===f)),O=fams.flatMap(f=>V.filter(o=>o.family===f));
   // order inputs by total strength of clear effects
   const score=i=>O.reduce((s,o)=>{const c=CELL[i.id+'|'+o.id];return s+(c&&(c.g==='r'||c.g==='p')?Math.abs(c.s):0);},0);
   const I=D.inputs.slice().sort((a,b)=>score(b)-score(a));
-  let h='<table><thead><tr><th></th>'+fams.map(f=>`<th class="fam" colspan="${D.outcomes.filter(o=>o.family===f).length}">${esc(FAMS[f])}</th>`).join('')+'</tr><tr><th></th>'+O.map(o=>`<th class="c"><div title="${esc(clean(o.label))}">${esc(clean(o.label).replace(/ \(change at the next election\)/,'').slice(0,28))}</div></th>`).join('')+'</tr></thead><tbody>';
+  let h='<table><thead><tr><th></th>'+fams.map(f=>`<th class="fam" colspan="${V.filter(o=>o.family===f).length}">${esc(FAMS[f])}</th>`).join('')+'</tr><tr><th></th>'+O.map(o=>`<th class="c"><div title="${esc(clean(o.label))}">${esc(clean(o.label).replace(/ \(change at the next election\)/,'').slice(0,28))}</div></th>`).join('')+'</tr></thead><tbody>';
   I.forEach(i=>{h+=`<tr><td class="rn" data-i="${i.id}">${esc(i.label)}</td>`;
     O.forEach(o=>{const c=CELL[i.id+'|'+o.id];let cell='';
       if(c&&c.g!=='n'){const d=dirOf(c),sz=c.g==='s'?10:Math.round(10+Math.min(1,Math.abs(c.s)/0.5)*16),cls=c.g==='p'?' lik':c.g==='s'?' weak':'';
@@ -238,6 +250,7 @@ function overview(){
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===state.tab));
   $('view-out').hidden=state.tab!=='out';$('view-ov').hidden=state.tab!=='ov';
+  buildSelect();
   if(state.tab==='ov'){overview();return;}
   $('osel').value=state.o;const o=OU[state.o];
   $('ocap').textContent=o.family==='election'?'Change from one election to the next, in percentage points.':o.unit==='% of respondents'||o.unit==='% of eligible'?'Percentage of people, in percentage points.':o.unit.indexOf('0-100')>=0?'Index from 0 to 100.':o.unit.indexOf('0-10')>=0?'Average answer on a 0 to 10 scale.':'';
