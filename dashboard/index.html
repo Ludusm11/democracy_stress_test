@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What moves democracy?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --bg:#f4f5f8; --card:#fff; --ink:#0f172a; --ink2:#475569; --mute:#8592a6; --line:#e4e8ef; --soft:#eff2f7;
   --red:#e5484d; --green:#2f9e6d; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.05);
-  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light}
+  --f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#74839a;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#74839a;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);font-
 header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.025em}
 .lead{color:var(--ink2);margin:6px 0 20px;max-width:640px}
-.icon{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px;transition:transform .2s var(--ease)}
+.icon{all:unset;color:var(--ink);cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:16px;transition:transform .2s var(--ease)}
 .icon:hover{transform:rotate(20deg)}
 :is(button,summary,input,select,.row,.dot):focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
 /* pills */
@@ -71,7 +71,7 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
 .empty{color:var(--mute);text-align:center;padding:28px}
 /* detail */
 .dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
-.dh h3{margin:0;font-size:20px;letter-spacing:-.015em}
+.dh h2{margin:0;font-size:20px;font-weight:700;text-transform:none;letter-spacing:-.015em;color:var(--ink)}
 .badge{padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px}
 .bd-r{background:var(--ink);color:var(--card)}.bd-p{border:2px solid var(--ink)}.bd-s{border:2px dashed var(--mute);color:var(--ink2)}.bd-n{background:var(--soft);color:var(--mute)}
 .say{font-size:16px;margin:12px 0}
@@ -113,7 +113,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
   <header>
     <div><h1>What moves democracy?</h1>
     <p class="lead">Across <span id="nc"></span> EU countries (<span id="yr"></span>): which economic and social conditions go with lower or higher trust, voting and democratic quality? France is left out of the estimates.</p></div>
-    <button class="icon" id="theme" aria-label="Switch light and dark mode" title="Switch light / dark">◐</button>
+    <button class="icon" id="theme" aria-label="Switch light and dark mode" title="Switch light / dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </header>
 
   <div class="pills" id="tabs" role="tablist"><button data-t="inp" aria-pressed="true">Pick an input</button><button data-t="out" aria-pressed="false">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button></div>
@@ -303,7 +303,7 @@ function detail(info){
   const say=ok?`When <b>${esc(i.label.toLowerCase())}</b> moves by a typical swing (${sw} ${esc(i.unit)} above its usual level), <b>${esc(ol)}</b> goes with <b class="${d}">${fmt(c.b)} ${U(o)}</b> (likely range ${fmt(c.lo)} to ${fmt(c.hi)}). That is <b class="${d}">${d==='w'?'worse':'better'} for democracy</b>.`
     :`No clear link between <b>${esc(i.label.toLowerCase())}</b> and <b>${esc(ol)}</b>. A typical swing goes with ${fmt(c.b)} ${U(o)}, but the likely range (${fmt(c.lo)} to ${fmt(c.hi)}) includes zero.`;
   const pq=state.len?`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}; Benjamini-Hochberg adjusted q ${c.q<0.001?'< 0.001':'= '+c.q.toFixed(3)}`:`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}; among all cells at least this clear, about ${c.q<0.001?'< 0.1% are expected to be false':(100*c.q).toFixed(1)+'% are expected to be false'}`;
-  el.innerHTML=`<div class="dh"><h3>${esc(i.label)}</h3><span class="badge ${BADGE[c.g][1]}">${BADGE[c.g][0]}</span></div><div class="say">${say}</div>
+  el.innerHTML=`<div class="dh"><h2>${esc(i.label)}</h2><span class="badge ${BADGE[c.g][1]}">${BADGE[c.g][0]}</span></div><div class="say">${say}</div>
    <div class="two"><div class="what"><div class="sl" style="margin:0"><div class="t"><span>What if it moved by</span><output id="xo"></output></div><input type="range" id="xs" min="-3" max="3" step="0.25" value="${state.x}" aria-label="Size of the change">
        <div class="out ${ok?d:''}" id="xr"></div><div class="cap" id="xg"></div><div class="cap" id="xf" style="margin-top:8px;font-size:14px;color:var(--ink2)"></div>
        <div class="cap" style="margin-top:8px">Straight-line scaling. ${c.n} ${o.family==='election'?'election pairs':'observations'} in ${c.c} countries.</div></div></div>

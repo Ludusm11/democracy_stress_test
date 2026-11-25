@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "dashboard/legacy/index.html"
+        ],
+        "createdAt": "2026-11-25T16:07:47.776Z",
+        "reason": "Legacy scenario dashboard kept for reference, no longer maintained; its font comes from the original prototype"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "dashboard/legacy/index_original.html"
+        ],
+        "createdAt": "2026-11-25T16:07:47.800Z",
+        "reason": "Prototype as received from another team, kept unmodified as a reference copy"
+      }
+    ]
+  }
+}
