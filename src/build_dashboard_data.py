@@ -176,7 +176,7 @@ S1.update({
     "backtest_note": "back-test: held-out falls (trust in government, this horizon) whose real outcome fell inside the calibrated single-episode range",
     "fc_note": "The out-of-sample check on France's falls (Barnier, Bayrou) is only available for the first wave after: later waves already contain the next fall.",
     "single_q": {f"{ID[o]}|{h}": round(q, 1) for (o, h), q in q1.items()},
-    "cautions": ["No outcome shows a change larger than survey noise with a range that excludes zero. Read every reading here as 'no detectable change', not as a small effect in a direction.",
+    "cautions": ["No survey outcome has a range that excludes zero. Read every survey reading here as 'no detectable change', not as a small effect in a direction.",
                  f"In the back-test the model does better than simply predicting no change in {beats} of {len(c1)} outcome-horizon cells: knowing the length of the crisis, earlier falls and an early election does not help predict the change in trust.",
                  "Trust in government was already falling before these governments fell (the placebo fails for that outcome), so a drop around a fall is not evidence that the fall caused it.",
                  "Days without a full-powered government is only known when the crisis ends, so that slider is a what-if, not a forecast.",
@@ -247,11 +247,46 @@ fc2_rows = [dict(r, episode="France 2008–13 (unemployment +2.5 points)") for r
 D["backtest"] = [r for r in D["backtest"] if r["scenario"] != "S2"] + bt2_rows
 D["france_check"] = [r for r in D["france_check"] if r["scenario"] != "S2"] + fc2_rows
 
+# ---- scenario U: unemployment rise, continuous-exposure panel (src/build_continuous_panel.py) ------------------------------------------
+uc = pd.read_csv(OUT / "u_coefs.csv")
+UN = [float(x) for x in np.arange(0, 15.5, 0.5)]
+cellsU, lagH = {}, {0: 1, 12: 2, 24: 3}
+UID = {"trust_gov": "trust_gov", "trust_parl": "trust_parl", "trust_parties": "trust_parties", "swd": "satisf_dem"}
+for r in uc.itertuples():
+    cellsU[f"{UID[r.outcome]}|{lagH[r.lag_months]}"] = {"line": [round(r.coef * x, 2) for x in UN], "line_low": [round(min(r.ci_low * x, r.ci_high * x), 2) for x in UN],
+                                                       "line_high": [round(max(r.ci_low * x, r.ci_high * x), 2) for x in UN], "n": int(r.n)}
+sv = ve.loc[[("S1", "radical_vote"), ("S1", "turnout")]]
+for (sh, oid), r in sv.iterrows():
+    cellsU[f"{oid}|0"] = {"line": [round(float(r.dU_effect * x), 2) for x in UN], "line_low": [round(float(min(r.dU_low * x, r.dU_high * x)), 2) for x in UN],
+                          "line_high": [round(float(max(r.dU_low * x, r.dU_high * x)), 2) for x in UN], "n": int(r.n_pairs)}
+D["grid"]["U"] = {"params": ["unemp_pp"], "axes": [UN], "shapes": False, "cells": cellsU}
+rob = pd.read_csv(OUT / "continuous_unemployment_robustness.csv")
+rt = rob[(rob.outcome == "trust_gov")].set_index("sample")
+D["scenarios"].insert(0, {
+    "id": "U", "name": "Unemployment rise", "short": "Unemployment rises in a country, from any cause.", "status": "Estimated · all EU waves 2001–2026", "evidence": "strong",
+    "placeholder": False, "grid": True,
+    "evidence_note": f"{int(uc.n.max())} country-waves in 26 countries, within-country changes; negative and significant in every subsample tried",
+    "params": [{"id": "unemp_pp", "label": "Rise in the unemployment rate", "unit": "pp", "min": 0, "max": 15, "step": 0.5, "default": 3, "type": "range",
+                "note": "Observed up to 20 points (Greece 2008–13); a 3-point rise is typical of a recession."}],
+    "horizons": [{"value": 1, "label": "At the time of the survey", "short": "now", "after": "at the time"},
+                 {"value": 2, "label": "1 year after the rise", "short": "+1y", "after": "1 year after"},
+                 {"value": 3, "label": "2 years after the rise", "short": "+2y", "after": "2 years after"}], "default_horizon": 1,
+    "threshold": "No threshold: unemployment is a continuous exposure. Reading = coefficient x the rise; each outcome is regressed on the 6-month average unemployment rate (Eurostat), lagged 0, 12 or 24 months, with country and wave fixed effects; 90% wild cluster bootstrap by country; France left out. Votes: change between consecutive elections per point of unemployment change (136 pairs).",
+    "episodes": ["All EU countries, Eurobarometer waves 2001–2026, estimated without France", "Includes the 2008–13 crisis (largest rises) and the 2020 and 2022–23 periods"],
+    "sources": ["Eurostat monthly unemployment (une_rt_m)", "Eurobarometer respondent files (GESIS), 2001–2025", "ParlGov and PopuList 4.0; PPEG: election pairs for the vote outcomes"],
+    "country_note": "", "backtest_note": "", "fc_note": "No French episode is checked for this scenario.",
+    "single_q": {f"{UID[r.outcome]}|{lagH[r.lag_months]}": round(float(r.single_half_width), 1) for r in uc.itertuples()},
+    "cautions": ["An association within countries over time with country and wave effects, not an experiment: whatever raises unemployment (a bank crisis, a recession, a policy) also moves trust directly.",
+                 f"The effect is larger inside the 2008-14 crisis and the six stress countries; outside them it is smaller but still negative and significant (trust in government: {rt.loc['excluding six stress countries','coef_per_unit']:.1f} per point without the six stress countries, {rt.loc['2015 onward','coef_per_unit']:.1f} from 2015 on, against {rt.loc['all','coef_per_unit']:.1f} overall).",
+                 "The readings are linear in the size of the rise; above about 10 points they rest on a few countries.",
+                 "Each horizon is a separate estimate (unemployment at that lag), not a cumulative path.",
+                 "Votes: no detectable effect of the unemployment change on the radical vote or turnout; this is a statement about the measurement, not proof of no effect."]})
+
 # ---- meta -----------------------------------------------------------------------------------------------------------------------
 D["meta"].update({"version": "prototype-0.2",
                   "note": "All three scenarios and the baselines are estimates from the notebooks."})
 for s in D["scenarios"]:
-    if s["id"] not in ("E", "S1", "S2"):
+    if s["id"] not in ("E", "S1", "S2", "U"):
         s["placeholder"] = True
 
 header = ("// Democracy Stress Test MVP - data file (built by src/build_dashboard_data.py; do not edit by hand).\n"

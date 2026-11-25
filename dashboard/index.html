@@ -97,7 +97,7 @@ details[open] summary::after{content:"−"}
         <div class="head"><b id="headline"></b><div id="headsub"></div></div>
         <div class="res" id="res"></div>
         <div class="leg">
-          <span><i class="dot"></i>Detectable change</span><span><i class="dot no"></i>Not distinguishable from zero, or within survey noise</span><span>Shaded: survey noise (±<span id="noise"></span> pts)</span>
+          <span><i class="dot"></i>Range excludes zero</span><span><i class="dot no"></i>Range includes zero</span><span>Shaded: typical wave-to-wave survey noise in one country (±<span id="noise"></span> pts)</span>
         </div>
       </section>
 
@@ -133,7 +133,7 @@ const D=window.MVP_DATA;
 if(!D){document.querySelector('.wrap').innerHTML='<p>data.js is missing: keep it next to this page.</p>';return;}
 const NOISE=D.meta.survey_noise_pp, $=id=>document.getElementById(id);
 $('noise').textContent=NOISE;
-const state={scen:D.scenarios[0].id,vals:{},horizon:2,out:'trust_gov',shape:'flat',mode:'time'};
+const state={scen:D.scenarios[0].id,vals:{},horizon:D.scenarios[0].default_horizon||2,out:'trust_gov',shape:'flat',mode:'time'};
 D.scenarios.forEach(s=>{state.vals[s.id]={};s.params.forEach(p=>state.vals[s.id][p.id]=p.default);});
 const scen=()=>D.scenarios.find(s=>s.id===state.scen);
 const fmt=(x,d=1)=>(x>0.05?'+':x<-0.05?'−':'')+Math.abs(x).toFixed(d);
@@ -154,7 +154,7 @@ function compute(oid,h,vals){
   const L=[I(g.line),I(g.line_low),I(g.line_high)],B=[I(g.bend),I(g.bend_low),I(g.bend_high)];
   return{c:(L[0]+B[0])/2,lo:Math.min(L[1],B[1]),hi:Math.max(L[2],B[2]),n:g.n};
 }
-function detect(o,r){if(r.na)return false;const ex=r.lo>0||r.hi<0;return o.kind==='survey'?(ex&&Math.abs(r.c)>NOISE):ex;}
+function detect(o,r){return !r.na&&(r.lo>0||r.hi<0);}
 
 /* controls */
 D.scenarios.forEach(s=>{const b=document.createElement('button');b.type='button';b.id='sc-'+s.id;b.textContent=s.name;b.title=s.short||'';
@@ -193,9 +193,9 @@ function render(){
   const res=D.outcomes.map(o=>({o,r:compute(o.id,o.kind==='survey'?state.horizon:0)}));
   const M=Math.max(NOISE*1.5,...res.map(x=>Math.max(Math.abs(x.r.lo),Math.abs(x.r.hi))))*1.08;
   const hit=res.filter(x=>detect(x.o,x.r));
-  $('headline').textContent=hit.length?`${hit.length} of ${res.length} outcomes show a detectable change`:'No outcome shows a change the data can distinguish from zero';
+  $('headline').textContent=hit.length?`${hit.length} of ${res.length} outcomes have a range that excludes zero`:'No outcome has a range that excludes zero';
   const hl=hs().find(x=>x.value===state.horizon);
-  $('headsub').textContent=s.params.map(p=>p.label+': '+(p.type==='toggle'?(state.vals[s.id][p.id]?'yes':'no'):state.vals[s.id][p.id]+(p.unit?' '+p.unit:''))).join(' · ')+' · surveys at '+(hl?hl.short:'');
+  $('headsub').textContent=s.params.map(p=>p.label+': '+(p.type==='toggle'?(state.vals[s.id][p.id]?'yes':'no'):state.vals[s.id][p.id]+(p.unit?' '+p.unit:''))).join(' · ')+' · '+(hl?hl.label:'');
   let h='<div class="h">Outcome</div><div class="h r">Today</div><div class="h">Change, with range</div><div class="h r">After</div>';
   res.forEach(({o,r})=>{
     const base=o.baseline,after=base==null?null:Math.max(0,Math.min(100,base+r.c)),d=detect(o,r);

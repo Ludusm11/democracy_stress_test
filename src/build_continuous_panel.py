@@ -36,3 +36,17 @@ subs = {"all": p, "excluding 2008-2014": p[~p.yr.between(2008, 2014)], "2015 onw
 rob = pd.concat([run(d, ["unemp"]).assign(sample=k) for k, d in subs.items()])
 rob.to_csv(ROOT / "outputs/model/continuous_unemployment_robustness.csv", index=False)
 print(main.to_string()); print(rob.to_string())
+
+# ---- lagged unemployment (outcome at the survey; unemployment L months earlier) and single country-wave ranges -> outputs/model/u_coefs.csv
+rows = []
+for L in (0, 12, 24):
+    q = p.copy()
+    q["unemp"] = [U[r.iso3].loc[r.m - L - 5:r.m - L].mean() if r.iso3 in U.columns else np.nan for r in q.itertuples()]
+    D = pd.concat([pd.get_dummies(q.iso3, prefix="c", drop_first=True, dtype=float), pd.get_dummies(q.eb.astype(str), prefix="w", drop_first=True, dtype=float)], axis=1)
+    q = pd.concat([q, D], axis=1).assign(years=0.0, fe="x")
+    for yc in OUTS:
+        qq = q.dropna(subset=[yc, "unemp"]); m = fit(qq, yc, ["unemp"] + list(D.columns), "fe"); th, lo, hi = wild(m, ["unemp"], B=999)
+        rows.append({"outcome": yc[:-4], "lag_months": L, "n": m["n"], "coef": th[0], "ci_low": lo[0], "ci_high": hi[0], "single_half_width": float(np.quantile(np.abs(m["u"]), 0.90)),
+                     "countries": m["G"]})
+pd.DataFrame(rows).round(3).to_csv(ROOT / "outputs/model/u_coefs.csv", index=False)
+print(pd.DataFrame(rows).round(2).to_string())
