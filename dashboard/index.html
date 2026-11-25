@@ -201,7 +201,7 @@ function render(){
   const v=res.map(x=>verdict(x.o.id,x.r)), nb=v.filter(x=>x==='bad').length, ng=v.filter(x=>x==='good').length, nc=nb+ng;
   $('headline').innerHTML=nc?`Clear change in ${nc} of ${res.length} outcomes`+(nb&&!ng?' · all for the worse':ng&&!nb?' · all for the better':''):'No clear change in any outcome';
   const hl=hs().find(x=>x.value===state.horizon);
-  $('headsub').textContent=s.params.map(p=>p.label+': '+(p.type==='toggle'?(state.vals[s.id][p.id]?'yes':'no'):state.vals[s.id][p.id]+(p.unit?' '+p.unit:''))).join(' · ')+' · '+(hl?hl.label:'');
+  $('headsub').textContent=s.params.map(p=>p.label+': '+(p.type==='toggle'?(state.vals[s.id][p.id]?'yes':'no'):state.vals[s.id][p.id]+(p.unit?' '+p.unit:''))).concat([hl?hl.label:'']).join(' · ');
   $('res').innerHTML=res.map(({o,r},i)=>{
     const lab=LABEL[o.id]||[o.label,''],base=o.baseline,after=base==null?null:Math.max(0,Math.min(100,base+r.c)),k=v[i];
     const bars=base==null?'<div class="rg">No baseline</div>':`<div class="bl"><span>Today</span><div class="t"><i style="width:${base}%"></i></div><span class="v">${base.toFixed(0)}%</span></div>

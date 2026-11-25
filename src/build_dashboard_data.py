@@ -150,7 +150,11 @@ for oid in VOTE_IDS:
     r = ve.loc[("S1", oid)]
     k = len(ds) * len(fs) * 2
     cells1[f"{oid}|0"] = {"line": [round(float(r.effect), 2)] * k, "line_low": [round(float(r.ci_low), 2)] * k, "line_high": [round(float(r.ci_high), 2)] * k, "n": int(r.n_pairs)}
-D["grid"]["S1"] = {"params": ["days_no_gov", "cabinet_falls_24m", "early_election"], "axes": [ds, fs, [0, 1]], "shapes": False, "cells": cells1}
+# The slider slopes (days without a government, earlier falls, early election) are not distinguishable from zero, so S1 is read at one typical fall:
+# 60 days without a full government, one earlier fall, no early election. No sliders.
+_ix = (ds.index(60) * len(fs) + fs.index(1)) * 2
+cells1 = {k: {kk: ([vv[_ix]] if isinstance(vv, list) and len(vv) > 1 else vv) for kk, vv in c.items()} for k, c in cells1.items()}
+D["grid"]["S1"] = {"params": [], "axes": [], "shapes": False, "cells": cells1}
 S1 = next(x for x in D["scenarios"] if x["id"] == "S1")
 n1 = int(g1.n_events.iloc[0])
 q1 = {(r.outcome, int(r.horizon)): float(r.conformal_half_width) for r in c1.itertuples()}
@@ -160,26 +164,20 @@ S1.update({
     "status": "Estimated · no detectable effect",
     "evidence": "medium",
     "evidence_note": f"{n1} reviewed government falls in 22 EU countries; effects are close to survey noise, and a result of no detectable change is a valid result",
-    "params": [
-        {"id": "days_no_gov", "label": "Days without a full-powered government", "unit": "days", "min": 0, "max": ds[-1], "step": 10, "default": 60, "type": "range",
-         "note": f"Longest observed: {ds[-1]} days (Hungary, 2008–10; the next longest is Italy, 647). Known only when the crisis ends."},
-        {"id": "cabinet_falls_24m", "label": "Cabinet falls in the last 24 months", "unit": "", "min": 0, "max": fs[-1], "step": 1, "default": 1, "type": "range",
-         "note": f"Observed 0 to {fs[-1]}; one earlier fall is typical."},
-        {"id": "early_election", "label": "Ends with an early election", "unit": "", "min": 0, "max": 1, "step": 1, "default": 0, "type": "toggle"}],
+    "params": [],
     "threshold": ("Early end of a cabinet through a coalition break-up or a lost parliamentary vote (PPEG codes Diss and LoPS, as CPDS codes 4 and 5), "
                   "dated and confirmed by the team's case review (15 November 2026). No numeric threshold; set by PPEG's coding plus the team's review. Estimated without France."),
     "episodes": [f"{n1} falls in 22 EU countries, 2006–2025, estimated without France", "France's own falls, Barnier (December 2024) and Bayrou (September 2025), are the out-of-sample check"],
     "sources": ["PPEG 2025 (cabinet termination codes) and the team's case review (data/reference)", "Eurobarometer respondent files (GESIS), 2005–2025: trust and satisfaction with democracy",
                 "Eurostat: unemployment, growth and inflation as controls"],
     "country_note": "",
-    "slider_note": "These settings barely move the result: the model does not beat \'no change\' for most outcomes.",
+    "slider_note": "No settings: this is the average effect of one government fall. Length of the gap, earlier falls and early elections show no effect the data can distinguish from zero.",
     "backtest_note": "back-test: held-out falls (trust in government, this horizon) whose real outcome fell inside the calibrated single-episode range",
     "fc_note": "The out-of-sample check on France's falls (Barnier, Bayrou) is only available for the first wave after: later waves already contain the next fall.",
     "single_q": {f"{ID[o]}|{h}": round(q, 1) for (o, h), q in q1.items()},
     "cautions": ["No survey outcome has a range that excludes zero. Read every survey reading here as 'no detectable change', not as a small effect in a direction.",
                  f"In the back-test the model does better than simply predicting no change in {beats} of {len(c1)} outcome-horizon cells: knowing the length of the crisis, earlier falls and an early election does not help predict the change in trust.",
                  "Trust in government was already falling before these governments fell (the placebo fails for that outcome), so a drop around a fall is not evidence that the fall caused it.",
-                 "Days without a full-powered government is only known when the crisis ends, so that slider is a what-if, not a forecast.",
                  "The falls are dated from news and encyclopedia sources and have not been checked against official records."],
 })
 sc = [r for r in D["scenarios"] if r["id"] == "S1"]
