@@ -172,7 +172,7 @@ S1.update({
     "sources": ["PPEG 2025 (cabinet termination codes) and the team's case review (data/reference)", "Eurobarometer respondent files (GESIS), 2005–2025: trust and satisfaction with democracy",
                 "Eurostat: unemployment, growth and inflation as controls"],
     "country_note": "",
-    "slider_note": "These three settings barely move the reading: the model does not beat 'no change' for most outcomes, so moving a slider changes the picture less than the range does.",
+    "slider_note": "These settings barely move the result: the model does not beat \'no change\' for most outcomes.",
     "backtest_note": "back-test: held-out falls (trust in government, this horizon) whose real outcome fell inside the calibrated single-episode range",
     "fc_note": "The out-of-sample check on France's falls (Barnier, Bayrou) is only available for the first wave after: later waves already contain the next fall.",
     "single_q": {f"{ID[o]}|{h}": round(q, 1) for (o, h), q in q1.items()},
