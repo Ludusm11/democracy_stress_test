@@ -58,6 +58,17 @@ for (o, h), g in grid.groupby(["outcome", "horizon"]):
     cells[f"{ID[o]}|{int(h)}"]["n"] = int(g.n_events.iloc[0])
 D["grid"] = {"E": {"params": ["energy_yoy", "duration_m"], "axes": [ys, ms], "shapes": True, "cells": cells}}
 
+# size-independent reading: the average change after a past surge (back-test spells, model target), country-cluster bootstrap 90% range.
+# The back-test (outputs/model/e_dose_vs_constant.csv) shows the size-dependent model adds only about 0.5-1 point over this average, and for surges of 25%+ its size ranking is not reliable.
+_bt = pd.read_csv(OUT / "e_backtest.csv")
+_rng = np.random.default_rng(20261125)
+for (o, h), g in _bt.groupby(["outcome", "horizon"]):
+    k = f"{ID[o]}|{int(h)}"
+    cs = [x.actual.to_numpy() for _, x in g.groupby("iso3")]
+    boots = [np.concatenate([cs[i] for i in _rng.integers(0, len(cs), len(cs))]).mean() for _ in range(4000)]
+    lo_, hi_ = np.percentile(boots, [5, 95]); m_ = float(g.actual.mean()); n_ = len(ys) * len(ms)
+    cells[k].update({"flat": [round(m_, 2)] * n_, "flat_low": [round(float(lo_), 2)] * n_, "flat_high": [round(float(hi_), 2)] * n_})
+
 # vote outcomes at the next election, from src/build_vote_effects.py (election-pair panel, period effects, France left out)
 ve = pd.read_csv(OUT / "vote_effects.csv")
 ve = ve[ve.fixed_effects == "period"].set_index(["shock", "outcome"])
@@ -67,7 +78,8 @@ for oid in VOTE_IDS:
     xs_ = [(y - thr) * m / 12 for y in ys for m in ms]            # energy excess in points x years
     cells[f"{oid}|0"] = {"line": [round(float(r.effect * x), 2) for x in xs_], "line_low": [round(float(r.ci_low * x), 2) for x in xs_],
                          "line_high": [round(float(r.ci_high * x), 2) for x in xs_], "n": int(r.n_pairs)}
-    cells[f"{oid}|0"].update({"bend": cells[f"{oid}|0"]["line"], "bend_low": cells[f"{oid}|0"]["line_low"], "bend_high": cells[f"{oid}|0"]["line_high"]})
+    cells[f"{oid}|0"].update({"bend": cells[f"{oid}|0"]["line"], "bend_low": cells[f"{oid}|0"]["line_low"], "bend_high": cells[f"{oid}|0"]["line_high"],
+                          "flat": cells[f"{oid}|0"]["line"], "flat_low": cells[f"{oid}|0"]["line_low"], "flat_high": cells[f"{oid}|0"]["line_high"]})
 
 E = next(s for s in D["scenarios"] if s["id"] == "E")
 fr_gas = float(expo.loc["FRA", "gas_share_pct"])
@@ -103,7 +115,7 @@ E.update({
     "single_q": single_q,
     "cautions": ["Most of the evidence is the 2021–23 surge and earlier, smaller episodes. Inside 2021–23 alone, the effect of the size of the rise cannot be told apart from zero.",
                  "The effect shows at about the second survey wave (about a year). At other horizons the changes are mostly within survey noise.",
-                 "The size of the reading depends on the shape of the dose-response; the data cannot choose between a straight line and a curve that flattens above a 25% rise, so the default range covers both.",
+                 "The default reading is the average change after a past surge, whatever its size. In the back-test the size-dependent readings (straight line, bend) add only about 0.5 to 1 point of accuracy over that average, and for surges of 25% or more their ranking of small against large is not reliable. Switch the shape selector to see them; treat large readings as extrapolation.",
                  "Duration is only known when a surge ends: treat that slider as a what-if, not a forecast.",
                  "This is an association across countries, not an experiment: overall inflation and the war are not controlled for after the shock, because the specification measures the total effect."],
 })
