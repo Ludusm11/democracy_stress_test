@@ -102,7 +102,7 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
 details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px}
 summary{cursor:pointer;padding:16px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute);transition:transform .2s}details[open] summary::after{content:"−"}
-.dbody{padding:0 22px 20px;font-size:14px;color:var(--ink2)}.dbody h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 6px}
+.dbody{padding:0 22px 20px;font-size:14px;color:var(--ink2)}.dbody h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 6px}
 .dbody ul{margin:0;padding-left:20px}.dbody li{margin-bottom:6px}
 @media (max-width:760px){.sticky{position:static}.two{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:24px}
   .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .track{grid-column:1/-1;order:3}.row .v{order:2}.chk{margin-left:0;width:100%}}
@@ -166,7 +166,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
     <div class="dbody">
       <p><b>The number on each bar</b> is the change in the outcome that goes with the change in the input you chose, averaged over the EU countries and years in the data. A "typical swing" is the usual gap between a country in a good year and the same country in a bad year, after removing trends shared by all countries. For unemployment it is about ±2.5 percentage points.</p>
       <p>"−3.9 pts" on trust in government means: in country-years where unemployment was about 2.5 points above its usual level, the share trusting the government was about 3.9 points below its usual level. It is an average over countries, not a number for each person, and not specific to France.</p>
-      <h3>Evidence levels</h3>
+      <h2>Evidence levels</h2>
       <ul>
         <li><b>Solid</b>: clear after calibrating against <span id="np"></span> placebo runs of all <span id="nt"></span> comparisons (expected false discoveries below 10%), same direction in 2000–2012 and 2013 on, still clear when any one country is dropped, and next year's value of the input does not explain the outcome as well as this year's.</li>
         <li><b>Likely</b>: clear after the calibration but fails one of the other checks.</li>
@@ -174,13 +174,13 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
         <li><b>No clear effect</b>: the range includes zero. This does not prove there is no effect.</li>
         <li><b>Lenient</b> uses the older rule, which a placebo test showed lets a few false cells through.</li>
       </ul>
-      <h3>Limits</h3>
+      <h2>Limits</h2>
       <ul>
         <li>Associations within countries over time, not experiments. For several inputs the following year's value predicts the outcome almost as well, so the order in time is not established.</li>
         <li>Labour-market inputs move together, as do debt, deficit and bond spreads. Each is credited separately; "holds with unemployment fixed" shows which survive.</li>
         <li>The ESS panel has about 200 country-rounds and the election panel about 110 pairs. V-Dem indices are expert-coded and move slowly. A few signs look backwards; they are shown as found.</li>
       </ul>
-      <h3>Data</h3>
+      <h2>Data</h2>
       <p>Eurobarometer 2001–2026 (GESIS), European Social Survey rounds 1–11, V-Dem v16, ParlGov, PopuList 4.0, PPEG; inputs from Eurostat and the team's government-fall dataset. Results: <code>outputs/model/matrix.csv</code>.</p>
     </div>
   </details>
