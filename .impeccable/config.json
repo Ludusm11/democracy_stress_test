@@ -65,6 +65,24 @@
         ],
         "createdAt": "2026-11-25T16:39:11.370Z",
         "reason": "Archived historical copy of an earlier dashboard version, kept unmodified as a reference; not maintained"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "dashboard/index.html"
+        ],
+        "createdAt": "2026-11-25T16:42:19.403Z",
+        "reason": "Original prototype restored unmodified at the user's request; its design is the historical reference"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "dashboard/index.html"
+        ],
+        "createdAt": "2026-11-25T16:42:19.429Z",
+        "reason": "Original prototype restored unmodified at the user's request; its design is the historical reference"
       }
     ]
   }
