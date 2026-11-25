@@ -59,16 +59,13 @@ select{font:inherit;font-size:13px;padding:7px 8px;border:1px solid var(--line);
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--ink2)}
 .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
 
-.cmp .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.cmp .seg button{padding:5px 11px;font-size:12px}
-.cmp select{width:auto}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
-.tile{border-radius:12px;padding:12px;background:var(--bg2);color:var(--c);border:2px solid transparent}
-.tile.on{border-color:var(--c)}
-.tile .k{font-size:11.5px;font-weight:600;color:var(--ink2)}
-.tile .n{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
-.tile .r{font-size:11.5px;color:var(--ink2)}
-
+.heat{display:grid;gap:6px;align-items:stretch}
+.heat>div{border-radius:9px;padding:9px 6px;text-align:center;font-weight:700;font-size:14px;background:var(--bg2);color:var(--c)}
+.heat .hd{background:none;color:var(--mute);font-size:11.5px;font-weight:600;padding:2px 4px}
+.heat .rl{background:none;color:var(--ink);text-align:left;font-weight:600;font-size:13px;display:flex;align-items:center;padding-left:0}
+.heat .sel{box-shadow:inset 0 0 0 2px var(--c)}
+.heat .na{background:none;color:var(--mute);font-weight:400}
+.cap{font-size:12px;color:var(--mute);margin-top:10px}
 details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 summary{cursor:pointer;padding:13px 18px;font-weight:600;font-size:13px;list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
@@ -114,12 +111,10 @@ details[open] summary::after{content:"−"}
         </div>
       </section>
 
-      <section class="card cmp" style="margin-top:16px">
-        <div class="top">
-          <div class="seg" id="mode"><button type="button" data-m="time" aria-pressed="true">Over time</button><button type="button" data-m="size" aria-pressed="false">Bigger or smaller shock</button></div>
-          <select id="outSel" aria-label="Outcome"></select>
-        </div>
-        <div class="tiles" id="tiles"></div>
+      <section class="card" style="margin-top:16px">
+        <h2 class="lbl" style="margin-bottom:12px">How it develops</h2>
+        <div class="heat" id="heat"></div>
+        <div class="cap">Change in points at each point in time, for the shock you set. Outlined: the time selected on the left. Votes are measured at the next election only.</div>
       </section>
 
       <details>
@@ -145,7 +140,7 @@ details[open] summary::after{content:"−"}
 const D=window.MVP_DATA;
 if(!D){document.querySelector('.wrap').innerHTML='<p>data.js is missing: keep it next to this page.</p>';return;}
 const $=id=>document.getElementById(id);
-const state={scen:D.scenarios[0].id,vals:{},horizon:D.scenarios[0].default_horizon||2,out:'trust_gov',shape:'flat',mode:'time'};
+const state={scen:D.scenarios[0].id,vals:{},horizon:D.scenarios[0].default_horizon||2,shape:'flat'};
 D.scenarios.forEach(s=>{state.vals[s.id]={};s.params.forEach(p=>state.vals[s.id][p.id]=p.default);});
 const scen=()=>D.scenarios.find(s=>s.id===state.scen);
 const fmt=(x,d=1)=>(x>0.05?'+':x<-0.05?'−':'')+Math.abs(x).toFixed(d);
@@ -195,9 +190,6 @@ function buildControls(){
 }
 $('horizon').onchange=e=>{state.horizon=+e.target.value;render();};
 $('shape').onchange=e=>{state.shape=e.target.value;render();};
-$('outSel').innerHTML=D.outcomes.filter(o=>o.kind==='survey').map(o=>`<option value="${o.id}">${esc(o.label)}</option>`).join('');
-$('outSel').onchange=e=>{state.out=e.target.value;render();};
-document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{state.mode=b.dataset.m;render();});
 
 /* main results: one row per outcome */
 const LABEL={trust_gov:['Trust in government','share who trust'],trust_parl:['Trust in parliament','share who trust'],trust_parties:['Trust in political parties','share who trust'],
@@ -216,7 +208,7 @@ function render(){
       <div class="bl af ${k}"><span>After</span><div class="t"><i style="width:${after}%"></i></div><span class="v">${after.toFixed(0)}%</span></div>`;
     return `<div class="row3 ${k}"><div class="name">${esc(lab[0])}<small>${esc(lab[1])}</small></div><div class="bars">${bars}</div>
       <div class="chg">${r.na?'<div class="rg">Not estimated</div>':`<div class="pill ${k}">${fmt(r.c)} pts<span>${WORD[k]}</span></div><div class="rg">likely range ${fmt(r.lo)} to ${fmt(r.hi)}</div>`}</div></div>`;}).join('');
-  drawTiles();
+  drawHeat();
   const main=compute('trust_gov',state.horizon);
   const bt=(D.backtest||[]).filter(b=>b.scenario===s.id&&(!s.grid||(b.outcome==='trust_gov'&&+b.horizon===state.horizon)));
   const ins=bt.filter(b=>b.actual>=b.pred_low&&b.actual<=b.pred_high).length;
@@ -230,17 +222,16 @@ function render(){
   $('thr').textContent=s.threshold||'';
   $('eps').innerHTML=(s.episodes||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   $('srcs').innerHTML=(s.sources||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===state.mode));
 }
 
-/* comparison tiles: the same outcome at each horizon, or at five shock sizes */
-function drawTiles(){
-  const s=scen(),o=D.outcomes.find(x=>x.id===state.out);let items;
-  if(state.mode==='time'){items=hs().map(h=>({key:h.short||h.label,sel:h.value===state.horizon,r:compute(o.id,h.value)}));}
-  else{const p=s.params.find(q=>q.type!=='toggle')||s.params[0];
-    items=[0.15,0.35,0.55,0.75,1].map(f=>{let x=p.min+(p.max-p.min)*f;x=Math.round(x/p.step)*p.step;return{key:(+x.toFixed(1))+(p.unit?' '+p.unit:''),sel:Math.abs(x-state.vals[s.id][p.id])<p.step*1.5,r:compute(o.id,state.horizon,{...state.vals[s.id],[p.id]:x})};});}
-  $('tiles').innerHTML=items.map(it=>{const k=verdict(o.id,it.r);
-    return `<div class="tile ${k}${it.sel?' on':''}"><div class="k">${esc(it.key)}</div><div class="n">${it.r.na?'–':fmt(it.r.c)}</div><div class="r">${it.r.na?'':fmt(it.r.lo)+' to '+fmt(it.r.hi)}</div></div>`;}).join('');
+/* heat table: outcomes x time */
+function drawHeat(){
+  const H=hs(),cols=H.length+1,sv=D.outcomes.filter(o=>o.kind==='survey'),vt=D.outcomes.filter(o=>o.kind!=='survey');
+  let h='<div class="hd"></div>'+H.map(x=>`<div class="hd">${esc(x.short||x.label)}</div>`).join('')+'<div class="hd">Next election</div>';
+  const cell=(o,hv,sel)=>{const r=compute(o.id,hv);if(r.na)return '<div class="na">–</div>';const k=verdict(o.id,r);return `<div class="${k}${sel?' sel':''}" title="likely range ${fmt(r.lo)} to ${fmt(r.hi)}">${fmt(r.c)}</div>`;};
+  sv.forEach(o=>{h+=`<div class="rl">${esc((LABEL[o.id]||[o.label])[0])}</div>`+H.map(x=>cell(o,x.value,x.value===state.horizon)).join('')+'<div class="na"></div>';});
+  vt.forEach(o=>{h+=`<div class="rl">${esc((LABEL[o.id]||[o.label])[0])}</div>`+H.map(()=>'<div class="na"></div>').join('')+cell(o,0,false);});
+  const el=$('heat');el.style.gridTemplateColumns=`minmax(120px,1.6fr) repeat(${cols},minmax(46px,1fr))`;el.innerHTML=h;
 }
 
 buildControls();render();
