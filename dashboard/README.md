@@ -13,13 +13,15 @@
 The original page computes `baseline + Σ effect_per_unit × slider` and adds each parameter's range bounds. That cannot represent E (and gives wrong ranges for S1): there is a base effect and two slopes whose estimates are correlated (adding their separate ranges overstates the uncertainty), the effect only exists above the 15.6% threshold, and the dose-response has two plausible shapes. For S1 the same holds: a base effect plus three slopes with correlated estimates. `outputs/model/e_grid.csv` and `s1_grid.csv` hold the reading and its **joint wild-bootstrap range** at each combination of energy rise × duration, for every outcome and horizon, for a straight line and for a curve that flattens above 25%.
 
 ## Scenarios and the detection rule
-Four scenarios: **U** unemployment rise (`src/build_continuous_panel.py`, the strongest evidence), S1, E and S2. A dot is filled when the 90% range excludes zero; the shaded band is only a guide to wave-to-wave survey noise in a single country, not a test.
+Four scenarios: **U** economic conditions (`src/build_input_race.py`, `src/build_u_grid.py`: unemployment, inflation and energy together), S1, E and S2. A dot is filled when the 90% range excludes zero; the shaded band is only a guide to wave-to-wave survey noise in a single country, not a test.
 
 ## Rebuild
 ```bash
 .venv/bin/python src/build_s1_grid.py
 .venv/bin/python src/build_vote_effects.py
 PYTHONPATH=src .venv/bin/python src/build_continuous_panel.py
+PYTHONPATH=src .venv/bin/python src/build_input_race.py
+PYTHONPATH=src .venv/bin/python src/build_u_grid.py
 .venv/bin/python src/build_dashboard_data.py
 .venv/bin/python src/check_dashboard.py      # must print OK
 .venv/bin/python -m http.server 8766 --directory dashboard

@@ -109,6 +109,7 @@ Run from the project folder with `.venv/bin/python` (notebooks: `jupyter nbconve
 | 3 | `notebooks/Shock_E_energy_price.ipynb` (decisions in `docs/E_decisions.md`) | `outputs/model/e_*.csv` |
 | 4 | `notebooks/Shock_2_financial_crisis_analysis.ipynb` | `outputs/model/s2_*.csv` |
 | 5 | `src/build_vote_effects.py` (vote outcomes for S1 and E: election pairs) | `outputs/model/vote_effects.csv`, `vote_pairs.csv` |
+| 5b | `PYTHONPATH=src src/build_input_race.py` (horse race of eight inputs, placebo, dynamics, who is hurt, France back-cast), then `src/build_u_grid.py` (combined unemployment, inflation, energy model) | `outputs/model/input_*.csv`, `placebo_leads.csv`, `dynamics.csv`, `heterogeneity.csv`, `france_backcast.csv`, `u_grid.csv` |
 | 6 | `src/build_dashboard_data.py`, then `src/check_dashboard.py` | `dashboard/data.js` |
 | once | `src/freeze_e_forecast_2026.py` (refuses to overwrite) | `outputs/forecast/` |
 | parked | `notebooks/Shock_3_integrity_scandal.ipynb` | `outputs/model/s3_*.csv` |

@@ -245,40 +245,53 @@ fc2_rows = [dict(r, episode="France 2008–13 (unemployment +2.5 points)") for r
 D["backtest"] = [r for r in D["backtest"] if r["scenario"] != "S2"] + bt2_rows
 D["france_check"] = [r for r in D["france_check"] if r["scenario"] != "S2"] + fc2_rows
 
-# ---- scenario U: unemployment rise, continuous-exposure panel (src/build_continuous_panel.py) ------------------------------------------
-uc = pd.read_csv(OUT / "u_coefs.csv")
-UN = [float(x) for x in np.arange(0, 15.5, 0.5)]
-cellsU, lagH = {}, {0: 1, 12: 2, 24: 3}
+# ---- scenario U: economic conditions, one joint model per outcome and lag (src/build_input_race.py, src/build_u_grid.py) --------------
+ug = pd.read_csv(OUT / "u_grid.csv").fillna(0.0)
+UA, IA, EA = (sorted(ug[c].unique().tolist()) for c in ("unemp", "inflation", "energy"))
+lagH = {0: 1, 12: 2, 24: 3}
 UID = {"trust_gov": "trust_gov", "trust_parl": "trust_parl", "trust_parties": "trust_parties", "swd": "satisf_dem"}
-for r in uc.itertuples():
-    cellsU[f"{UID[r.outcome]}|{lagH[r.lag_months]}"] = {"line": [round(r.coef * x, 2) for x in UN], "line_low": [round(min(r.ci_low * x, r.ci_high * x), 2) for x in UN],
-                                                       "line_high": [round(max(r.ci_low * x, r.ci_high * x), 2) for x in UN], "n": int(r.n)}
+cellsU, halfU = {}, {}
+for (o, L), gg in ug.groupby(["outcome", "lag_months"]):
+    gg = gg.set_index(["unemp", "inflation", "energy"]).reindex([(a, b, c) for a in UA for b in IA for c in EA])
+    k = f"{UID[o]}|{lagH[L]}"
+    cellsU[k] = {"line": [round(float(v), 2) for v in gg.reading], "line_low": [round(float(v), 2) for v in gg.ci_low], "line_high": [round(float(v), 2) for v in gg.ci_high], "n": int(gg.n.iloc[0])}
+    halfU[k] = round(float(gg.single_half_width.iloc[0]), 1)
 sv = ve.loc[[("S1", "radical_vote"), ("S1", "turnout")]]
-for (sh, oid), r in sv.iterrows():
-    cellsU[f"{oid}|0"] = {"line": [round(float(r.dU_effect * x), 2) for x in UN], "line_low": [round(float(min(r.dU_low * x, r.dU_high * x)), 2) for x in UN],
-                          "line_high": [round(float(max(r.dU_low * x, r.dU_high * x)), 2) for x in UN], "n": int(r.n_pairs)}
-D["grid"]["U"] = {"params": ["unemp_pp"], "axes": [UN], "shapes": False, "cells": cellsU}
-rob = pd.read_csv(OUT / "continuous_unemployment_robustness.csv")
-rt = rob[(rob.outcome == "trust_gov")].set_index("sample")
+for (sh, oid), r in sv.iterrows():          # votes: change per point of unemployment between elections (the other two inputs are not in the vote model)
+    f = lambda v: [round(float(v * a), 2) for a in UA for _ in IA for _ in EA]
+    lo_, hi_ = [min(r.dU_low * a, r.dU_high * a) for a in UA], [max(r.dU_low * a, r.dU_high * a) for a in UA]
+    cellsU[f"{oid}|0"] = {"line": f(r.dU_effect), "line_low": [round(float(v), 2) for v, a in zip(lo_, UA) for _ in IA for _ in EA],
+                          "line_high": [round(float(v), 2) for v, a in zip(hi_, UA) for _ in IA for _ in EA], "n": int(r.n_pairs)}
+D["grid"]["U"] = {"params": ["unemp_pp", "inflation_pp", "energy_pp"], "axes": [UA, IA, EA], "shapes": False, "cells": cellsU}
+ic = pd.read_csv(OUT / "input_core.csv"); ic_ = ic[ic.outcome == "trust_gov"].set_index("input")
+rob = pd.read_csv(OUT / "continuous_unemployment_robustness.csv"); rt = rob[(rob.outcome == "trust_gov")].set_index("sample")
+pl = pd.read_csv(OUT / "placebo_leads.csv"); plg = pl[(pl.outcome == "trust_gov")].set_index("input")
+dyn = pd.read_csv(OUT / "dynamics.csv"); dy = dyn[(dyn.outcome == "trust_gov") & (dyn.input.isin(["rise12", "fall12"]))].set_index("input")
 D["scenarios"].insert(0, {
-    "id": "U", "name": "Unemployment rise", "short": "Unemployment rises in a country, from any cause.", "status": "Estimated · all EU waves 2001–2026", "evidence": "strong",
+    "id": "U", "name": "Economic conditions", "short": "Unemployment, inflation and energy prices move together or apart.", "status": "Estimated · all EU waves 2001–2026", "evidence": "medium",
     "placeholder": False, "grid": True,
-    "evidence_note": f"{int(uc.n.max())} country-waves in 26 countries, within-country changes; negative and significant in every subsample tried",
-    "params": [{"id": "unemp_pp", "label": "Rise in the unemployment rate", "unit": "pp", "min": 0, "max": 15, "step": 0.5, "default": 3, "type": "range",
-                "note": "Observed up to 20 points (Greece 2008–13); a 3-point rise is typical of a recession."}],
+    "evidence_note": f"{int(ug.n.max())} country-waves in 26 countries; unemployment is clear in every outcome and subsample, but its timing against trust is not established",
+    "params": [{"id": "unemp_pp", "label": "Rise in unemployment", "unit": "pp", "min": 0, "max": 15, "step": 1, "default": 3, "type": "range",
+                "note": "Observed up to 20 points (Greece 2008–13); a 3-point rise is typical of a recession."},
+               {"id": "inflation_pp", "label": "Rise in headline inflation", "unit": "pp", "min": 0, "max": 10, "step": 1, "default": 0, "type": "range",
+                "note": "Year-on-year, in percentage points."},
+               {"id": "energy_pp", "label": "Rise in energy-price inflation", "unit": "pp", "min": 0, "max": 60, "step": 10, "default": 0, "type": "range",
+                "note": "Year-on-year, in percentage points. Gas, electricity and fuels."}],
     "horizons": [{"value": 1, "label": "At the time of the survey", "short": "now", "after": "at the time"},
                  {"value": 2, "label": "1 year after the rise", "short": "+1y", "after": "1 year after"},
                  {"value": 3, "label": "2 years after the rise", "short": "+2y", "after": "2 years after"}], "default_horizon": 1,
-    "threshold": "No threshold: unemployment is a continuous exposure. Reading = coefficient x the rise; each outcome is regressed on the 6-month average unemployment rate (Eurostat), lagged 0, 12 or 24 months, with country and wave fixed effects; 90% wild cluster bootstrap by country; France left out. Votes: change between consecutive elections per point of unemployment change (136 pairs).",
-    "episodes": ["All EU countries, Eurobarometer waves 2001–2026, estimated without France", "Includes the 2008–13 crisis (largest rises) and the 2020 and 2022–23 periods"],
-    "sources": ["Eurostat monthly unemployment (une_rt_m)", "Eurobarometer respondent files (GESIS), 2001–2025", "ParlGov and PopuList 4.0; PPEG: election pairs for the vote outcomes"],
-    "country_note": "", "backtest_note": "", "fc_note": "No French episode is checked for this scenario.",
-    "single_q": {f"{UID[r.outcome]}|{lagH[r.lag_months]}": round(float(r.single_half_width), 1) for r in uc.itertuples()},
-    "cautions": ["An association within countries over time with country and wave effects, not an experiment: whatever raises unemployment (a bank crisis, a recession, a policy) also moves trust directly.",
-                 f"The effect is larger inside the 2008-14 crisis and the six stress countries; outside them it is smaller but still negative and significant (trust in government: {rt.loc['excluding six stress countries','coef_per_unit']:.1f} per point without the six stress countries, {rt.loc['2015 onward','coef_per_unit']:.1f} from 2015 on, against {rt.loc['all','coef_per_unit']:.1f} overall).",
-                 "The readings are linear in the size of the rise; above about 10 points they rest on a few countries.",
-                 "Each horizon is a separate estimate (unemployment at that lag), not a cumulative path.",
-                 "Votes: no detectable effect of the unemployment change on the radical vote or turnout; this is a statement about the measurement, not proof of no effect."]})
+    "threshold": "No threshold: each input is a continuous exposure. Each outcome is regressed on the 6-month average of unemployment (Eurostat une_rt_m), headline inflation and energy inflation (HICP), lagged 0, 12 or 24 months, with country and wave fixed effects; France left out. Readings are the combination of the three coefficients with a joint 90% wild cluster bootstrap range. Votes: change between consecutive elections per point of unemployment change (136 pairs); inflation and energy are not in the vote model.",
+    "episodes": ["All EU countries, Eurobarometer waves 2001–2026, estimated without France", "Includes the 2008–13 crisis (largest unemployment rises), 2020, and the 2022–23 energy and inflation surge"],
+    "sources": ["Eurostat monthly unemployment (une_rt_m) and HICP (prc_hicp_manr, prc_hicp_minr)", "Eurobarometer respondent files (GESIS), 2001–2025", "ParlGov and PopuList 4.0; PPEG: election pairs for the vote outcomes"],
+    "country_note": "", "backtest_note": "", "fc_note": "France's own history was predicted (see the notes): the inputs add very little over wave effects alone.",
+    "single_q": {k: v for k, v in halfU.items()},
+    "cautions": [f"Timing is not established. Unemployment 12 months from now predicts today's trust about as well as today's unemployment does (trust in government: {plg.loc['unemp_lead12','coef']:+.2f} against {plg.loc['unemp','coef']:+.2f} per point when both are in). Trust and unemployment may respond to the same economic cycle; read the readings as an association, not as unemployment causing the drop.",
+                 f"Trust recovers when unemployment falls: per point of 12-month change, trust in government moves {dy.loc['rise12','coef']:+.1f} when unemployment rises and {dy.loc['fall12','coef']:+.1f} when it falls.",
+                 f"Unemployment is the one input that stays clear when everything else is controlled. Inflation is borderline ({ic_.loc['inflation','coef']:+.2f} per point for trust in government, range {ic_.loc['inflation','ci_low']:+.2f} to {ic_.loc['inflation','ci_high']:+.2f}) and energy is about zero once unemployment is in.",
+                 f"The unemployment effect is larger in the 2008-14 crisis and the six stress countries; outside them it is smaller but still negative ({rt.loc['excluding six stress countries','coef_per_unit']:.1f} per point without the six stress countries, {rt.loc['2015 onward','coef_per_unit']:.1f} from 2015 on, against {rt.loc['all','coef_per_unit']:.1f} overall).",
+                 "France back-cast: applied to France's own history, the model improves on wave effects alone by only 3-5% for trust in government and parliament, and does worse for satisfaction with democracy. France's unemployment moved little, so its signal is small.",
+                 "The readings are linear; above about 10 points of unemployment they rest on a few countries. Each horizon is a separate estimate, not a cumulative path.",
+                 "Votes: no detectable effect of the unemployment change on the radical vote or turnout; a statement about this measurement, not proof of no effect."]})
 
 # ---- meta -----------------------------------------------------------------------------------------------------------------------
 D["meta"].update({"version": "prototype-0.2",
