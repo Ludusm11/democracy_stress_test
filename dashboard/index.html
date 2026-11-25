@@ -58,7 +58,9 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
 .say{font-size:16px;margin:12px 0}
 .say b.w{color:var(--red)}.say b.g{color:var(--green)}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:6px}
-@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)} .row{grid-template-columns:130px minmax(0,1fr) 80px}}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .track{grid-column:1/-1;order:3}.row .v{order:2}
+  .tabs{flex-wrap:wrap}.tabs button{white-space:nowrap}.tg{margin-left:0;width:100%}.wrap{padding:20px 14px 48px}.card{padding:16px}}
 .what{background:var(--soft);border-radius:14px;padding:16px}
 .what .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.what output{font-weight:700}
 .what input{width:100%;accent-color:var(--ink);margin:10px 0 2px}
@@ -254,6 +256,7 @@ $('isel').onchange=e=>{state.i=e.target.value;state.x=1;state.xn=null;render();}
 $('isz').oninput=e=>{state.xn=+e.target.value;renderInput();};
 const COUNT={govt_falls:{min:0,max:3,step:1,def:1,word:['government fall','government falls']}};
 const nice=v=>{const m=Math.pow(10,Math.floor(Math.log10(Math.abs(v)||1)));return Math.round(v/m*2)/2*m||v;};
+const UG=o=>o.unit.startsWith('%')?'% of people':o.unit.includes('0-10')&&!o.unit.includes('0-100')?'0–10 scale':o.unit.includes('0-100')?'index 0–100':o.unit.includes('0-4')?'0–4 scale':o.unit==='parties'?'number of parties':'points';
 function renderInput(){
   const inp=IN[state.i];$('isel').value=state.i;
   const cs=D.outcomes.map(o=>CELL[inp.id+'|'+o.id]).filter(Boolean);
@@ -269,12 +272,12 @@ function renderInput(){
   const vis=visible(), f=c=>(c.b/c.sx)*X, flo=c=>(c.lo/c.sx)*X, fhi=c=>(c.hi/c.sx)*X, rng=c=>[Math.min(flo(c),fhi(c)),Math.max(flo(c),fhi(c))];
   const clearAll=vis.map(o=>CELL[inp.id+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p'||c.g==='s'));
   // group by family and unit so that bars on one scale share a unit
-  const groups={};clearAll.forEach(c=>{const o=OU[c.o],k=o.family+'|'+U(o);(groups[k]=groups[k]||[]).push(c);});
+  const groups={};clearAll.forEach(c=>{const o=OU[c.o],k=o.family+'|'+UG(o);(groups[k]=groups[k]||[]).push(c);});
   let h='';
   Object.keys(FAMS).forEach(fam=>Object.keys(groups).filter(k=>k.startsWith(fam+'|')).forEach(k=>{
     const L=groups[k].sort((a,b)=>(a.g==='s')-(b.g==='s')||Math.abs(f(b))-Math.abs(f(a)));
     const lo=Math.min(0,...L.map(c=>Math.min(f(c),rng(c)[0]))),hi=Math.max(0,...L.map(c=>Math.max(f(c),rng(c)[1]))),span=(hi-lo)||1,pos=v=>100*(v-lo)/span,z=pos(0);
-    h+=`<h2>${esc(FAMS[fam])}${k.endsWith('parties')?' (number of parties)':''}</h2>`;
+    h+=`<h2>${esc(FAMS[fam])} · ${esc(k.split('|')[1])}</h2>`;
     h+=L.map(c=>{const o=OU[c.o],d=dirOf(c)==='w'&&f(c)*c.b>=0?'w':dirOf(c),eff=f(c);
       // direction depends on sign of the change: if the slider is negative the effect flips
       const good=(eff>0)===o.good_up,dd=good?'g':'w',cls=c.g==='p'?' lik':c.g==='s'?' weak':'',[a,b]=[Math.min(0,eff),Math.max(0,eff)],[rl,rh]=rng(c);
