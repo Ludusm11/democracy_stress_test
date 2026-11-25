@@ -10,7 +10,8 @@
 ```bash
 PYTHONPATH=src .venv/bin/python src/build_annual_inputs.py     # data/processed/country_year_inputs.csv
 PYTHONPATH=src .venv/bin/python src/build_outcome_panels.py    # data/processed/outcomes_long.csv, outcomes_meta.csv, election_pairs.csv
-PYTHONPATH=src .venv/bin/python src/build_matrix.py            # outputs/model/matrix.csv  (about a minute)
+PYTHONPATH=src .venv/bin/python src/build_matrix.py            # outputs/model/matrix.csv  (a minute)
+PYTHONPATH=src .venv/bin/python src/calibrate_matrix.py        # placebo-calibrated q and grades (about 6 minutes)
 PYTHONPATH=src .venv/bin/python src/build_dashboard_matrix.py  # dashboard/data.js
 .venv/bin/python src/check_dashboard.py                        # must print OK
 ```

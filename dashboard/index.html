@@ -106,7 +106,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <div id="ibars"></div>
       <div class="legend">
         <span><i style="background:var(--red)"></i>worse for democracy</span><span><i style="background:var(--green)"></i>better for democracy</span>
-        <span>Line with ends: likely range</span><span>Striped bar: likely, one check failed · Dashed: weak sign</span>
+        <span>Line with ends: likely range</span><span>Striped bar: likely, one check failed · Dashed: weak sign (mostly luck)</span>
       </div>
       <div id="inone"></div>
     </section>
@@ -123,7 +123,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <div class="legend">
         <span><i style="background:var(--red)"></i>worse for democracy</span><span><i style="background:var(--green)"></i>better for democracy</span>
         <span><i style="background:var(--ink2);opacity:.5;width:2px;height:12px"></i>no change</span>
-        <span>Line with ends: likely range</span><span>Striped bar: likely, one check failed · Dashed: weak sign</span>
+        <span>Line with ends: likely range</span><span>Striped bar: likely, one check failed · Dashed: weak sign (mostly luck)</span>
       </div>
       <div id="nonebox"></div>
     </section>
@@ -147,9 +147,9 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <p>Using a typical swing makes inputs comparable: a rise of one point in the Gini index and one point of unemployment are very different things, but a typical swing in each is not. The detail panel shows the effect per unit and lets you try any size.</p>
       <h4>Evidence levels</h4>
       <ul>
-        <li><b>Solid</b>: clear after correcting for all <span id="nt"></span> comparisons at once, same direction in 2000–2012 and 2013 on, still clear when any one country is dropped, and next year's value of the input does not explain the outcome as well as this year's.</li>
-        <li><b>Likely</b>: clear after the correction but fails one of the other checks.</li>
-        <li><b>Weak sign</b>: clear at the usual 10% level but not after the correction; expect some to be luck.</li>
+        <li><b>Solid</b>: clear after calibrating against <span id="np"></span> placebo runs of all <span id="nt"></span> comparisons (expected false discoveries below 10%), same direction in 2000–2012 and 2013 on, still clear when any one country is dropped, and next year's value of the input does not explain the outcome as well as this year's.</li>
+        <li><b>Likely</b>: clear after the calibration but fails one of the other checks.</li>
+        <li><b>Weak sign</b>: clear at the usual 10% level but not after the calibration. In the placebo runs, about <span id="nw"></span> of cells at this level were false, so most of them are probably luck.</li>
         <li><b>No clear effect</b>: the range includes zero. This does not prove there is no effect.</li>
       </ul>
       <h4>Limits</h4>
@@ -169,7 +169,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
 (function(){
 const D=window.MATRIX,$=id=>document.getElementById(id);
 if(!D){document.body.innerHTML='<p style="padding:20px">data.js is missing: keep it next to this page.</p>';return;}
-$('nc').textContent=D.meta.countries;$('yr').textContent=D.meta.years[0]+'–'+D.meta.years[1];$('nt').textContent=D.meta.tests;
+$('nc').textContent=D.meta.countries;$('yr').textContent=D.meta.years[0]+'–'+D.meta.years[1];$('nt').textContent=D.meta.tests;$('np').textContent=D.meta.perms;$('nw').textContent=Math.round(100*D.meta.weak_fdr)+'%';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=(x,d)=>{d=d==null?(Math.abs(x)>=10?0:Math.abs(x)>=1?1:2):d;return (x>0.0000001?'+':x<-0.0000001?'−':'')+Math.abs(x).toFixed(d);};
 const IN=Object.fromEntries(D.inputs.map(i=>[i.id,i])),OU=Object.fromEntries(D.outcomes.map(o=>[o.id,o]));
@@ -208,7 +208,7 @@ function bars(){
       <div class="v ${d}">${fmt(c.b,dec(c.b))} ${U(o)}</div></div>`;};
   let h='';
   if(clear.length)h+=clear.map(row).join(''); else h+='<div class="empty">Nothing here is clear after correcting for the number of comparisons.</div>';
-  if(weak.length)h+=`<h2>Weak signs (may be luck)</h2>`+weak.map(row).join('');
+  if(weak.length)h+=`<h2>Weak signs (about ${Math.round(100*D.meta.weak_fdr)}% of these are expected to be luck)</h2>`+weak.map(row).join('');
   $('bars').innerHTML=h;
   $('bars').querySelectorAll('.row').forEach(r=>{r.onclick=()=>{state.i=r.dataset.i;state.x=1;render();};r.onkeydown=e=>{if(e.key==='Enter')r.click();};});
   $('nonebox').innerHTML=none.length?`<h2>No clear effect</h2><div class="none">${none.map(c=>`<button data-i="${c.i}" class="${state.i===c.i?'on':''}">${esc(IN[c.i].label)}</button>`).join('')}</div>`:'';
@@ -237,7 +237,7 @@ function detail(info){
        ${o.fr!=null?`<div class="cap" id="xf" style="margin-top:8px;font-size:14px;color:var(--ink2)">France today (${o.fr_year}): <b>${o.fr}</b> → about <b>${(o.fr+eff).toFixed(1)}</b></div>`:''}
        <div class="cap" style="margin-top:8px">Scales in a straight line with the size of the change. ${c.n} ${o.family==='election'?'election pairs':'observations'} in ${c.c} countries.</div></div>
      <ul class="checks">
-       ${chk(c.q<=0.10,`Clear after correcting for ${D.meta.tests} comparisons`,`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}, adjusted ${c.q<0.001?'< 0.001':'= '+c.q.toFixed(3)}`)}
+       ${chk(c.q<=0.10,`Clear after calibrating against placebo runs`,`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}; among all cells at least this clear, about ${c.q<0.001?'< 0.1% are expected to be false':(100*c.q).toFixed(1)+'%'}`)}
        ${chk(bs?c.st:null,'Same direction in 2000–2012 and 2013 on',bs?'':'Not enough data in one half')}
        ${chk(c.loo==null?null:c.loo>=0.9,'Not carried by one country',c.loo==null?'':`clear in ${Math.round(100*c.loo)}% of the re-runs that drop one country`)}
        ${o.family==='election'?chk(null,'Timing check','Not available for changes between elections'):chk(!c.tm,'Timing: this year matters more than next year',c.tm?'Next year’s value predicts it about as well, so cause and timing are unclear':'')}

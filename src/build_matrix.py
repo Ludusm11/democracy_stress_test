@@ -15,6 +15,8 @@ Checks on every cell
   independent the effect survives controlling for unemployment (for unemployment itself: for GDP growth)
 
 Grade: robust = q <= 0.10, stable, not timing-ambiguous, and still clear (|t| > 1.645, same sign) in at least 90% of leave-one-country-out re-fits; probable = q <= 0.10 but not stable or timing-ambiguous; suggestive = p < 0.10 but q > 0.10; none otherwise.
+NOTE: the q printed and graded here is Benjamini-Hochberg. src/calibrate_matrix.py then replaces it with a placebo-calibrated q (BH was too optimistic: a placebo
+flagged 3-13 cells) and re-grades; the dashboard uses the calibrated values.
 Run: PYTHONPATH=src .venv/bin/python src/build_matrix.py      (about a minute)
 """
 from pathlib import Path

@@ -34,7 +34,8 @@ for r in R.itertuples():
 inputs = []
 for k, g in R.groupby("input"):
     t = g.iloc[0]; inputs.append({"id": k, "label": t.input_label, "group": t.input_group, "unit": t.input_unit})
-D = {"meta": {"built": "2026-11-27", "families": FAMILY, "cells": len(cells), "tests": int(len(R)), "fdr": 0.10, "draws": 999,
+cal = pd.read_csv(OUT / "matrix_calibration.csv"); weak_fdr = float(cal[cal.p_threshold <= 0.10].fdr.iloc[-1])
+D = {"meta": {"built": "2026-11-27", "families": FAMILY, "cells": len(cells), "tests": int(len(R)), "fdr": 0.10, "draws": 999, "perms": 60, "weak_fdr": round(weak_fdr, 2),
               "years": [int(inp.year.min()), int(inp.year.max())], "countries": 26, "held_out": "France"},
      "inputs": inputs, "outcomes": outcomes, "cells": cells}
 (ROOT / "dashboard/data.js").write_text("// Built by src/build_dashboard_matrix.py from outputs/model/matrix.csv. Do not edit by hand.\nwindow.MATRIX = " + json.dumps(D, separators=(",", ":")) + ";\n", encoding="utf8")
