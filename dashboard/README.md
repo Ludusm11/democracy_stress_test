@@ -16,9 +16,8 @@ PYTHONPATH=src .venv/bin/python src/build_dashboard_matrix.py  # dashboard/data.
 ```
 
 ## What the page shows
-- **Ranking**: for the chosen outcome family and evidence level, each input's summed standardised effect, split into worse and better for democracy.
-- **Matrix**: every input against every outcome; colour is direction, shade is strength, frame is the evidence grade (robust, probable, suggestive).
-- **Detail**: the effect in natural units with its range, a slider to ask "what if it changed by X", France's latest value for context, and the five checks behind the grade.
+- **Pick an outcome**: for one outcome (for example trust in government), a bar per input showing the change that goes with a typical swing in that input, red for worse and green for better, with its likely range. Inputs with no clear effect are listed underneath. Click a bar for the detail: the effect in a sentence, a "what if it moved by X" slider with France's latest value for context, and the checks behind the evidence level.
+- **Everything at a glance**: one dot per input and outcome (size = strength, colour = direction), to see the whole picture; click a dot to open it.
 
 Grades and checks are defined in the header of `src/build_matrix.py` and in the page's "How to read this".
 

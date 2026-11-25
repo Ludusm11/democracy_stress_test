@@ -17,6 +17,13 @@ for r in M.itertuples():
     f = fr.loc[r.outcome] if r.outcome in fr.index else None
     outcomes.append({"id": r.outcome, "label": r.label, "family": r.family, "unit": r.unit, "good_up": bool(r.good_if_up), "source": r.source,
                      "fr": None if (f is None or r.family == "election") else round(float(f.value), 1), "fr_year": None if (f is None or r.family == "election") else int(f.year)})
+# France's latest Eurobarometer values (Standard EB 105.2, spring 2026) from the published tables; the respondent-level panel ends at EB 104.1 (autumn 2025)
+eb = pd.read_csv(PROC / "eurobarometer_france_trust_summary.csv").drop_duplicates(); eb = eb[eb.wave == "Spring 2026"].set_index("indicator").share_pct
+EB105 = {"eb_trust_government": eb["Trust in national government"], "eb_trust_parliament": eb["Trust in national parliament"],
+         "eb_trust_parties": eb["Trust in political parties"], "eb_satisfied_democracy": eb["Satisfied with democracy in France"]}
+for o in outcomes:
+    if o["id"] in EB105:
+        o["fr"], o["fr_year"] = float(EB105[o["id"]]), 2026
 G = {"robust": "r", "probable": "p", "suggestive": "s", "none": "n"}
 cells = []
 for r in R.itertuples():

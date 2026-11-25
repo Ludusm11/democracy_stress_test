@@ -8,127 +8,137 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#f5f6f8; --card:#fff; --ink:#111827; --ink2:#4b5563; --mute:#8a93a3; --line:#e5e8ee; --soft:#f0f2f5;
-  --red:#c0392b; --green:#1a7f4b; --rgb-red:192,57,43; --rgb-green:26,127,75;
+  --bg:#f6f7f9; --card:#fff; --ink:#111827; --ink2:#4b5563; --mute:#8a93a3; --line:#e5e8ee; --soft:#f1f3f6;
+  --red:#d64545; --green:#2a9d6a; --grey:#c3c9d3; --rgb-red:214,69,69; --rgb-green:42,157,106;
   --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0e131b;--card:#151c27;--ink:#e8ecf3;--ink2:#aab4c4;--mute:#7a8699;--line:#243040;--soft:#1c2533;
-  --red:#ff7b6b;--green:#4cc88a;--rgb-red:255,123,107;--rgb-green:76,200,138;color-scheme:dark}}
+  --red:#ff7b6b;--green:#4cc88a;--grey:#445064;--rgb-red:255,123,107;--rgb-green:76,200,138;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f)}
-.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 56px}
-h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.015em}
-.sub{color:var(--ink2);margin:4px 0 18px;max-width:760px}
-.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:16px}
-.lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
-.seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:7px;font-weight:500;font-size:13px;color:var(--ink2)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-:is(button,summary,input,select,.cell,.rk):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0 0 12px}
-/* ranking */
-.rk{display:block;width:100%;text-align:left;all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:9px 8px;border-radius:9px;display:block}
-.rk:hover{background:var(--soft)} .rk.on{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.rk .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.rk .nm{font-weight:600;font-size:13px}
-.rk .ct{font-size:11.5px;color:var(--mute);white-space:nowrap}
-.rk .tr{display:flex;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
-.rk .tr i{display:block;height:100%}
-.rk .gr{font-size:11px;color:var(--mute);margin-top:3px}
-.rk.zero{opacity:.55}
-/* matrix */
-.mx{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:separate;border-spacing:0;font-size:12px}
-th{position:sticky;top:0;background:var(--card);z-index:2;font-weight:500;color:var(--ink2);vertical-align:bottom;padding:6px 3px;border-bottom:1px solid var(--line);min-width:62px;max-width:76px;height:92px;font-size:11px;line-height:1.2}
-th:first-child{left:0;z-index:3;min-width:170px;text-align:left;padding-left:10px}
-td{padding:2px;border-bottom:1px solid var(--line)}
-td.rn{position:sticky;left:0;background:var(--card);z-index:1;font-weight:600;font-size:12px;padding:5px 10px;white-space:nowrap;border-right:1px solid var(--line);cursor:pointer}
-td.rn.on{box-shadow:inset 3px 0 0 var(--ink)}
-.cell{display:flex;align-items:center;justify-content:center;height:34px;min-width:58px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;border:2px solid transparent;color:var(--ink)}
-.cell.sel{outline:2px solid var(--ink);outline-offset:1px}
-.cell.r{border-color:rgba(var(--c),.95)} .cell.p{border:2px dashed rgba(var(--c),.75)} .cell.s{border:2px dotted rgba(var(--c),.45)}
-.cell.n{color:var(--mute);font-weight:400;background:transparent;border-color:transparent}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--ink2);align-items:center}
-.key b{display:inline-block;width:26px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:5px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
+.lead{color:var(--ink2);margin:6px 0 22px;max-width:680px}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);border:1px solid var(--line);background:var(--card)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+:is(button,summary,input,select,.row):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+select{font:inherit;font-weight:600;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;max-width:520px}
+.cap{color:var(--mute);font-size:13px;margin-top:4px}
+.head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.now{font-size:13px;color:var(--ink2);text-align:right}.now b{font-size:22px;color:var(--ink);display:block;letter-spacing:-.01em}
+h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:26px 0 8px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:10px 8px;border-radius:12px;cursor:pointer}
+.row:hover{background:var(--soft)} .row.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
+.row .n{font-weight:600;font-size:14px;line-height:1.25} .row .n small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.track{position:relative;height:26px}
+.track .zero{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink2);opacity:.5;border-radius:1px}
+.track .b{position:absolute;top:3px;height:20px;border-radius:5px}
+.b.w{background:var(--red)} .b.g{background:var(--green)}
+.b.lik{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.35) 5px 8px)}
+.b.weak{background:transparent!important;border:2px dashed var(--c)}
+.track .rg{position:absolute;top:12px;height:2px;background:var(--ink);opacity:.55}
+.track .rg:before,.track .rg:after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--ink)}
+.track .rg:before{left:0}.track .rg:after{right:0}
+.row .v{font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+.v.w{color:var(--red)}.v.g{color:var(--green)}.v.u{color:var(--mute);font-weight:500}
+.none{display:flex;flex-wrap:wrap;gap:6px}
+.none button{all:unset;cursor:pointer;padding:5px 11px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--ink2)}
+.none button.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink2);margin-top:14px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 /* detail */
-.detail{margin-top:16px}
-.dt{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:flex-start}
-.dt h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.b-r{background:var(--ink);color:var(--card)} .b-p{border:1.5px dashed var(--ink);color:var(--ink)} .b-s{border:1.5px dotted var(--mute);color:var(--ink2)} .b-n{background:var(--soft);color:var(--mute)}
-.say{font-size:15px;margin:12px 0 4px} .say b{font-weight:700}
-.worse{color:var(--red)} .better{color:var(--green)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:14px}
-@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-.what{background:var(--soft);border-radius:12px;padding:14px}
-.what .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
-.what output{font-weight:700;font-size:15px}
-.what input{width:100%;accent-color:var(--ink);margin:0}
-.res{display:flex;align-items:baseline;gap:10px;margin-top:12px;flex-wrap:wrap}
-.res .big{font-size:26px;font-weight:700;letter-spacing:-.02em}
-.res small{color:var(--mute)}
-.fr{margin-top:6px;font-size:13px;color:var(--ink2)}
-.chk{list-style:none;margin:0;padding:0;font-size:13px}
-.chk li{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.chk li:last-child{border-bottom:0}
-.chk i{font-style:normal;font-weight:700;width:18px;flex:none;text-align:center}
-.ok i{color:var(--green)} .no i{color:var(--red)} .na i{color:var(--mute)}
-.chk span small{display:block;color:var(--mute);font-size:12px}
-details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-summary{cursor:pointer;padding:13px 18px;font-weight:600;font-size:13px;list-style:none;display:flex;justify-content:space-between}
-summary::-webkit-details-marker{display:none} summary::after{content:"+";color:var(--mute)} details[open] summary::after{content:"−"}
-.dbody{padding:0 18px 16px;font-size:13px;color:var(--ink2)} .dbody h4{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:14px 0 6px}
-.dbody ul{margin:0;padding-left:18px} .dbody li{margin-bottom:5px}
-.empty{color:var(--mute);padding:20px 0;text-align:center}
+.detail{margin-top:18px}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.dh h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.badge{padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.bd-r{background:var(--ink);color:var(--card)}.bd-p{border:2px solid var(--ink);color:var(--ink)}.bd-s{border:2px dashed var(--mute);color:var(--ink2)}.bd-n{background:var(--soft);color:var(--mute)}
+.say{font-size:16px;margin:12px 0}
+.say b.w{color:var(--red)}.say b.g{color:var(--green)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:6px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)} .row{grid-template-columns:130px minmax(0,1fr) 80px}}
+.what{background:var(--soft);border-radius:14px;padding:16px}
+.what .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.what output{font-weight:700}
+.what input{width:100%;accent-color:var(--ink);margin:10px 0 2px}
+.out{font-size:30px;font-weight:700;letter-spacing:-.02em}.out.w{color:var(--red)}.out.g{color:var(--green)}
+.checks{list-style:none;margin:0;padding:0;font-size:14px}
+.checks li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.checks li:last-child{border:0}
+.checks i{font-style:normal;font-weight:800;width:18px;text-align:center;flex:none}
+.ok i{color:var(--green)}.no i{color:var(--red)}.na i{color:var(--mute)}
+.checks small{display:block;color:var(--mute);font-size:12.5px}
+/* overview */
+.ov{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.ov table{border-collapse:collapse;font-size:13px}
+.ov th.c{height:172px;vertical-align:bottom;padding:0 0 6px;min-width:26px;max-width:26px}
+.ov th.c div{transform-origin:bottom left;transform:rotate(-60deg) translateX(14px);white-space:nowrap;width:26px;font-weight:500;font-size:12px;color:var(--ink2)}
+.ov th.fam{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:6px 4px;border-left:1px solid var(--line)}
+.ov td{padding:0;text-align:center;height:34px}
+.ov td.rn{text-align:left;padding:0 12px;font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--card);border-right:1px solid var(--line);cursor:pointer}
+.ov tr:hover td{background:var(--soft)} .ov tr:hover td.rn{background:var(--soft)}
+.dot{display:inline-block;border-radius:50%;cursor:pointer;vertical-align:middle}
+.dot.w{background:var(--red)}.dot.g{background:var(--green)}
+.dot.lik{background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(255,255,255,.45) 3px 5px)}
+.dot.weak{background:transparent!important;border:2px dashed var(--c)}
+details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+summary{cursor:pointer;padding:15px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute)}details[open] summary::after{content:"−"}
+.dbody{padding:0 22px 18px;font-size:14px;color:var(--ink2)}.dbody h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 6px}
+.dbody ul{margin:0;padding-left:20px}.dbody li{margin-bottom:6px}
+.empty{color:var(--mute);text-align:center;padding:24px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>What moves democracy?</h1>
-  <p class="sub">Which economic and social conditions go with changes in trust, participation, voting and democratic quality, across <span id="nc"></span> EU countries, <span id="yr"></span>. France is held out of every estimate. Associations, not experiments.</p>
+  <p class="lead">Across <span id="nc"></span> EU countries (<span id="yr"></span>), which economic and social conditions go with lower or higher trust, voting and democratic quality? France is left out of the estimates.</p>
+  <div class="tabs" id="tabs"><button data-t="out" aria-pressed="true">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button></div>
 
-  <div class="bar">
-    <div><div class="lbl" style="margin-bottom:5px">Outcomes</div><div class="seg" id="fam"></div></div>
-    <div><div class="lbl" style="margin-bottom:5px">Show effects that are</div><div class="seg" id="ev"></div></div>
+  <div id="view-out">
+    <section class="card">
+      <div class="head">
+        <div style="flex:1;min-width:260px"><select id="osel" aria-label="Outcome"></select><div class="cap" id="ocap"></div></div>
+        <div class="now" id="now"></div>
+      </div>
+      <h2>What moves it</h2>
+      <div id="bars"></div>
+      <div class="legend">
+        <span><i style="background:var(--red)"></i>worse for democracy</span><span><i style="background:var(--green)"></i>better for democracy</span>
+        <span><i style="background:var(--ink2);opacity:.5;width:2px;height:12px"></i>no change</span>
+        <span>Line with ends: likely range</span><span>Striped bar: likely, one check failed · Dashed: weak sign</span>
+      </div>
+      <div id="nonebox"></div>
+    </section>
+    <section class="card detail" id="detail"></section>
   </div>
 
-  <div class="grid">
-    <section class="card"><h2>Ranking: what matters most here</h2><div id="rank"></div></section>
+  <div id="view-ov" hidden>
     <section class="card">
-      <h2>Every input against every outcome</h2>
-      <div class="mx" id="mx"></div>
-      <div class="key">
-        <span><b style="background:rgba(var(--rgb-red),.6)"></b>worse for democracy</span><span><b style="background:rgba(var(--rgb-green),.6)"></b>better for democracy</span>
-        <span>Shade: strength of the effect</span><span>Solid frame: robust · dashed: probable · dotted: suggestive</span>
-      </div>
+      <p class="cap" style="margin:0 0 12px;font-size:14px">Each dot is one input against one outcome. Bigger dot, stronger effect. Click a dot to open it. Empty spaces: no clear effect.</p>
+      <div class="ov" id="ov"></div>
+      <div class="legend"><span><i style="background:var(--red);border-radius:50%;width:11px"></i>worse</span><span><i style="background:var(--green);border-radius:50%;width:11px"></i>better</span><span>Solid: solid evidence · striped: likely · dashed ring: weak sign</span></div>
     </section>
   </div>
 
-  <section class="card detail" id="detail"></section>
-
   <details>
-    <summary>How to read this</summary>
+    <summary>What do the numbers mean?</summary>
     <div class="dbody">
-      <h4>What a cell is</h4>
-      <p>One regression per input and outcome across EU countries and years, with country and time fixed effects (each country is compared with its own history, and each period with what happened elsewhere in the same period). "A typical swing" is one standard deviation of the input's variation left over after those fixed effects. The effect is that swing's association with the outcome, in the outcome's own units. The shade shows the effect divided by the outcome's own variation, so different outcomes can be compared.</p>
-      <h4>How the evidence is graded</h4>
+      <p><b>The number on each bar</b> is the change in the outcome that goes with a <b>typical swing</b> in the input. For unemployment, a typical swing is about ±2.4 percentage points: the usual gap between a country in a good year and the same country in a bad year, after removing trends shared by all countries. "−3.7 pts" on trust in government means: in country-years where unemployment was about 2.4 points above its usual level, the share trusting the government was about 3.7 points below its usual level.</p>
+      <p>Using a typical swing makes inputs comparable: a rise of one point in the Gini index and one point of unemployment are very different things, but a typical swing in each is not. The detail panel shows the effect per unit and lets you try any size.</p>
+      <h4>Evidence levels</h4>
       <ul>
-        <li><b>Robust</b>: clear after correcting for all <span id="nt"></span> tests at once (false-discovery rate 10%), the same sign in 2000–2012 and 2013 on, still clear when any single country is dropped, and next year's value of the input does not explain the outcome as well as this year's.</li>
-        <li><b>Probable</b>: clear after the correction, but fails one of the other checks. Treat as a lead.</li>
-        <li><b>Suggestive</b>: clear at the usual 10% level but not after the correction. Expect a share of these to be luck.</li>
-        <li><b>No clear effect</b>: the range includes zero. This is not proof of no effect.</li>
+        <li><b>Solid</b>: clear after correcting for all <span id="nt"></span> comparisons at once, same direction in 2000–2012 and 2013 on, still clear when any one country is dropped, and next year's value of the input does not explain the outcome as well as this year's.</li>
+        <li><b>Likely</b>: clear after the correction but fails one of the other checks.</li>
+        <li><b>Weak sign</b>: clear at the usual 10% level but not after the correction; expect some to be luck.</li>
+        <li><b>No clear effect</b>: the range includes zero. This does not prove there is no effect.</li>
       </ul>
       <h4>Limits</h4>
       <ul>
-        <li>Associations within countries over time. A rise in unemployment also moves trust through everything that comes with it, and for several inputs the next year's value predicts the outcome nearly as well, so the order in time is not established.</li>
-        <li>The ESS panel has about 200 country-rounds and the election panel about 110 pairs. V-Dem indices are expert-coded and move slowly in most EU countries.</li>
-        <li>Inputs move together (unemployment, youth unemployment, the employment rate; debt, deficit and spreads). The ranking credits each separately; the "independent of unemployment" check shows which survive when unemployment is held fixed.</li>
-        <li>A few outcomes have the opposite sign to what you would expect (for example some V-Dem indices rise when unemployment rises). These come from a handful of countries and are shown as found.</li>
+        <li>These are associations within countries over time, not experiments. For several inputs the following year's value predicts the outcome almost as well, so the order in time is not established.</li>
+        <li>Labour-market inputs move together (unemployment, youth unemployment, employment rate), as do debt, deficit and bond spreads. Each is credited separately; the "holds with unemployment fixed" check shows which survive.</li>
+        <li>The ESS panel has about 200 country-rounds and the election panel about 110 pairs. V-Dem indices are expert-coded and move slowly. A few signs look backwards; they are shown as found.</li>
       </ul>
       <h4>Data</h4>
-      <p>Outcomes: Eurobarometer 2001–2026 (GESIS), European Social Survey rounds 1–11, V-Dem v16, ParlGov, PopuList 4.0, PPEG. Inputs: Eurostat (unemployment, HICP, GDP, house prices, government accounts, bond yields, income inequality, poverty, asylum applications) and the team's government-fall dataset. Files: <code>outputs/model/matrix.csv</code>, built by <code>src/build_matrix.py</code>.</p>
+      <p>Eurobarometer 2001–2026 (GESIS), European Social Survey rounds 1–11, V-Dem v16, ParlGov, PopuList 4.0, PPEG; inputs from Eurostat and the team's government-fall dataset. Results: <code>outputs/model/matrix.csv</code> (<code>src/build_matrix.py</code>).</p>
     </div>
   </details>
 </div>
@@ -136,106 +146,103 @@ summary::-webkit-details-marker{display:none} summary::after{content:"+";color:v
 <script src="data.js"></script>
 <script>
 (function(){
-const D=window.MATRIX, $=id=>document.getElementById(id);
+const D=window.MATRIX,$=id=>document.getElementById(id);
 if(!D){document.body.innerHTML='<p style="padding:20px">data.js is missing: keep it next to this page.</p>';return;}
-$('nc').textContent=D.meta.countries; $('yr').textContent=D.meta.years[0]+'–'+D.meta.years[1]; $('nt').textContent=D.meta.tests;
+$('nc').textContent=D.meta.countries;$('yr').textContent=D.meta.years[0]+'–'+D.meta.years[1];$('nt').textContent=D.meta.tests;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=(x,d=1)=>(x>0.05*Math.pow(10,-(d-1))?'+':x<-0.05*Math.pow(10,-(d-1))?'−':'')+Math.abs(x).toFixed(d);
-const dec=v=>Math.abs(v)>=10?1:Math.abs(v)>=1?1:2;
-const FAM=[{id:'eb',name:'Trust (Eurobarometer)'},{id:'ess',name:'Attitudes (ESS)'},{id:'election',name:'Elections'},{id:'vdem',name:'Democracy quality (V-Dem)'},{id:'all',name:'All'}];
-const EV=[{id:'r',name:'Robust'},{id:'rp',name:'Robust + probable'},{id:'rps',name:'+ suggestive'}];
-const GR={r:'Robust',p:'Probable',s:'Suggestive',n:'No clear effect'};
-const state={fam:'eb',ev:'rp',inp:null,out:null,x:1};
-const IN=Object.fromEntries(D.inputs.map(i=>[i.id,i])), OU=Object.fromEntries(D.outcomes.map(o=>[o.id,o]));
-const CELL={}; D.cells.forEach(c=>CELL[c.i+'|'+c.o]=c);
-const shown=c=>c&&state.ev.includes(c.g);
-const outs=()=>D.outcomes.filter(o=>state.fam==='all'||o.family===state.fam);
-// the direction: is the effect good or bad for democracy?
-const dirOf=c=>{const o=OU[c.o];return (c.b>0)===o.good_up?'better':'worse';};
-const rgb=c=>dirOf(c)==='worse'?'var(--rgb-red)':'var(--rgb-green)';
-const alpha=c=>Math.min(1,Math.abs(c.s)/0.45)*0.78+0.12;
+const fmt=(x,d)=>{d=d==null?(Math.abs(x)>=10?0:Math.abs(x)>=1?1:2):d;return (x>0.0000001?'+':x<-0.0000001?'−':'')+Math.abs(x).toFixed(d);};
+const IN=Object.fromEntries(D.inputs.map(i=>[i.id,i])),OU=Object.fromEntries(D.outcomes.map(o=>[o.id,o]));
+const CELL={};D.cells.forEach(c=>CELL[c.i+'|'+c.o]=c);
+const FAMS={eb:'Trust (Eurobarometer)',ess:'Attitudes and participation (ESS)',election:'Elections',vdem:'Democracy quality (V-Dem)'};
+const BADGE={r:['Solid evidence','bd-r'],p:['Likely','bd-p'],s:['Weak sign','bd-s'],n:['No clear effect','bd-n']};
+const state={o:'eb_trust_government',i:null,x:1,tab:'out'};
+const dirOf=c=>((c.b>0)===OU[c.o].good_up)?'g':'w';
+const clean=l=>l.replace(/ \((0-10|0-100|0-4)\)/,'').replace(/, change at the next election/,' (change at the next election)');
+const U=o=>o.unit==='parties'?'parties':'pts';
+const dec=v=>Math.abs(v)>=10?0:Math.abs(v)>=1?1:2;
 
-/* controls */
-function seg(id,list,key){const el=$(id);el.innerHTML=list.map(x=>`<button type="button" data-v="${x.id}" aria-pressed="${state[key]===x.id}">${esc(x.name)}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{state[key]=b.dataset.v;if(key==='fam'){state.out=null;}render();});}
+/* outcome picker */
+$('osel').innerHTML=Object.keys(FAMS).map(f=>`<optgroup label="${esc(FAMS[f])}">`+D.outcomes.filter(o=>o.family===f).map(o=>`<option value="${o.id}">${esc(clean(o.label))}</option>`).join('')+'</optgroup>').join('');
+$('osel').onchange=e=>{state.o=e.target.value;state.i=null;state.x=1;render();};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;render();});
 
-/* ranking: sum of standardised effects over outcomes in view that pass the evidence level */
-function ranking(){
-  const O=outs().map(o=>o.id);
-  return D.inputs.map(i=>{let w=0,b=0,nw=0,nb=0;
-    O.forEach(o=>{const c=CELL[i.id+'|'+o]; if(!shown(c))return; const a=Math.abs(c.s); if(dirOf(c)==='worse'){w+=a;nw++;}else{b+=a;nb++;}});
-    return {i,w,b,nw,nb,score:w+b};}).sort((a,b)=>b.score-a.score||a.i.label.localeCompare(b.i.label));
-}
-function drawRank(R){
-  const mx=Math.max(0.01,...R.map(r=>r.score));
-  $('rank').innerHTML=R.map(r=>`<button class="rk${r.score?'':' zero'}${state.inp===r.i.id?' on':''}" data-i="${r.i.id}">
-    <div class="t"><span class="nm">${esc(r.i.label)}</span><span class="ct">${r.score?`<span class="worse">${r.nw} worse</span> · <span class="better">${r.nb} better</span>`:'no clear effect'}</span></div>
-    <div class="tr"><i style="width:${100*r.w/mx}%;background:var(--red)"></i><i style="width:${100*r.b/mx}%;background:var(--green)"></i></div>
-    <div class="gr">${esc(r.i.group)}</div></button>`).join('');
-  $('rank').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{state.inp=b.dataset.i;state.out=null;pickOut();render();});
-}
-function short(l){return l.replace(/ \(0-10\)/,'').replace('change at the next election','').replace(/, ?$/,'').replace('Satisfaction','Satisf.').replace('Satisfied with','Satisf. with');}
-function drawMatrix(R){
-  const O=outs();
-  let h='<table><thead><tr><th>Input</th>'+O.map(o=>`<th title="${esc(o.label)}">${esc(short(o.label))}</th>`).join('')+'</tr></thead><tbody>';
-  R.forEach(r=>{h+=`<tr><td class="rn${state.inp===r.i.id?' on':''}" data-i="${r.i.id}">${esc(r.i.label)}</td>`;
-    O.forEach(o=>{const c=CELL[r.i.id+'|'+o.id];
-      if(!c){h+='<td><div class="cell n">–</div></td>';return;}
-      const on=shown(c), sel=state.inp===c.i&&state.out===c.o;
-      const style=on?`background:rgba(${rgb(c)},${alpha(c)});--c:${rgb(c)}`:(c.g==='s'||c.g==='p'||c.g==='r')?`--c:${rgb(c)}`:'';
-      h+=`<td><div class="cell ${on?c.g:'n'}${sel?' sel':''}" style="${style}" data-i="${c.i}" data-o="${c.o}" title="${esc(IN[c.i].label)} → ${esc(OU[c.o].label)}: ${GR[c.g]}">${on?fmt(c.s,2).replace('−','−'):'·'}</div></td>`;});
-    h+='</tr>';});
-  $('mx').innerHTML=h+'</tbody></table>';
-  $('mx').querySelectorAll('.cell[data-i]').forEach(e=>e.onclick=()=>{state.inp=e.dataset.i;state.out=e.dataset.o;state.x=1;render();});
-  $('mx').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.inp=e.dataset.i;state.out=null;pickOut();render();});
-}
-function pickOut(){ // strongest shown effect of the selected input in view
-  const O=outs().map(o=>o.id); let best=null;
-  O.forEach(o=>{const c=CELL[state.inp+'|'+o]; if(shown(c)&&(!best||Math.abs(c.s)>Math.abs(best.s)))best=c;});
-  if(!best)O.forEach(o=>{const c=CELL[state.inp+'|'+o]; if(c&&(!best||Math.abs(c.s)>Math.abs(best.s)))best=c;});
-  state.out=best?best.o:null; state.x=1;
+function bars(){
+  const o=OU[state.o], all=D.inputs.map(i=>CELL[i.id+'|'+o.id]).filter(Boolean);
+  const clear=all.filter(c=>c.g==='r'||c.g==='p').sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)), weak=all.filter(c=>c.g==='s').sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)), none=all.filter(c=>c.g==='n');
+  const shown=clear.concat(weak);
+  const lo=Math.min(0,...shown.map(c=>Math.min(c.b,c.lo))),hi=Math.max(0,...shown.map(c=>Math.max(c.b,c.hi))),span=(hi-lo)||1,z=100*(-lo)/span;
+  const pos=v=>100*(v-lo)/span;
+  const row=c=>{const i=IN[c.i],d=dirOf(c),a=Math.min(0,c.b),b=Math.max(0,c.b),cls=c.g==='p'?' lik':c.g==='s'?' weak':'';
+    return `<div class="row${state.i===c.i?' on':''}" data-i="${c.i}" tabindex="0"><div class="n">${esc(i.label)}<small>typical swing ±${c.sx<10?c.sx.toFixed(1):c.sx.toFixed(0)} ${esc(i.unit)}</small></div>
+      <div class="track"><span class="zero" style="left:${z}%"></span><span class="b ${d}${cls}" style="left:${pos(a)}%;width:${Math.max(0.6,pos(b)-pos(a))}%;--c:var(--${d==='w'?'red':'green'})"></span><span class="rg" style="left:${pos(c.lo)}%;width:${Math.max(0.3,pos(c.hi)-pos(c.lo))}%"></span></div>
+      <div class="v ${d}">${fmt(c.b,dec(c.b))} ${U(o)}</div></div>`;};
+  let h='';
+  if(clear.length)h+=clear.map(row).join(''); else h+='<div class="empty">Nothing here is clear after correcting for the number of comparisons.</div>';
+  if(weak.length)h+=`<h2>Weak signs (may be luck)</h2>`+weak.map(row).join('');
+  $('bars').innerHTML=h;
+  $('bars').querySelectorAll('.row').forEach(r=>{r.onclick=()=>{state.i=r.dataset.i;state.x=1;render();};r.onkeydown=e=>{if(e.key==='Enter')r.click();};});
+  $('nonebox').innerHTML=none.length?`<h2>No clear effect</h2><div class="none">${none.map(c=>`<button data-i="${c.i}" class="${state.i===c.i?'on':''}">${esc(IN[c.i].label)}</button>`).join('')}</div>`:'';
+  $('nonebox').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.i=b.dataset.i;state.x=1;render();});
+  return {clear,weak,none};
 }
 
-/* detail */
-function chk(ok,title,sub){return `<li class="${ok===null?'na':ok?'ok':'no'}"><i>${ok===null?'–':ok?'✓':'✗'}</i><span>${title}${sub?`<small>${sub}</small>`:''}</span></li>`;}
-function drawDetail(){
-  const c=CELL[state.inp+'|'+state.out], el=$('detail');
-  if(!c){el.innerHTML='<div class="empty">Click a cell or an input to see the detail.</div>';return;}
-  const i=IN[c.i],o0=OU[c.o],o=Object.assign({},o0,{label:o0.label.replace(/ \((0-10|0-100|0-4)\)/,'').replace(/ \(SD\)/,'')}),dir=dirOf(c),clear=c.g==='r'||c.g==='p'||c.g==='s';
-  const nat=v=>v/c.sx, unitO=o.unit.replace('% of respondents','pts').replace('% of eligible','pts').replace('points of vote','pts of vote').replace('points 0-10','pts (0–10)').replace('points 0-100','pts (0–100)').replace('points 0-4','pts (0–4)');
-  const step=c.sx/4, xmax=3*c.sx; const X=state.x*c.sx;
-  const eff=c.b*state.x, lo=c.lo*state.x, hi=c.hi*state.x, a=Math.min(lo,hi), b=Math.max(lo,hi);
-  const base=o.fr;
-  const sentence=clear?`A typical swing in <b>${esc(i.label.toLowerCase())}</b> (±${c.sx.toFixed(c.sx<10?1:0)} ${esc(i.unit)}) goes with <b class="${dir}">${fmt(c.b,dec(c.b))} ${esc(unitO)}</b> in <b>${esc(o.label.toLowerCase())}</b> (likely range ${fmt(c.lo,dec(c.lo))} to ${fmt(c.hi,dec(c.hi))}), which is <b class="${dir}">${dir} for democracy</b>.`
-    :`No clear link between <b>${esc(i.label.toLowerCase())}</b> and <b>${esc(o.label.toLowerCase())}</b>: a typical swing goes with ${fmt(c.b,dec(c.b))} ${esc(unitO)}, likely range ${fmt(c.lo,dec(c.lo))} to ${fmt(c.hi,dec(c.hi))}, which includes zero.`;
-  const bs=c.be!=null&&c.bl!=null;
-  el.innerHTML=`<div class="dt"><h3>${esc(i.label)} → ${esc(o.label)}</h3><span class="badge b-${c.g}">${GR[c.g]}</span></div>
-   <div class="say">${sentence}</div>
-   <div class="cols">
-     <div class="what"><div class="lbl" style="margin-bottom:8px">What if it changed by…</div>
-       <div class="row"><span>${esc(i.label)}</span><output id="xo">${fmt(X,X<10&&X>-10?1:0)} ${esc(i.unit)}</output></div>
-       <input type="range" id="xs" min="${-3}" max="${3}" step="0.25" value="${state.x}" aria-label="Change in ${esc(i.label)}">
-       <div class="res"><span class="big ${clear?dir:''}" id="xr">${fmt(eff,dec(eff))}</span><span>${esc(unitO)}</span><small id="xrg">likely range ${fmt(a,dec(a))} to ${fmt(b,dec(b))}</small></div>
-       ${base!=null?`<div class="fr" id="xfr">France today (${o.fr_year}): <b>${base}</b> → about <b>${(base+eff).toFixed(1)}</b></div>`:`<div class="fr">${o.family==='election'?'This outcome is a change between two elections, so there is no level for France.':''}</div>`}
-       <div class="fr" style="margin-top:8px;color:var(--mute)">Linear: the effect scales with the size of the swing; beyond the observed range this is extrapolation. n = ${c.n} ${o.family==='election'?'election pairs':'country-periods'} in ${c.c} countries.</div></div>
-     <ul class="chk">
-       ${chk(c.q<=0.10,`Clear after correcting for ${D.meta.tests} tests`,`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}, adjusted q ${c.q<0.001?'< 0.001':'= '+c.q.toFixed(3)}`)}
-       ${chk(bs?c.st:null,'Same direction in 2000–2012 and 2013 on',bs?`${fmt(c.be,2)} early, ${fmt(c.bl,2)} late (per typical swing)`:'Not enough data in one of the halves')}
-       ${chk(c.loo==null?null:c.loo>=0.9,'Not carried by a single country',c.loo==null?'':`still clear in ${Math.round(100*c.loo)}% of the re-fits that drop one country`)}
-       ${o.family==='election'?chk(null,'Timing check','Not available for change-between-elections outcomes'):chk(!c.tm,'Timing: next year’s value does not explain it as well',c.tm?'The following year’s value predicts the outcome about as well, so the order in time is unclear':'')}
-       ${c.i==='unemp'||c.i==='youth_unemp'||c.i==='employment_rate'?'':chk(c.ind,'Holds with unemployment held fixed',c.ind?'':'The effect is not clear once unemployment is in the model')}
+function chk(ok,t,s){return `<li class="${ok===null?'na':ok?'ok':'no'}"><i>${ok===null?'–':ok?'✓':'✗'}</i><span>${t}${s?`<small>${s}</small>`:''}</span></li>`;}
+function detail(info){
+  const el=$('detail'),o=OU[state.o];
+  if(!state.i){const first=(info.clear[0]||info.weak[0]||info.none[0]);state.i=first?first.i:null;}
+  const c=CELL[state.i+'|'+o.id];
+  if(!c){el.innerHTML='<div class="empty">Pick an input above.</div>';return;}
+  const i=IN[c.i],d=dirOf(c),ok=c.g!=='n',ol=clean(o.label).toLowerCase();
+  const sw=c.sx<10?c.sx.toFixed(1):c.sx.toFixed(0), bs=c.be!=null&&c.bl!=null;
+  const say=ok?`When <b>${esc(i.label.toLowerCase())}</b> moves by a typical swing (${sw} ${esc(i.unit)} above its usual level), <b>${esc(ol)}</b> goes with <b class="${d}">${fmt(c.b,dec(c.b))} ${U(o)}</b> (likely range ${fmt(c.lo,dec(c.lo))} to ${fmt(c.hi,dec(c.hi))}). That is <b class="${d}">${d==='w'?'worse':'better'} for democracy</b>.`
+    :`No clear link between <b>${esc(i.label.toLowerCase())}</b> and <b>${esc(ol)}</b>. A typical swing goes with ${fmt(c.b,dec(c.b))} ${U(o)}, but the likely range (${fmt(c.lo,dec(c.lo))} to ${fmt(c.hi,dec(c.hi))}) includes zero.`;
+  const X=state.x*c.sx,eff=c.b*state.x,l=c.lo*state.x,h=c.hi*state.x;
+  el.innerHTML=`<div class="dh"><h3>${esc(i.label)}</h3><span class="badge ${BADGE[c.g][1]}">${BADGE[c.g][0]}</span></div>
+   <div class="say">${say}</div>
+   <div class="two">
+     <div class="what"><div class="t"><span>What if ${esc(i.label.toLowerCase())} moved by</span><output id="xo">${fmt(X,Math.abs(X)<10?1:0)} ${esc(i.unit)}</output></div>
+       <input type="range" id="xs" min="-3" max="3" step="0.25" value="${state.x}" aria-label="Size of the change">
+       <div class="out ${ok?d:''}" id="xr">${fmt(eff,dec(eff))} <span style="font-size:15px;font-weight:600;color:var(--ink2)">${U(o)}</span></div>
+       <div class="cap" id="xg">likely range ${fmt(Math.min(l,h),dec(l))} to ${fmt(Math.max(l,h),dec(h))}</div>
+       ${o.fr!=null?`<div class="cap" id="xf" style="margin-top:8px;font-size:14px;color:var(--ink2)">France today (${o.fr_year}): <b>${o.fr}</b> → about <b>${(o.fr+eff).toFixed(1)}</b></div>`:''}
+       <div class="cap" style="margin-top:8px">Scales in a straight line with the size of the change. ${c.n} ${o.family==='election'?'election pairs':'observations'} in ${c.c} countries.</div></div>
+     <ul class="checks">
+       ${chk(c.q<=0.10,`Clear after correcting for ${D.meta.tests} comparisons`,`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}, adjusted ${c.q<0.001?'< 0.001':'= '+c.q.toFixed(3)}`)}
+       ${chk(bs?c.st:null,'Same direction in 2000–2012 and 2013 on',bs?'':'Not enough data in one half')}
+       ${chk(c.loo==null?null:c.loo>=0.9,'Not carried by one country',c.loo==null?'':`clear in ${Math.round(100*c.loo)}% of the re-runs that drop one country`)}
+       ${o.family==='election'?chk(null,'Timing check','Not available for changes between elections'):chk(!c.tm,'Timing: this year matters more than next year',c.tm?'Next year’s value predicts it about as well, so cause and timing are unclear':'')}
+       ${['unemp','youth_unemp','employment_rate'].includes(c.i)?'':chk(c.ind,'Holds with unemployment held fixed','')}
      </ul></div>`;
-  const xs=$('xs'); xs.oninput=e=>{state.x=+e.target.value; const X=state.x*c.sx, eff=c.b*state.x, l=c.lo*state.x, h=c.hi*state.x;
-    $('xo').textContent=fmt(X,Math.abs(X)<10?1:0)+' '+i.unit; $('xr').textContent=fmt(eff,dec(eff)); $('xrg').textContent=`likely range ${fmt(Math.min(l,h),dec(l))} to ${fmt(Math.max(l,h),dec(h))}`;
-    if(base!=null&&$('xfr'))$('xfr').innerHTML=`France today (${o.fr_year}): <b>${base}</b> → about <b>${(base+eff).toFixed(1)}</b>`;};
+  $('xs').oninput=e=>{state.x=+e.target.value;const X=state.x*c.sx,eff=c.b*state.x,l=c.lo*state.x,h=c.hi*state.x;
+    $('xo').textContent=fmt(X,Math.abs(X)<10?1:0)+' '+i.unit;$('xr').innerHTML=fmt(eff,dec(eff))+` <span style="font-size:15px;font-weight:600;color:var(--ink2)">${U(o)}</span>`;
+    $('xg').textContent=`likely range ${fmt(Math.min(l,h),dec(l))} to ${fmt(Math.max(l,h),dec(h))}`;if(o.fr!=null&&$('xf'))$('xf').innerHTML=`France today (${o.fr_year}): <b>${o.fr}</b> → about <b>${(o.fr+eff).toFixed(1)}</b>`;};
+}
+
+function overview(){
+  const fams=Object.keys(FAMS),O=fams.flatMap(f=>D.outcomes.filter(o=>o.family===f));
+  // order inputs by total strength of clear effects
+  const score=i=>O.reduce((s,o)=>{const c=CELL[i.id+'|'+o.id];return s+(c&&(c.g==='r'||c.g==='p')?Math.abs(c.s):0);},0);
+  const I=D.inputs.slice().sort((a,b)=>score(b)-score(a));
+  let h='<table><thead><tr><th></th>'+fams.map(f=>`<th class="fam" colspan="${D.outcomes.filter(o=>o.family===f).length}">${esc(FAMS[f])}</th>`).join('')+'</tr><tr><th></th>'+O.map(o=>`<th class="c"><div title="${esc(clean(o.label))}">${esc(clean(o.label).replace(/ \(change at the next election\)/,'').slice(0,28))}</div></th>`).join('')+'</tr></thead><tbody>';
+  I.forEach(i=>{h+=`<tr><td class="rn" data-i="${i.id}">${esc(i.label)}</td>`;
+    O.forEach(o=>{const c=CELL[i.id+'|'+o.id];let cell='';
+      if(c&&c.g!=='n'){const d=dirOf(c),sz=c.g==='s'?10:Math.round(10+Math.min(1,Math.abs(c.s)/0.5)*16),cls=c.g==='p'?' lik':c.g==='s'?' weak':'';
+        cell=`<span class="dot ${d}${cls}" style="width:${sz}px;height:${sz}px;--c:var(--${d==='w'?'red':'green'})" data-i="${i.id}" data-o="${o.id}" title="${esc(i.label)} → ${esc(clean(o.label))}: ${BADGE[c.g][0]}"></span>`;}
+      h+=`<td>${cell}</td>`;});
+    h+='</tr>';});
+  $('ov').innerHTML=h+'</tbody></table>';
+  $('ov').querySelectorAll('.dot').forEach(e=>e.onclick=()=>{state.o=e.dataset.o;state.i=e.dataset.i;state.x=1;state.tab='out';render();window.scrollTo(0,0);});
+  $('ov').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.i=e.dataset.i;const best=O.map(o=>CELL[e.dataset.i+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p')).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];if(best)state.o=best.o;state.x=1;state.tab='out';render();window.scrollTo(0,0);});
 }
 
 function render(){
-  seg('fam',FAM,'fam'); seg('ev',EV,'ev');
-  const R=ranking();
-  if(!state.inp)state.inp=R[0].i.id;
-  if(!state.out||!outs().some(o=>o.id===state.out))pickOut();
-  drawRank(R); drawMatrix(R); drawDetail();
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===state.tab));
+  $('view-out').hidden=state.tab!=='out';$('view-ov').hidden=state.tab!=='ov';
+  if(state.tab==='ov'){overview();return;}
+  $('osel').value=state.o;const o=OU[state.o];
+  $('ocap').textContent=o.family==='election'?'Change from one election to the next, in percentage points.':o.unit==='% of respondents'||o.unit==='% of eligible'?'Percentage of people, in percentage points.':o.unit.indexOf('0-100')>=0?'Index from 0 to 100.':o.unit.indexOf('0-10')>=0?'Average answer on a 0 to 10 scale.':'';
+  $('now').innerHTML=o.fr!=null?`<b>${o.fr}${o.unit.startsWith('%')?'%':''}</b>France today (${o.fr_year})`:'';
+  const info=bars();detail(info);
 }
 render();
 })();
