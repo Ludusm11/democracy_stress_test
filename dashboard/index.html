@@ -174,7 +174,7 @@ const IN=Object.fromEntries(D.inputs.map(i=>[i.id,i])),OU=Object.fromEntries(D.o
 const CELL={};D.cells.forEach(c=>CELL[c.i+'|'+c.o]=c);
 const FAMS={eb:'Trust (Eurobarometer)',ess:'Attitudes and participation (ESS)',election:'Elections',vdem:'Democracy quality (V-Dem)'};
 const BADGE={r:['Solid evidence','bd-r'],p:['Likely','bd-p'],s:['Weak sign','bd-s'],n:['No clear effect','bd-n']};
-const state={o:'eb_trust_government',i:'unemp',x:1,tab:'inp',all:false};
+const state={o:'eb_trust_government',i:'unemp',x:1,xn:null,tab:'inp',all:false};
 const CLEAR={};D.outcomes.forEach(o=>CLEAR[o.id]=D.inputs.filter(i=>{const c=CELL[i.id+'|'+o.id];return c&&(c.g==='r'||c.g==='p');}).length);
 const visible=()=>D.outcomes.filter(o=>state.all||CLEAR[o.id]>=2);
 const dirOf=c=>((c.b>0)===OU[c.o].good_up)?'g':'w';
@@ -250,16 +250,22 @@ function detail(info){
 /* input-first view: pick an input, set how much it changes, read every outcome */
 const GROUPS=[...new Set(D.inputs.map(i=>i.group))];
 $('isel').innerHTML=GROUPS.map(g=>`<optgroup label="${esc(g)}">`+D.inputs.filter(i=>i.group===g).map(i=>`<option value="${i.id}">${esc(i.label)}</option>`).join('')+'</optgroup>').join('');
-$('isel').onchange=e=>{state.i=e.target.value;state.x=1;render();};
-$('isz').oninput=e=>{state.x=+e.target.value;renderInput();};
+$('isel').onchange=e=>{state.i=e.target.value;state.x=1;state.xn=null;render();};
+$('isz').oninput=e=>{state.xn=+e.target.value;renderInput();};
+const COUNT={govt_falls:{min:0,max:3,step:1,def:1,word:['government fall','government falls']}};
+const nice=v=>{const m=Math.pow(10,Math.floor(Math.log10(Math.abs(v)||1)));return Math.round(v/m*2)/2*m||v;};
 function renderInput(){
   const inp=IN[state.i];$('isel').value=state.i;
   const cs=D.outcomes.map(o=>CELL[inp.id+'|'+o.id]).filter(Boolean);
-  const sx=cs.map(c=>c.sx).sort((a,b)=>a-b)[Math.floor(cs.length/2)], X=state.x*sx;
-  $('icap').textContent=inp.group+' · a typical swing is about ±'+(sx<10?sx.toFixed(1):sx.toFixed(0))+' '+inp.unit;
-  $('ilabel').textContent='If '+inp.label.toLowerCase()+' changes by';
-  $('io').textContent=fmt(X,Math.abs(X)<10?1:0)+' '+inp.unit;$('isz').value=state.x;
-  $('ihint').textContent=X>=0?'Slide left to see what happens when it falls.':'Slide right to see what happens when it rises.';
+  const sx=cs.map(c=>c.sx).sort((a,b)=>a-b)[Math.floor(cs.length/2)], cnt=COUNT[inp.id];
+  const sl=cnt?{min:cnt.min,max:cnt.max,step:cnt.step,def:cnt.def}:{min:-3*nice(sx),max:3*nice(sx),step:nice(sx)/4,def:nice(sx)};
+  if(state.xn==null||state.xn<sl.min||state.xn>sl.max)state.xn=sl.def;
+  const X=state.xn,sz=$('isz');sz.min=sl.min;sz.max=sl.max;sz.step=sl.step;sz.value=X;
+  const unit=cnt?(Math.abs(X)===1?cnt.word[0]:cnt.word[1]):inp.unit;
+  $('icap').textContent=cnt?inp.group+' · count of early government endings in a year; 0 in most country-years':inp.group+' · a typical swing is about ±'+(sx<10?sx.toFixed(1):sx.toFixed(0))+' '+inp.unit;
+  $('ilabel').textContent='If '+inp.label.toLowerCase()+(cnt?' were':' changes by');
+  $('io').textContent=(cnt?String(X):fmt(X,Math.abs(X)<10?1:0))+' '+unit;
+  $('ihint').textContent=cnt?'Slide to try 0, 1, 2 or 3 falls in a year.':(X>=0?'Slide left to see what happens when it falls.':'Slide right to see what happens when it rises.');
   const vis=visible(), f=c=>(c.b/c.sx)*X, flo=c=>(c.lo/c.sx)*X, fhi=c=>(c.hi/c.sx)*X, rng=c=>[Math.min(flo(c),fhi(c)),Math.max(flo(c),fhi(c))];
   const clearAll=vis.map(o=>CELL[inp.id+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p'||c.g==='s'));
   // group by family and unit so that bars on one scale share a unit
@@ -296,8 +302,8 @@ function overview(){
       h+=`<td>${cell}</td>`;});
     h+='</tr>';});
   $('ov').innerHTML=h+'</tbody></table>';
-  $('ov').querySelectorAll('.dot').forEach(e=>e.onclick=()=>{state.o=e.dataset.o;state.i=e.dataset.i;state.x=1;state.tab='out';render();window.scrollTo(0,0);});
-  $('ov').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.i=e.dataset.i;const best=O.map(o=>CELL[e.dataset.i+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p')).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];state.x=1;state.tab='inp';render();window.scrollTo(0,0);});
+  $('ov').querySelectorAll('.dot').forEach(e=>e.onclick=()=>{state.o=e.dataset.o;state.i=e.dataset.i;state.x=1;state.xn=null;state.tab='out';render();window.scrollTo(0,0);});
+  $('ov').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.i=e.dataset.i;const best=O.map(o=>CELL[e.dataset.i+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p')).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];state.x=1;state.xn=null;state.tab='inp';render();window.scrollTo(0,0);});
 }
 
 function render(){
