@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#f4f5f8; --card:#fff; --ink:#0f172a; --ink2:#475569; --mute:#8592a6; --line:#e4e8ef; --soft:#eff2f7;
-  --red:#e5484d; --green:#2f9e6d; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.05);
+  --bg:#f4f5f8; --card:#fff; --ink:#0f172a; --ink2:#475569; --mute:#5f6c80; --line:#e4e8ef; --soft:#eff2f7;
+  --red:#c8343a; --green:#1c7a50; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.05);
   --f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#74839a;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#74839a;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#8a99b0;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#8a99b0;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
@@ -24,25 +24,26 @@ h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.025em}
 :is(button,summary,input,select,.row,.dot):focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
 /* pills */
 .pills{display:inline-flex;flex-wrap:wrap;gap:6px}
-.pills button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);background:var(--card);border:1px solid var(--line);transition:background .2s,color .2s,transform .15s var(--ease)}
-.pills button:hover{transform:translateY(-1px)} .pills button:active{transform:scale(.97)}
+.pills button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);background:var(--card);border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
+.pills button:hover{border-color:var(--mute)} .pills button:active{transform:scale(.98)}
 .pills button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .pills.sm button{padding:5px 12px;font-size:13px}
 .settings{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 18px;font-size:13px;color:var(--ink2)}
 .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .chk{display:flex;gap:8px;align-items:center;cursor:pointer;margin-left:auto}.chk input{accent-color:var(--ink);width:16px;height:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-.view{animation:fade .35s var(--ease)}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view,.swap{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+::selection{background:var(--ink);color:var(--card)}
 /* controls */
 select{font:inherit;font-weight:600;font-size:17px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;max-width:520px;cursor:pointer;transition:border-color .2s}
 select:hover{border-color:var(--mute)}
 .cap{color:var(--mute);font-size:13px;margin-top:5px}
-.sticky{position:sticky;top:10px;z-index:20;margin-bottom:14px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card.pick{margin-bottom:14px}.sticky{margin-bottom:14px}
+@media (min-width:761px){.sticky{position:sticky;top:10px;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
 .sl{margin-top:16px}
 .sl .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
-.sl output{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.sl output{font-size:24px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;margin:14px 0 6px;background:linear-gradient(to right,var(--ink) var(--p,50%),var(--soft) var(--p,50%));cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s var(--ease)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
@@ -51,23 +52,23 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 b.w,.out.w{color:var(--red)} b.g,.out.g{color:var(--green)}
 h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:24px 0 6px}
 /* bars */
-.row{display:grid;grid-template-columns:210px minmax(0,1fr) 96px;gap:14px;align-items:center;padding:10px 10px;border-radius:14px;cursor:pointer;animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0)*28ms);transition:background .15s}
+.row{display:grid;grid-template-columns:210px minmax(0,1fr) 96px;gap:14px;align-items:center;padding:10px 10px;border-radius:14px;cursor:pointer;transition:background .15s}
 .row:hover{background:var(--soft)} .row.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
-.row .n{font-weight:600;font-size:14px;line-height:1.25} .row .n small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
-.row .go{opacity:0;transition:opacity .15s,transform .2s var(--ease);margin-left:4px;color:var(--mute)} .row:hover .go{opacity:1;transform:translateX(3px)}
+.row .n{font-weight:600;font-size:14px;line-height:1.25} .row .n small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
 .track{position:relative;height:28px}
-.track .zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink2);opacity:.35;border-radius:1px;transition:left .45s var(--ease)}
-.track .b{position:absolute;top:3px;height:22px;border-radius:7px;background:var(--col);transition:left .45s var(--ease),width .45s var(--ease),background-color .3s}
+.track .zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink2);opacity:.35;border-radius:1px;transition:left .3s var(--ease)}
+.track .b{position:absolute;top:3px;height:22px;border-radius:7px;background:var(--col);transition:left .3s var(--ease),width .45s var(--ease),background-color .3s}
 .b.lik{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.4) 5px 8px)}
 .b.weak{background:transparent;border:2px dashed var(--col)}
-.track .rg{position:absolute;top:13px;height:2px;background:var(--ink);opacity:.4;transition:left .45s var(--ease),width .45s var(--ease)}
+.track .rg{position:absolute;top:13px;height:2px;background:var(--ink);opacity:.4;transition:left .3s var(--ease),width .45s var(--ease)}
 .track .rg:before,.track .rg:after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--ink)}.track .rg:before{left:0}.track .rg:after{right:0}
 .row .v{font-weight:700;font-size:15px;text-align:right;white-space:nowrap;color:var(--col);transition:color .3s}
 .row.w{--col:var(--red)}.row.g{--col:var(--green)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink2);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .legend i{display:inline-block;width:16px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span,.chips button{all:unset;padding:5px 12px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--ink2)}
-.chips button{cursor:pointer;transition:background .15s}.chips button:hover{background:var(--line)}
+.chips button{cursor:pointer;transition:background .15s,color .15s}.chips button:hover{background:var(--line)}
+.pickchips button{padding:6px 13px;font-size:14px;font-weight:500}.pickchips button[aria-checked=true]{background:var(--ink);color:var(--card)}
 .empty{color:var(--mute);text-align:center;padding:28px}
 /* detail */
 .dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
@@ -103,8 +104,8 @@ summary{cursor:pointer;padding:16px 22px;font-weight:600;list-style:none;display
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute);transition:transform .2s}details[open] summary::after{content:"−"}
 .dbody{padding:0 22px 20px;font-size:14px;color:var(--ink2)}.dbody h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 6px}
 .dbody ul{margin:0;padding-left:20px}.dbody li{margin-bottom:6px}
-@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:24px}
-  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .track{grid-column:1/-1;order:3}.row .v{order:2}.chk{margin-left:0;width:100%}.sticky{top:6px}}
+@media (max-width:760px){.sticky{position:static}.two{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:24px}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .track{grid-column:1/-1;order:3}.row .v{order:2}.chk{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -118,15 +119,18 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
 
   <div class="pills" id="tabs" role="tablist"><button data-t="inp" aria-pressed="true">Pick an input</button><button data-t="out" aria-pressed="false">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button></div>
   <div class="settings">
-    <span class="lbl">Evidence</span><div class="pills sm" id="std"><button data-m="cal" aria-pressed="true">Calibrated</button><button data-m="len" aria-pressed="false">Lenient</button></div>
+    <span class="lbl">Evidence</span><div class="pills sm" id="std"><button data-m="cal" aria-pressed="true">Strict</button><button data-m="len" aria-pressed="false">Lenient</button></div>
     <span id="stdnote"></span>
     <label class="chk"><input type="checkbox" id="showall"> Include outcomes with little or nothing clear</label>
   </div>
 
   <div id="view-inp" class="view">
+    <section class="card pick">
+      <div class="lbl" style="margin-bottom:10px">Change this</div>
+      <div class="chips pickchips" id="ichips" role="radiogroup" aria-label="Input"></div><div class="cap" id="icap"></div>
+    </section>
     <section class="card sticky">
-      <select id="isel" aria-label="Input"></select><div class="cap" id="icap"></div>
-      <div class="sl"><div class="t"><span id="ilabel"></span><output id="io"></output></div><input type="range" id="isz" aria-label="Size of the change"><div class="cap" id="ihint"></div></div>
+      <div class="sl" style="margin-top:0"><div class="t"><span id="ilabel"></span><output id="io"></output></div><input type="range" id="isz" aria-label="Size of the change"><div class="cap" id="ihint"></div></div>
     </section>
     <section class="card">
       <div class="sum" id="isum" aria-live="polite"></div>
@@ -188,6 +192,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
 const D=window.MATRIX,$=id=>document.getElementById(id);
 if(!D){document.body.innerHTML='<p style="padding:20px">data.js is missing: keep it next to this page.</p>';return;}
 $('nc').textContent=D.meta.countries;$('yr').textContent=D.meta.years[0]+'–'+D.meta.years[1];$('nt').textContent=D.meta.tests;$('np').textContent=D.meta.perms;$('nw').textContent=Math.round(100*D.meta.weak_fdr)+'%';
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dec=v=>Math.abs(v)>=10?0:Math.abs(v)>=1?1:2;
 const fmt=(x,d)=>{d=d==null?dec(x):d;return (x>1e-7?'+':x<-1e-7?'−':'')+Math.abs(x).toFixed(d);};
@@ -220,24 +225,29 @@ $('showall').onchange=e=>{state.all=e.target.checked;built={};render();};
 /* ---------- input view: bars are built once, then updated in place so they glide ---------- */
 const COUNT={govt_falls:{min:0,max:3,step:1,def:1,word:['government fall','government falls']}};
 const nice=v=>{const m=Math.pow(10,Math.floor(Math.log10(Math.abs(v)||1)));return Math.round(v/m*2)/2*m||v;};
-$('isel').innerHTML=[...new Set(D.inputs.map(i=>i.group))].map(g=>`<optgroup label="${esc(g)}">`+D.inputs.filter(i=>i.group===g).map(i=>`<option value="${i.id}">${esc(i.label)}</option>`).join('')+'</optgroup>').join('');
-$('isel').onchange=e=>{state.i=e.target.value;state.xn=null;render();};
+const SHORT={unemp:'Unemployment',youth_unemp:'Youth unemployment',employment_rate:'Employment rate',inflation:'Inflation',food_infl:'Food prices',energy_infl:'Energy prices',gdp_growth:'GDP growth',house_prices:'House-price growth',deficit:'Government balance',debt:'Government debt',spread:'Bond spread',gini:'Inequality',poverty_exclusion:'Poverty risk',asylum_per_1000:'Asylum applications',govt_falls:'Government falls'};
+function drawChips(){
+  const sc=i=>D.outcomes.reduce((t,o)=>{const c=CELL[i.id+'|'+o.id];return t+(isClear(c)?Math.abs(c.s):0);},0);
+  $('ichips').innerHTML=D.inputs.slice().sort((a,b)=>sc(b)-sc(a)).map(i=>`<button role="radio" aria-checked="${i.id===state.i}" data-i="${i.id}">${esc(SHORT[i.id]||i.label)}</button>`).join('');
+  $('ichips').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.i=b.dataset.i;state.xn=null;render();});
+}
 $('isz').oninput=e=>{state.xn=+e.target.value;updateInput();};
+const swap=el=>{el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');};
 let IG=[];
 function buildInput(){
   const inp=IN[state.i],vis=visible(),cs=vis.map(o=>CELL[inp.id+'|'+o.id]).filter(c=>c&&c.g!=='n'&&(c.g!=='s'||true));
   const groups={};cs.forEach(c=>{const o=OU[c.o],k=o.family+'|'+UG(o);(groups[k]=groups[k]||[]).push(c);});
-  IG=[];let h='',n=0;
+  IG=[];let h='';
   Object.keys(FAMS).forEach(fam=>Object.keys(groups).filter(k=>k.startsWith(fam+'|')).forEach(k=>{
     const L=groups[k].sort((a,b)=>(a.g==='s')-(b.g==='s')||Math.abs(b.b/b.sx)-Math.abs(a.b/a.sx));IG.push(L);
     h+=`<h2>${esc(FAMS[fam])} · ${esc(k.split('|')[1])}</h2>`+L.map(c=>{const o=OU[c.o],cls=c.g==='p'?' lik':c.g==='s'?' weak':'';
-      return `<div class="row" data-o="${c.o}" tabindex="0" style="--i:${n++}"><div class="n">${esc(clean(o.label))}<small class="fr"></small></div>
+      return `<div class="row" data-o="${c.o}" tabindex="0"><div class="n">${esc(clean(o.label))}<small class="fr"></small></div>
         <div class="track"><span class="zero"></span><span class="b${cls}"></span><span class="rg"></span></div><div class="v"></div></div>`;}).join('');}));
   $('ibars').innerHTML=cs.length?h:'<div class="empty">No outcome shows a clear effect of this input.</div>';
   $('ibars').querySelectorAll('.row').forEach(r=>{r.onclick=()=>{state.o=r.dataset.o;state.tab='out';render();window.scrollTo({top:0,behavior:'smooth'});};r.onkeydown=e=>{if(e.key==='Enter')r.click();};});
   const none=vis.map(o=>CELL[inp.id+'|'+o.id]).filter(c=>c&&c.g==='n');
   $('inone').innerHTML=none.length?`<h2>No clear effect</h2><div class="chips">${none.map(c=>`<span>${esc(clean(OU[c.o].label).replace(/ \(change at the next election\)/,''))}</span>`).join('')}</div>`:'';
-  built.inp=[state.i,state.len,state.all].join();
+  built.inp=[state.i,state.len,state.all].join();swap($('ibars'));
 }
 function updateInput(){
   const inp=IN[state.i],cs=D.outcomes.map(o=>CELL[inp.id+'|'+o.id]).filter(Boolean),cnt=COUNT[inp.id];
@@ -247,7 +257,7 @@ function updateInput(){
   if(state.xn==null||state.xn<sl.min||state.xn>sl.max)state.xn=sl.def;
   const X=state.xn;z.value=X;fill(z);
   $('icap').textContent=cnt?inp.group+' · count of early government endings in a year, 0 in most country-years':inp.group+' · a typical swing is about ±'+(sx<10?sx.toFixed(1):sx.toFixed(0))+' '+inp.unit;
-  $('ilabel').textContent='If '+inp.label.toLowerCase()+(cnt?' were':' changes by');
+  $('ilabel').textContent='If '+lc(inp.label)+(cnt?' were':' changes by');
   $('io').textContent=cnt?`${X} ${Math.abs(X)===1?cnt.word[0]:cnt.word[1]}`:fmt(X,Math.abs(X)<10?1:0)+' '+inp.unit;
   $('ihint').textContent=cnt?'Slide to try 0, 1, 2 or 3 falls in a year.':'Drag the slider: negative values show what happens when it falls.';
   let best=null,nclear=0;
@@ -260,11 +270,11 @@ function updateInput(){
       row.querySelector('.v').textContent=fmt(eff)+' '+U(o);
       row.querySelector('.fr').textContent=o.fr!=null?`France today ${o.fr}${o.unit.startsWith('%')?'%':''} → about ${(o.fr+eff).toFixed(1)}`:'';
       if(c.g!=='s'){nclear++;if(!best||Math.abs(c.s*X/c.sx)>Math.abs(best.s*X/best.sx))best=c;}});});
-  if(best){const o=OU[best.o],e=(best.b/best.sx)*X;$('isum').innerHTML=Math.abs(X)<1e-9?'Move the slider to see what changes.':`<b>${nclear}</b> outcome${nclear>1?'s':''} clearly move. The strongest relative to its usual variation: <b>${esc(clean(o.label).toLowerCase())}</b>, <b class="${(e>0)===o.good_up?'g':'w'}">${fmt(e)} ${UT(o)}</b>.`;}
+  if(best){const o=OU[best.o],e=(best.b/best.sx)*X;$('isum').innerHTML=Math.abs(X)<1e-9?'Move the slider to see what changes.':`<b>${nclear}</b> outcome${nclear>1?'s':''} clearly move; the strongest effect is on <b>${esc(lc(clean(o.label)))}</b> (<b class="${(e>0)===o.good_up?'g':'w'}">${fmt(e)} ${UT(o)}</b>).`;}
   else $('isum').textContent='No outcome clearly moves with this input.';
 }
 function renderInput(){
-  $('isel').value=state.i;
+  drawChips();
   if(built.inp!==[state.i,state.len,state.all].join()){state.xn=null;buildInput();}
   updateInput();
 }
@@ -281,16 +291,16 @@ $('osel').onchange=e=>{state.o=e.target.value;state.i=null;state.x=1;render();};
 function bars(){
   const o=OU[state.o],all=D.inputs.map(i=>CELL[i.id+'|'+o.id]).filter(Boolean);
   const clear=all.filter(isClear).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)),weak=all.filter(c=>c.g==='s').sort((a,b)=>Math.abs(b.b)-Math.abs(a.b)),none=all.filter(c=>c.g==='n');
-  const shown=clear.concat(weak),lo=Math.min(0,...shown.map(c=>Math.min(c.b,c.lo))),hi=Math.max(0,...shown.map(c=>Math.max(c.b,c.hi))),span=(hi-lo)||1,z=100*(-lo)/span,pos=v=>100*(v-lo)/span;let n=0;
+  const shown=clear.concat(weak),lo=Math.min(0,...shown.map(c=>Math.min(c.b,c.lo))),hi=Math.max(0,...shown.map(c=>Math.max(c.b,c.hi))),span=(hi-lo)||1,z=100*(-lo)/span,pos=v=>100*(v-lo)/span;
   const row=c=>{const i=IN[c.i],d=dirOf(c),cls=c.g==='p'?' lik':c.g==='s'?' weak':'';
-    return `<div class="row ${d}${state.i===c.i?' on':''}" data-i="${c.i}" tabindex="0" style="--i:${n++}"><div class="n">${esc(i.label)}<small>typical swing ±${c.sx<10?c.sx.toFixed(1):c.sx.toFixed(0)} ${esc(i.unit)}</small></div>
+    return `<div class="row ${d}${state.i===c.i?' on':''}" data-i="${c.i}" tabindex="0"><div class="n">${esc(i.label)}<small>typical swing ±${c.sx<10?c.sx.toFixed(1):c.sx.toFixed(0)} ${esc(i.unit)}</small></div>
       <div class="track"><span class="zero" style="left:${z}%"></span><span class="b${cls}" style="left:${pos(Math.min(0,c.b))}%;width:${Math.max(0.6,pos(Math.max(0,c.b))-pos(Math.min(0,c.b)))}%"></span><span class="rg" style="left:${pos(c.lo)}%;width:${Math.max(0.3,pos(c.hi)-pos(c.lo))}%"></span></div>
       <div class="v">${fmt(c.b)} ${U(o)}</div></div>`;};
   $('bars').innerHTML=(clear.length?clear.map(row).join(''):'<div class="empty">Nothing here is clear after the evidence standard.</div>')+(weak.length?`<h2>Weak signs (about ${Math.round(100*D.meta.weak_fdr)}% of these are expected to be luck)</h2>`+weak.map(row).join(''):'');
   $('bars').querySelectorAll('.row').forEach(r=>{r.onclick=()=>{state.i=r.dataset.i;state.x=1;render();};r.onkeydown=e=>{if(e.key==='Enter')r.click();};});
   $('nonebox').innerHTML=none.length?`<h2>No clear effect</h2><div class="chips">${none.map(c=>`<button data-i="${c.i}">${esc(IN[c.i].label)}</button>`).join('')}</div>`:'';
   $('nonebox').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.i=b.dataset.i;state.x=1;render();});
-  const t=clear[0];$('osum').innerHTML=t?`<b>${clear.length}</b> input${clear.length>1?'s':''} clearly move this. The biggest: <b>${esc(IN[t.i].label.toLowerCase())}</b>, <b class="${dirOf(t)}">${fmt(t.b)} ${UT(o)}</b> for a typical swing.`:'No input clearly moves this outcome.';
+  swap($('bars'));const t=clear[0];$('osum').innerHTML=t?`<b>${clear.length}</b> input${clear.length>1?'s':''} clearly move this; the biggest is <b>${esc(lc(IN[t.i].label))}</b>, <b class="${dirOf(t)}">${fmt(t.b)} ${UT(o)}</b> for a typical swing.`:'No input clearly moves this outcome.';
   return {clear,weak,none};
 }
 const chk=(ok,t,s)=>`<li class="${ok===null?'na':ok?'ok':'no'}"><i>${ok===null?'–':ok?'✓':'✗'}</i><span>${t}${s?`<small>${s}</small>`:''}</span></li>`;
@@ -299,9 +309,9 @@ function detail(info){
   if(!state.i){const f=info.clear[0]||info.weak[0]||info.none[0];state.i=f?f.i:null;}
   const c=CELL[state.i+'|'+o.id];
   if(!c){el.innerHTML='<div class="empty">Pick an input above.</div>';return;}
-  const i=IN[c.i],d=dirOf(c),ok=c.g!=='n',ol=clean(o.label).toLowerCase(),sw=c.sx<10?c.sx.toFixed(1):c.sx.toFixed(0),bs=c.be!=null&&c.bl!=null;
-  const say=ok?`When <b>${esc(i.label.toLowerCase())}</b> moves by a typical swing (${sw} ${esc(i.unit)} above its usual level), <b>${esc(ol)}</b> goes with <b class="${d}">${fmt(c.b)} ${U(o)}</b> (likely range ${fmt(c.lo)} to ${fmt(c.hi)}). That is <b class="${d}">${d==='w'?'worse':'better'} for democracy</b>.`
-    :`No clear link between <b>${esc(i.label.toLowerCase())}</b> and <b>${esc(ol)}</b>. A typical swing goes with ${fmt(c.b)} ${U(o)}, but the likely range (${fmt(c.lo)} to ${fmt(c.hi)}) includes zero.`;
+  const i=IN[c.i],d=dirOf(c),ok=c.g!=='n',ol=lc(clean(o.label)),sw=c.sx<10?c.sx.toFixed(1):c.sx.toFixed(0),bs=c.be!=null&&c.bl!=null;
+  const say=ok?`When <b>${esc(lc(i.label))}</b> moves by a typical swing (${sw} ${esc(i.unit)} above its usual level), <b>${esc(ol)}</b> goes with <b class="${d}">${fmt(c.b)} ${U(o)}</b> (likely range ${fmt(c.lo)} to ${fmt(c.hi)}). That is <b class="${d}">${d==='w'?'worse':'better'} for democracy</b>.`
+    :`No clear link between <b>${esc(lc(i.label))}</b> and <b>${esc(ol)}</b>. A typical swing goes with ${fmt(c.b)} ${U(o)}, but the likely range (${fmt(c.lo)} to ${fmt(c.hi)}) includes zero.`;
   const pq=state.len?`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}; Benjamini-Hochberg adjusted q ${c.q<0.001?'< 0.001':'= '+c.q.toFixed(3)}`:`p ${c.p<0.001?'< 0.001':'= '+c.p.toFixed(3)}; among all cells at least this clear, about ${c.q<0.001?'< 0.1% are expected to be false':(100*c.q).toFixed(1)+'% are expected to be false'}`;
   el.innerHTML=`<div class="dh"><h2>${esc(i.label)}</h2><span class="badge ${BADGE[c.g][1]}">${BADGE[c.g][0]}</span></div><div class="say">${say}</div>
    <div class="two"><div class="what"><div class="sl" style="margin:0"><div class="t"><span>What if it moved by</span><output id="xo"></output></div><input type="range" id="xs" min="-3" max="3" step="0.25" value="${state.x}" aria-label="Size of the change">
