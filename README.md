@@ -98,11 +98,29 @@ In VS Code, open the folder and select the **Capstone (.venv Python 3.12)** kern
 
 **Get teammates' changes / share yours:** `git pull` before you start; `git add -A`, `git commit -m "what changed"` and `git push` when you are done. (or just ask ai to commit and push to GitHub for you)
 
+## Shock analyses
+
+Run from the project folder with `.venv/bin/python` (notebooks: `jupyter nbconvert --execute --inplace --ExecutePreprocessor.kernel_name=capstone-democracy`). Order matters only where noted.
+
+| Step | What | Output |
+| --- | --- | --- |
+| 1 | `src/build_radical_vote_panel.py` (radical vote at every EU election) | `data/processed/radical_vote_panel.csv` |
+| 2 | `notebooks/Shock_1_gov_collapse.ipynb` (team's S1), `Shock_1b_timing_clean_events.ipynb`, then `src/build_s1_grid.py` | `outputs/model/s1_*.csv` |
+| 3 | `notebooks/Shock_E_energy_price.ipynb` (decisions in `docs/E_decisions.md`) | `outputs/model/e_*.csv` |
+| 4 | `notebooks/Shock_2_financial_crisis_analysis.ipynb` | `outputs/model/s2_*.csv` |
+| 5 | `src/build_vote_effects.py` (vote outcomes for S1 and E: election pairs) | `outputs/model/vote_effects.csv`, `vote_pairs.csv` |
+| 6 | `src/build_dashboard_data.py`, then `src/check_dashboard.py` | `dashboard/data.js` |
+| once | `src/freeze_e_forecast_2026.py` (refuses to overwrite) | `outputs/forecast/` |
+| parked | `notebooks/Shock_3_integrity_scandal.ipynb` | `outputs/model/s3_*.csv` |
+
 ## What remains open
 
 - Radical vote shares are calculated descriptively in [notebook 03](notebooks/03_radical_voting.ipynb), using PopuList classes linked to PPEG results in [data/reference/](data/reference/). Two judgment calls are still the team's to make: whether to count Les Républicains (and the RPR before it) as far right, as PopuList 4.0 does, and how to split the 2024 New Popular Front, which PPEG reports as one alliance.
 - Linking election votes to CHES party positions: [data/reference/alliance_members.csv](data/reference/alliance_members.csv) lists the parties inside each 2024 French alliance, but no one has checked it against an official list yet. [ches_coverage.csv](outputs/data_audit/ches_coverage.csv) reports, for every election since 1999 in 28 countries, how much of the vote links to CHES parties. Links come from Manifesto IDs, then name plus vote share, then vote shares that sum to an alliance ([ppeg_ches_links.csv](outputs/data_audit/ppeg_ches_links.csv) lists each link with its evidence, none yet checked by a person; [ches_link_precision.csv](outputs/data_audit/ches_link_precision.csv) tests the name and vote method against the ID links).
-- No shock transmission estimates or severity ranges are calculated yet. The site does not present a forecast.
+- Shock estimates now exist for S1, E and S2 (S3 is built and parked). They are associations across countries, with ranges; none is a forecast. See [Shock analyses](#shock-analyses) and the [review checklist](docs/REVIEW_CHECKLIST.md). The public website does not present them.
+- France's radical-vote baseline is a range (35% strict lower bound, 42% with LR, 64% upper bound with all of the NFP): [france_radical_baseline_2024.csv](data/reference/france_radical_baseline_2024.csv). The dashboard shows the lower bound. The team still has to decide on LR and the NFP split.
+- Not solvable from here: respondent-level Eurobarometer (GESIS login), IMF databases (blocked), a time series of French trust before 2024 (CEVIPOF's 15-year review gives only 2009 and 2024 endpoints: [cevipof_trust_france_published.csv](data/processed/cevipof_trust_france_published.csv)), combined shocks (no model for two shocks at once), and a review by someone outside the project.
+- The 2026 energy surge forecast is frozen in [outputs/forecast/](outputs/forecast/README.md); it can be scored when the next Eurobarometer waves are published.
 - The ESS folder contains guidance, but no respondent data yet.
 - The trust surveys ask different questions. Their results stay separate.
 
