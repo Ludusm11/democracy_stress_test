@@ -20,6 +20,7 @@ h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
 .lead{color:var(--ink2);margin:6px 0 22px;max-width:680px}
 .tabs{display:flex;gap:6px;margin-bottom:18px}
 .tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);border:1px solid var(--line);background:var(--card)}
+.what2{background:var(--soft);border-radius:14px;padding:16px;margin:10px 0 4px}.what2 .t{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}.what2 output{font-weight:700;font-size:17px}.what2 input{width:100%;accent-color:var(--ink);margin:10px 0 2px}
 .tg{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--ink2);cursor:pointer}.tg input{accent-color:var(--ink);width:16px;height:16px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 :is(button,summary,input,select,.row):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -92,9 +93,24 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
 <div class="wrap">
   <h1>What moves democracy?</h1>
   <p class="lead">Across <span id="nc"></span> EU countries (<span id="yr"></span>), which economic and social conditions go with lower or higher trust, voting and democratic quality? France is left out of the estimates.</p>
-  <div class="tabs" id="tabs"><button data-t="out" aria-pressed="true">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button><label class="tg"><input type="checkbox" id="showall"> Also show outcomes with little or nothing clear</label></div>
+  <div class="tabs" id="tabs"><button data-t="inp" aria-pressed="true">Pick an input</button><button data-t="out" aria-pressed="false">Pick an outcome</button><button data-t="ov" aria-pressed="false">Everything at a glance</button><label class="tg"><input type="checkbox" id="showall"> Also show outcomes with little or nothing clear</label></div>
 
-  <div id="view-out">
+  <div id="view-inp">
+    <section class="card">
+      <div class="head">
+        <div style="flex:1;min-width:260px"><select id="isel" aria-label="Input"></select><div class="cap" id="icap"></div></div>
+      </div>
+      <div class="what2"><div class="t"><span id="ilabel"></span><output id="io"></output></div><input type="range" id="isz" min="-3" max="3" step="0.25" aria-label="Size of the change"><div class="cap" id="ihint"></div></div>
+      <div id="ibars"></div>
+      <div class="legend">
+        <span><i style="background:var(--red)"></i>worse for democracy</span><span><i style="background:var(--green)"></i>better for democracy</span>
+        <span>Line with ends: likely range</span><span>Striped bar: likely, one check failed · Dashed: weak sign</span>
+      </div>
+      <div id="inone"></div>
+    </section>
+  </div>
+
+  <div id="view-out" hidden>
     <section class="card">
       <div class="head">
         <div style="flex:1;min-width:260px"><select id="osel" aria-label="Outcome"></select><div class="cap" id="ocap"></div></div>
@@ -158,7 +174,7 @@ const IN=Object.fromEntries(D.inputs.map(i=>[i.id,i])),OU=Object.fromEntries(D.o
 const CELL={};D.cells.forEach(c=>CELL[c.i+'|'+c.o]=c);
 const FAMS={eb:'Trust (Eurobarometer)',ess:'Attitudes and participation (ESS)',election:'Elections',vdem:'Democracy quality (V-Dem)'};
 const BADGE={r:['Solid evidence','bd-r'],p:['Likely','bd-p'],s:['Weak sign','bd-s'],n:['No clear effect','bd-n']};
-const state={o:'eb_trust_government',i:null,x:1,tab:'out',all:false};
+const state={o:'eb_trust_government',i:'unemp',x:1,tab:'inp',all:false};
 const CLEAR={};D.outcomes.forEach(o=>CLEAR[o.id]=D.inputs.filter(i=>{const c=CELL[i.id+'|'+o.id];return c&&(c.g==='r'||c.g==='p');}).length);
 const visible=()=>D.outcomes.filter(o=>state.all||CLEAR[o.id]>=2);
 const dirOf=c=>((c.b>0)===OU[c.o].good_up)?'g':'w';
@@ -230,6 +246,43 @@ function detail(info){
     $('xg').textContent=`likely range ${fmt(Math.min(l,h),dec(l))} to ${fmt(Math.max(l,h),dec(h))}`;if(o.fr!=null&&$('xf'))$('xf').innerHTML=`France today (${o.fr_year}): <b>${o.fr}</b> → about <b>${(o.fr+eff).toFixed(1)}</b>`;};
 }
 
+
+/* input-first view: pick an input, set how much it changes, read every outcome */
+const GROUPS=[...new Set(D.inputs.map(i=>i.group))];
+$('isel').innerHTML=GROUPS.map(g=>`<optgroup label="${esc(g)}">`+D.inputs.filter(i=>i.group===g).map(i=>`<option value="${i.id}">${esc(i.label)}</option>`).join('')+'</optgroup>').join('');
+$('isel').onchange=e=>{state.i=e.target.value;state.x=1;render();};
+$('isz').oninput=e=>{state.x=+e.target.value;renderInput();};
+function renderInput(){
+  const inp=IN[state.i];$('isel').value=state.i;
+  const cs=D.outcomes.map(o=>CELL[inp.id+'|'+o.id]).filter(Boolean);
+  const sx=cs.map(c=>c.sx).sort((a,b)=>a-b)[Math.floor(cs.length/2)], X=state.x*sx;
+  $('icap').textContent=inp.group+' · a typical swing is about ±'+(sx<10?sx.toFixed(1):sx.toFixed(0))+' '+inp.unit;
+  $('ilabel').textContent='If '+inp.label.toLowerCase()+' changes by';
+  $('io').textContent=fmt(X,Math.abs(X)<10?1:0)+' '+inp.unit;$('isz').value=state.x;
+  $('ihint').textContent=X>=0?'Slide left to see what happens when it falls.':'Slide right to see what happens when it rises.';
+  const vis=visible(), f=c=>(c.b/c.sx)*X, flo=c=>(c.lo/c.sx)*X, fhi=c=>(c.hi/c.sx)*X, rng=c=>[Math.min(flo(c),fhi(c)),Math.max(flo(c),fhi(c))];
+  const clearAll=vis.map(o=>CELL[inp.id+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p'||c.g==='s'));
+  // group by family and unit so that bars on one scale share a unit
+  const groups={};clearAll.forEach(c=>{const o=OU[c.o],k=o.family+'|'+U(o);(groups[k]=groups[k]||[]).push(c);});
+  let h='';
+  Object.keys(FAMS).forEach(fam=>Object.keys(groups).filter(k=>k.startsWith(fam+'|')).forEach(k=>{
+    const L=groups[k].sort((a,b)=>(a.g==='s')-(b.g==='s')||Math.abs(f(b))-Math.abs(f(a)));
+    const lo=Math.min(0,...L.map(c=>Math.min(f(c),rng(c)[0]))),hi=Math.max(0,...L.map(c=>Math.max(f(c),rng(c)[1]))),span=(hi-lo)||1,pos=v=>100*(v-lo)/span,z=pos(0);
+    h+=`<h2>${esc(FAMS[fam])}${k.endsWith('parties')?' (number of parties)':''}</h2>`;
+    h+=L.map(c=>{const o=OU[c.o],d=dirOf(c)==='w'&&f(c)*c.b>=0?'w':dirOf(c),eff=f(c);
+      // direction depends on sign of the change: if the slider is negative the effect flips
+      const good=(eff>0)===o.good_up,dd=good?'g':'w',cls=c.g==='p'?' lik':c.g==='s'?' weak':'',[a,b]=[Math.min(0,eff),Math.max(0,eff)],[rl,rh]=rng(c);
+      const fr=o.fr!=null?`<small>France today ${o.fr}${o.unit.startsWith('%')?'%':''} → about ${(o.fr+eff).toFixed(1)}</small>`:'';
+      return `<div class="row" data-o="${c.o}" tabindex="0"><div class="n">${esc(clean(o.label))}${fr}</div>
+        <div class="track"><span class="zero" style="left:${z}%"></span><span class="b ${dd}${cls}" style="left:${pos(a)}%;width:${Math.max(0.6,pos(b)-pos(a))}%;--c:var(--${dd==='w'?'red':'green'})"></span><span class="rg" style="left:${pos(rl)}%;width:${Math.max(0.3,pos(rh)-pos(rl))}%"></span></div>
+        <div class="v ${dd}">${fmt(eff,dec(eff))} ${U(o)}</div></div>`;}).join('');}));
+  if(!clearAll.length)h='<div class="empty">No outcome shows a clear effect of this input.</div>';
+  $('ibars').innerHTML=h;
+  $('ibars').querySelectorAll('.row').forEach(r=>{r.onclick=()=>{state.o=r.dataset.o;state.tab='out';render();window.scrollTo(0,0);};r.onkeydown=e=>{if(e.key==='Enter')r.click();};});
+  const none=vis.map(o=>CELL[inp.id+'|'+o.id]).filter(c=>c&&c.g==='n');
+  $('inone').innerHTML=none.length?`<h2>No clear effect</h2><div class="none">${none.map(c=>`<button disabled style="cursor:default">${esc(clean(OU[c.o].label).replace(/ \(change at the next election\)/,''))}</button>`).join('')}</div>`:'';
+}
+
 function overview(){
   const V=visible(),fams=Object.keys(FAMS).filter(f=>V.some(o=>o.family===f)),O=fams.flatMap(f=>V.filter(o=>o.family===f));
   // order inputs by total strength of clear effects
@@ -244,13 +297,14 @@ function overview(){
     h+='</tr>';});
   $('ov').innerHTML=h+'</tbody></table>';
   $('ov').querySelectorAll('.dot').forEach(e=>e.onclick=()=>{state.o=e.dataset.o;state.i=e.dataset.i;state.x=1;state.tab='out';render();window.scrollTo(0,0);});
-  $('ov').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.i=e.dataset.i;const best=O.map(o=>CELL[e.dataset.i+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p')).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];if(best)state.o=best.o;state.x=1;state.tab='out';render();window.scrollTo(0,0);});
+  $('ov').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.i=e.dataset.i;const best=O.map(o=>CELL[e.dataset.i+'|'+o.id]).filter(c=>c&&(c.g==='r'||c.g==='p')).sort((a,b)=>Math.abs(b.s)-Math.abs(a.s))[0];state.x=1;state.tab='inp';render();window.scrollTo(0,0);});
 }
 
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===state.tab));
-  $('view-out').hidden=state.tab!=='out';$('view-ov').hidden=state.tab!=='ov';
+  $('view-inp').hidden=state.tab!=='inp';$('view-out').hidden=state.tab!=='out';$('view-ov').hidden=state.tab!=='ov';
   buildSelect();
+  if(state.tab==='inp'){renderInput();return;}
   if(state.tab==='ov'){overview();return;}
   $('osel').value=state.o;const o=OU[state.o];
   $('ocap').textContent=o.family==='election'?'Change from one election to the next, in percentage points.':o.unit==='% of respondents'||o.unit==='% of eligible'?'Percentage of people, in percentage points.':o.unit.indexOf('0-100')>=0?'Index from 0 to 100.':o.unit.indexOf('0-10')>=0?'Average answer on a 0 to 10 scale.':'';

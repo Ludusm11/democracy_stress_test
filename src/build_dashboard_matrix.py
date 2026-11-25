@@ -23,7 +23,7 @@ EB105 = {"eb_trust_government": eb["Trust in national government"], "eb_trust_pa
          "eb_trust_parties": eb["Trust in political parties"], "eb_satisfied_democracy": eb["Satisfied with democracy in France"]}
 for o in outcomes:
     if o["id"] in EB105:
-        o["fr"], o["fr_year"] = float(EB105[o["id"]]), 2026
+        o["fr"], o["fr_year"] = round(float(EB105[o["id"]]), 1), 2026
 G = {"robust": "r", "probable": "p", "suggestive": "s", "none": "n"}
 cells = []
 for r in R.itertuples():
