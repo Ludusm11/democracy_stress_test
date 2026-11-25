@@ -1,0 +1,21 @@
+outcome,term,n,coef_per_unit,ci_low,ci_high,sample
+trust_gov,unemp,1299,-1.537,-1.901,-1.172,all
+trust_parl,unemp,1273,-1.621,-1.938,-1.259,all
+trust_parties,unemp,1169,-0.893,-1.167,-0.677,all
+swd,unemp,1011,-2.038,-2.322,-1.732,all
+trust_gov,unemp,909,-1.641,-2.102,-1.141,excluding 2008-2014
+trust_parl,unemp,883,-1.81,-2.265,-1.277,excluding 2008-2014
+trust_parties,unemp,831,-1.028,-1.319,-0.748,excluding 2008-2014
+swd,unemp,754,-1.926,-2.287,-1.467,excluding 2008-2014
+trust_gov,unemp,624,-0.864,-1.335,-0.448,2015 onward
+trust_parl,unemp,598,-0.663,-0.991,-0.314,2015 onward
+trust_parties,unemp,572,0.146,-0.029,0.318,2015 onward
+swd,unemp,598,-0.934,-1.477,-0.356,2015 onward
+trust_gov,unemp,285,-1.131,-2.281,-0.104,2001-2007
+trust_parl,unemp,285,-0.892,-1.946,0.099,2001-2007
+trust_parties,unemp,259,-0.462,-1.076,0.158,2001-2007
+swd,unemp,156,-1.284,-2.123,-0.451,2001-2007
+trust_gov,unemp,987,-0.898,-1.462,-0.361,excluding six stress countries
+trust_parl,unemp,967,-0.892,-1.465,-0.344,excluding six stress countries
+trust_parties,unemp,887,-0.534,-0.92,-0.153,excluding six stress countries
+swd,unemp,769,-1.654,-2.019,-1.298,excluding six stress countries
