@@ -101,6 +101,69 @@
         ],
         "createdAt": "2026-11-26T14:23:40.542Z",
         "reason": "The look before the redesign, kept unmodified as a reference copy; not shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "dashboard/index.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.352Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "dashboard/legacy/index.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.373Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "dashboard/legacy/index_original.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.394Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "archive/dashboard_v1/1_original_prototype/index.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.414Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "archive/dashboard_v1/3_scenario_dashboard_latest/index.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.438Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "archive/dashboard_matrix_latest/index.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.457Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "archive/dashboard_v1/2_scenario_dashboard_S1_E_S2/index_before_redesign.html"
+        ],
+        "createdAt": "2026-11-26T14:28:01.482Z",
+        "reason": "DESIGN.md documents only the redesigned scenario dashboard (Public Sans); this is a different or earlier page kept as it was, not governed by that system"
       }
     ]
   }
