@@ -5,140 +5,140 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Democracy Stress Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --ink:#1f2430; --ink2:#454d5c; --mute:#5b6475; --ground:#ffffff; --panel:#f4f2ee; --line:#e3dfd6; --white:#fff;
-  --primary:#3b4150; --primary-dark:#2b303b; --tint:#efece6; --accent:#a9b8c6; --accent-edge:#6f8196; --noise:#ece8df;
-  --worse:#b0473b; --better:#3b7a5c;
-  --f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.16,1,.3,1); color-scheme:light}
+  --bg:#f4f5f8; --card:#fff; --ink:#0f172a; --ink2:#475569; --mute:#5f6c80; --line:#e4e8ef; --soft:#eff2f7;
+  --red:#c8343a; --green:#1c7a50; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.05);
+  --f:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.2,.8,.2,1); color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#8a99b0;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1018;--card:#131a25;--ink:#e9eef6;--ink2:#a9b5c6;--mute:#8a99b0;--line:#212c3b;--soft:#1a2331;--red:#ff6b70;--green:#43d18c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);color-scheme:dark}
 *{box-sizing:border-box}
-html{scrollbar-color:var(--line) transparent}
-body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 var(--f);font-variant-numeric:tabular-nums}
-::selection{background:var(--primary);color:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--card)}
 h1,h2,h3,p{margin:0}
-:is(button,select,input,summary,[role=tab],tr[tabindex]):focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-/* top bar */
-.bar{background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 32px;min-height:68px;flex-wrap:wrap}
-.bar h1{font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;display:flex;flex-direction:column;line-height:1.25;padding:10px 0}
-.bar .sub{font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;color:var(--ink2);font-weight:600;font-size:14.5px;border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
-.tabs button:hover{background:var(--panel)}
-.tabs button[aria-selected=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
-.tabs button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.tabs b{font-weight:800;margin-right:7px}
-.badge{margin-left:auto;font-size:13px;color:var(--ink2);background:var(--panel);border-radius:999px;padding:6px 13px;white-space:nowrap}
-.badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--better);margin-right:8px;vertical-align:0}
+:is(button,summary,input,select,.oc[tabindex]):focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 70px}
+/* header */
+.head-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+h1{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.lead{color:var(--ink2);margin:6px 0 18px;max-width:640px}
+.icon{all:unset;color:var(--ink);cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);transition:transform .2s var(--ease)}
+.icon:hover{transform:rotate(20deg)}
+.nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px}
+.pills{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pills button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);background:var(--card);border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
+.pills button:hover{border-color:var(--mute)}.pills button:active{transform:scale(.98)}
+.pills button[aria-selected=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pills button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pills b{font-weight:700;margin-right:7px}
+.badge{font-size:13px;color:var(--ink2);background:var(--soft);border-radius:999px;padding:6px 13px;white-space:nowrap}
+.badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px}
 .badge.ph{background:#f3e6c4;color:#4a3500;font-weight:600}.badge.ph:before{background:#b9770e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
 /* layout */
-.wrap{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;grid-template-areas:"ctl top side" "ctl dose side";grid-template-rows:auto 1fr;min-height:calc(100vh - 68px)}
-.ctl{grid-area:ctl;background:var(--panel);padding:26px 24px;display:flex;flex-direction:column;gap:22px}
-.top{grid-area:top;padding:28px 36px 0;min-width:0}.dose{grid-area:dose;padding:0 36px 40px;min-width:0}
-.side{grid-area:side;border-left:1px solid var(--line);padding:28px 28px 40px;background:var(--white)}
-@media (max-width:1180px){.wrap{grid-template-columns:270px minmax(0,1fr);grid-template-areas:"ctl top" "ctl dose" "side side"}.side{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ctl" "dose" "side";grid-template-rows:auto}.bar h1{padding:0}.top{padding:20px 16px 0}.dose{padding:0 16px 24px}.side{padding:20px 16px}.bar{padding:12px 16px;gap:10px}.badge{margin-left:0}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}.tabs button{display:block;padding:8px 8px;font-size:13px;line-height:1.25;border-radius:12px}.tabs b{display:block;margin:0 0 2px}.head h2{font-size:21px}}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;grid-template-areas:"ctl top side" "ctl dose side";gap:16px;align-items:start}
+.ctl{grid-area:ctl;display:flex;flex-direction:column;gap:20px}
+@media (min-width:1181px){.ctl{position:sticky;top:12px}}
+.top{grid-area:top}.dose{grid-area:dose}.side{grid-area:side;display:flex;flex-direction:column;gap:16px}
+@media (max-width:1180px){.grid{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"ctl top" "ctl dose" "side side"}}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ctl" "dose" "side"}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:24px}.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}.pills button{display:block;padding:8px;font-size:13px;line-height:1.25;border-radius:14px}.pills b{display:block;margin:0 0 2px}}
 /* controls */
-.start{background:var(--tint);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink)}.start b{display:block;font-size:15.5px;margin-bottom:2px;color:var(--primary-dark)}
-.start-m{display:none;background:var(--tint);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
+.start{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14.5px}.start b{display:block;font-size:15px;margin-bottom:2px}
+.start-m{display:none;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
 @media (max-width:760px){.start{display:none}.start-m{display:block}}
-.ctl h2{font-size:18px;font-weight:800}
-.ctl .desc{font-size:14px;color:var(--ink2);margin-top:4px}
+.ctl h2{font-size:18px;font-weight:700}.ctl .desc{font-size:14px;color:var(--ink2);margin-top:4px}
 .pr label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:14.5px}
-.pr output{font-weight:800;font-size:19px;white-space:nowrap;color:var(--primary-dark)}
+.pr output{font-weight:700;font-size:19px;white-space:nowrap}
 .pr .n{font-size:13.5px;color:var(--mute);margin-top:4px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;margin:14px 0 6px;background:linear-gradient(to right,var(--primary) var(--p,50%),#d9d4c8 var(--p,50%));cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--primary);box-shadow:0 1px 5px rgba(31,36,48,.25);transition:box-shadow .2s}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary)}
-input[type=range].hint::-webkit-slider-thumb{box-shadow:0 0 0 7px #d9dee4,0 1px 5px rgba(31,36,48,.25)}
-select{font:inherit;font-size:14.5px;padding:10px 11px;border:1px solid #cfc9bb;border-radius:8px;background:#fff;color:var(--ink);width:100%}
-.tog{display:flex;gap:8px;margin-top:8px}.tog button{all:unset;cursor:pointer;padding:8px 18px;border:1px solid #cfc9bb;border-radius:999px;font-size:14.5px;background:#fff}.tog button[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;margin:14px 0 6px;background:linear-gradient(to right,var(--ink) var(--p,50%),var(--soft) var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s var(--ease),box-shadow .2s}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range].hint::-webkit-slider-thumb{box-shadow:0 0 0 7px var(--line),0 2px 8px rgba(0,0,0,.25)}
+select{font:inherit;font-weight:600;font-size:14.5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%;cursor:pointer;transition:border-color .2s}
+select:hover{border-color:var(--mute)}
+.tog{display:flex;gap:8px;margin-top:8px}.tog button{all:unset;cursor:pointer;padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink2);background:var(--card)}.tog button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .field>label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
-.note{font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:14px}
-.live{color:var(--worse)}
+.note{font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:14px}.live{color:var(--red)}
 /* centre */
-.head h2{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.2;max-width:34ch;text-wrap:balance}
+.head h2{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.2;max-width:34ch;text-wrap:balance}
 .head p{color:var(--ink2);margin-top:8px;max-width:72ch;font-size:15.5px}
-.head .v{font-weight:800}.worse{color:var(--worse)}.better{color:var(--better)}.nil{color:var(--ink2)}
-.chip{display:inline-block;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;margin-right:8px;background:var(--panel)}
-.chip.worse{background:#f6e3df;color:#9a3a2f}.chip.better{background:#e0eee6;color:#2f6a4e}
+.head .v{font-weight:700}.worse{color:var(--red)}.better{color:var(--green)}.nil{color:var(--ink2)}
+.chip{display:inline-block;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;margin-right:8px;background:var(--soft);color:var(--ink2)}
+.chip.worse{background:color-mix(in srgb,var(--red) 13%,var(--card));color:var(--red)}.chip.better{background:color-mix(in srgb,var(--green) 13%,var(--card));color:var(--green)}
 .fan{margin-top:16px}.fan svg{width:100%;height:auto;display:block}
 .fan .reveal{animation:open .8s var(--ease)}
 @keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-svg text{fill:var(--mute);font:14.5px var(--f)}svg text.lb{fill:var(--ink);font-weight:800;font-size:18px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}svg text.l2{fill:var(--ink2);font-size:13.5px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+svg text{fill:var(--mute);font:14.5px var(--f)}
+svg text.lb{fill:var(--ink);font-weight:700;font-size:18px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+svg text.l2{fill:var(--ink2);font-size:13.5px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--ink2);margin-top:8px}.key i{display:inline-block;vertical-align:middle;margin-right:6px}
-.sec{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}.sec h2{font-size:18px;font-weight:800}.sec p{font-size:14px;color:var(--ink2);margin:4px 0 10px}
+.sec h2{font-size:18px;font-weight:700}.sec p{font-size:14px;color:var(--ink2);margin:4px 0 10px}
 /* outcomes list */
+.side h2{font-size:18px;font-weight:700}
+.verdict{font-size:15px;margin:6px 0 4px}.rt{font-size:13.5px;color:var(--ink2);margin-top:2px}
 .oc-h{font-size:14.5px;font-weight:700;color:var(--ink2);margin:20px 0 4px}
-.oc{padding:14px 12px;margin:0 -12px;border-bottom:1px solid var(--line);border-radius:8px;cursor:default}
-.oc[tabindex]{cursor:pointer;transition:background .15s}.oc[tabindex]:hover{background:var(--panel)}.oc.on{background:var(--tint)}
+.oc{padding:14px 12px;margin:0 -12px;border-bottom:1px solid var(--line);border-radius:14px;cursor:default}
+.oc[tabindex]{cursor:pointer;transition:background .15s}.oc[tabindex]:hover{background:var(--soft)}.oc.on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
 .oc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.oc-name{font-weight:700;font-size:15px;line-height:1.25}
-.oc-val{font-weight:800;font-size:21px;letter-spacing:-.02em;white-space:nowrap}.oc-val small{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:0}
-.oc-bar{position:relative;height:14px;margin:10px 0 8px;background:var(--panel);border-radius:8px}
-.oc-bar .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
-.oc-bar .f{position:absolute;top:2px;height:10px;border-radius:8px;background:#cfc9bb}
-.oc.worse .f{background:var(--worse)}.oc.better .f{background:var(--better)}
-.oc-bar .rg{position:absolute;top:6px;height:2px;background:var(--ink);opacity:.55}
+.oc-name{font-weight:600;font-size:15px;line-height:1.25}
+.oc-val{font-weight:700;font-size:21px;letter-spacing:-.02em;white-space:nowrap}.oc-val small{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:0}
+.oc-bar{position:relative;height:14px;margin:10px 0 8px;background:var(--soft);border-radius:8px}
+.oc-bar .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink2);opacity:.45}
+.oc-bar .f{position:absolute;top:2px;height:10px;border-radius:8px;background:var(--mute);opacity:.5;transition:left .3s var(--ease),width .45s var(--ease)}
+.oc.worse .f{background:var(--red);opacity:1}.oc.better .f{background:var(--green);opacity:1}
+.oc-bar .rg{position:absolute;top:6px;height:2px;background:var(--ink);opacity:.45}
 .oc-meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--ink2)}
-.oc-meta b{font-weight:700;color:var(--ink)}.oc.worse .oc-meta b,.oc.worse .oc-val{color:var(--worse)}.oc.better .oc-meta b,.oc.better .oc-val{color:var(--better)}
+.oc-meta b{font-weight:700;color:var(--ink)}.oc.worse .oc-meta b,.oc.worse .oc-val{color:var(--red)}.oc.better .oc-meta b,.oc.better .oc-val{color:var(--green)}
 .oc.none .oc-name,.oc.none .oc-val{color:var(--ink2)}
-/* right column */
-.side h2{font-size:18px;font-weight:800}
-.rt{font-size:13.5px;color:var(--ink2);margin-top:2px}
-.verdict{font-size:15px;margin:6px 0 4px;color:var(--ink)}
-.stats{margin:10px 0 0;padding:0}.stats div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.stats dt{font-size:18px;font-weight:800;margin:0}.stats dd{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.3}
+.stats{margin:10px 0 0;padding:0}.stats div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.stats dt{font-size:18px;font-weight:700;margin:0}.stats dd{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.3}
 .fr{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}.fr .t{font-weight:600}
-details{margin:30px 36px 40px;border-top:1px solid var(--line)}
-summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute);font-weight:400}details[open] summary::after{content:"−"}
-.dbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;font-size:14px;color:var(--ink2);padding-bottom:20px}
-@media (max-width:900px){.dbody{grid-template-columns:minmax(0,1fr)}details{margin:24px 16px}}
-.dbody h3{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:6px}.dbody ul{margin:0;padding-left:18px}.dbody li{margin-bottom:5px}
+.dbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;font-size:14px;color:var(--ink2);padding-top:14px}
+@media (max-width:900px){.dbody{grid-template-columns:minmax(0,1fr)}}
+.dbody h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}.dbody ul{margin:0;padding-left:18px}.dbody li{margin-bottom:5px}
 @media (max-width:760px){svg text{font-size:21px}svg text.lb{font-size:27px}svg text.l2{font-size:19px}.key{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="bar">
-  <h1>Democracy Stress Test<span class="sub">France · estimates from past EU episodes</span></h1>
-  <div class="tabs" id="scenList" role="tablist" aria-label="Scenario"></div>
-  <span class="badge" id="phBadge"></span>
-</header>
-
 <div class="wrap">
-  <aside class="ctl" aria-label="Set the shock">
-    <div class="start"><b>Start here</b>Drag a slider to set the shock. The chart and the numbers update as you move it.</div>
-    <div><h2 id="scenTitle"></h2><p class="desc" id="scenDesc"></p></div>
-    <div id="params" style="display:flex;flex-direction:column;gap:20px"></div>
-    <div class="field"><label for="horizon">Read the effect after</label><select id="horizon"></select></div>
-    <div class="field"><label for="outPath">Outcome in the fan</label><select id="outPath"></select></div>
-    <div class="field" id="shapeBox" hidden><label for="shape">Dose-response shape</label>
-      <select id="shape"><option value="both">Range covering both shapes</option><option value="line">Straight line</option><option value="bend">Flattens above a 25% rise</option></select></div>
-    <p class="note" id="liveNote" hidden></p>
-  </aside>
+  <div class="head-row"><div><h1>Democracy Stress Test</h1><p class="lead">France · estimates from past EU episodes</p></div>
+    <button class="icon" id="theme" aria-label="Switch light and dark mode" title="Switch light / dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+  <div class="nav"><div class="pills" id="scenList" role="tablist" aria-label="Scenario"></div><span class="badge" id="phBadge"></span></div>
 
-  <main class="top">
-    <div class="head"><h2 id="headline" aria-live="polite"></h2><p id="headsub"></p></div>
-    <p class="start-m"><b>Start here:</b> scroll down and drag a slider to set the shock. This chart answers as you move it.</p>
-    <div class="fan"><div id="fanChart"></div>
-      <div class="key"><span><i style="width:22px;height:12px;background:rgba(169,184,198,.45);border:1.5px solid rgba(111,129,150,.95);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid #1f2430"></i>Best estimate</span><span><i style="width:22px;height:12px;background:#ece8df;border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
-  </main>
-  <section class="dose"><div class="sec"><h2>Bigger or smaller shock</h2><p id="doseLegend"></p><div id="doseChart"></div></div></section>
+  <div class="grid">
+    <aside class="ctl card" aria-label="Set the shock">
+      <div class="start"><b>Start here</b>Drag a slider to set the shock. The chart and the numbers update as you move it.</div>
+      <div><h2 id="scenTitle"></h2><p class="desc" id="scenDesc"></p></div>
+      <div id="params" style="display:flex;flex-direction:column;gap:20px"></div>
+      <div class="field"><label for="horizon">Read the effect after</label><select id="horizon"></select></div>
+      <div class="field"><label for="outPath">Outcome in the chart</label><select id="outPath"></select></div>
+      <div class="field" id="shapeBox" hidden><label for="shape">Dose-response shape</label>
+        <select id="shape"><option value="both">Range covering both shapes</option><option value="line">Straight line</option><option value="bend">Flattens above a 25% rise</option></select></div>
+      <p class="note live" id="liveNote" hidden></p>
+    </aside>
 
-  <aside class="side" aria-label="Readings">
-    <h2>All outcomes</h2>
-    <p class="verdict" id="verdict"></p>
-    <p class="rt" id="tcap" style="margin-top:2px"></p>
-    <div id="readList"></div>
-    <h2 style="margin-top:30px">How far to trust it</h2>
-    <dl class="stats" id="relBox"></dl>
-    <p class="rt" style="margin-top:10px" id="ruleTxt"></p>
-    <div class="fr" id="frCheck"></div>
-  </aside>
-</div>
+    <main class="top card">
+      <div class="head"><h2 id="headline" aria-live="polite"></h2><p id="headsub"></p></div>
+      <p class="start-m"><b>Start here:</b> scroll down and drag a slider to set the shock. This chart answers as you move it.</p>
+      <div class="fan"><div id="fanChart"></div>
+        <div class="key"><span><i style="width:22px;height:12px;background:color-mix(in srgb,var(--ink) 14%,transparent);border:1.5px solid var(--ink2);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid var(--ink)"></i>Best estimate</span><span><i style="width:22px;height:12px;background:var(--soft);border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
+    </main>
+    <section class="dose card sec"><h2>Bigger or smaller shock</h2><p id="doseLegend"></p><div id="doseChart"></div></section>
 
-<details>
+    <div class="side">
+      <section class="card" aria-label="Outcomes"><h2>All outcomes</h2>
+        <p class="verdict" id="verdict"></p><p class="rt" id="tcap"></p><div id="readList"></div></section>
+      <section class="card" aria-label="Reliability"><h2>How far to trust it</h2>
+        <dl class="stats" id="relBox"></dl><p class="rt" style="margin-top:10px" id="ruleTxt"></p><div class="fr" id="frCheck"></div></section>
+    </div>
+  </div>
+
+  <details class="card">
   <summary>Why and limits</summary>
   <div class="dbody">
     <div><h3>Reference episodes</h3><ul id="epList"></ul><h3 style="margin-top:14px">Data sources</h3><ul id="srcList"></ul></div>
@@ -147,6 +147,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <h3 style="margin-top:14px">Plug in other results</h3><p>Load a CSV with the columns of <code>effects_template.csv</code> (scenario, param, outcome, horizon, effect_per_unit, ci_low, ci_high, n_events). Grid scenarios do not use it.</p><input type="file" id="csvIn" accept=".csv,text/csv" aria-label="Load effects CSV"> <span id="csvMsg"></span></div>
   </div>
 </details>
+</div>
 
 <script src="data.js"></script>
 <script>
@@ -164,6 +165,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const scen=()=>D.scenarios.find(s=>s.id===state.scen);
 const fill=el=>el.style.setProperty('--p',100*(el.value-el.min)/(el.max-el.min||1)+'%');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+$('theme').onclick=()=>{const dark=getComputedStyle(document.documentElement).colorScheme==='dark',n=dark?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}};
 
 /* ---- scenarios, horizons, controls ---- */
 D.scenarios.forEach(s=>{const b=document.createElement('button');b.type='button';b.id='scen-'+s.id;b.setAttribute('role','tab');b.innerHTML=`<b>${esc(s.id)}</b><span class="nm">${esc(s.name)}</span>`;
@@ -214,21 +217,21 @@ const ticks=(a,b)=>{const sp=b-a,st=Math.pow(10,Math.floor(Math.log10(sp/4))),m=
 let fanAnim=null,lastFan=null;
 function fanPoints(o){return horizons().map(z=>({h:z.value,...compute(o.id,z.value)}));}
 function drawFan(pts,reveal){
-  const o=D.outcomes.find(x=>x.id===state.out),hz=horizons(),W=760,H=440,P={l:46,r:84,t:32,b:44};
+  const o=D.outcomes.find(x=>x.id===state.out),hz=horizons(),W=760,H=440,P={l:46,r:100,t:32,b:44};
   const ext=Math.max(NOISE*1.5,...pts.map(p=>Math.max(Math.abs(p.lo),Math.abs(p.hi))))*1.1,y=v=>P.t+(1-(v+ext)/(2*ext))*(H-P.t-P.b);
   const n=hz.length,X=i=>P.l+(i)/(n)*(W-P.l-P.r);                       // index 0 = today, 1..n = horizons
   const xs=[X(0),...pts.map((p,i)=>X(i+1))],hi=[0,...pts.map(p=>p.hi)],lo=[0,...pts.map(p=>p.lo)],cc=[0,...pts.map(p=>p.c)];
   const sel=pts.findIndex(p=>p.h===state.horizon),sp=pts[sel>=0?sel:0];
-  let g=`<rect x="${P.l}" y="${y(NOISE)}" width="${W-P.l-P.r}" height="${y(-NOISE)-y(NOISE)}" fill="#ece8df" opacity=".9"/><text class="l2" x="${W-P.r-8}" y="${y(NOISE)+19}" text-anchor="end" style="fill:#6b6455">within survey noise</text>`;
+  let g=`<rect x="${P.l}" y="${y(NOISE)}" width="${W-P.l-P.r}" height="${y(-NOISE)-y(NOISE)}" fill="var(--soft)" opacity=".9"/><text class="l2" x="${W-P.r-8}" y="${y(NOISE)+19}" text-anchor="end" style="fill:var(--mute)">within survey noise</text>`;
   g+=`<text class="l2" x="${P.l}" y="${P.t-14}" style="stroke:none">Change in points</text>`;
-  ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#1f2430':'#e3dfd6'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
+  ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'var(--ink)':'var(--line)'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
   g+=`<text class="l2" x="${W-P.r+8}" y="${y(0)+5}" style="stroke:none">no change</text>`;
   let f=`<g${reveal&&!reduce?' class="reveal"':''}>`;
-  f+=`<polygon points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')} ${xs.slice().reverse().map((x,i)=>x+','+y(lo[xs.length-1-i])).join(' ')}" fill="#a9b8c6" opacity=".4"/>`;
-  f+=`<polyline points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.75" opacity=".85"/><polyline points="${xs.map((x,i)=>x+','+y(lo[i])).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.75" opacity=".85"/>`;
-  if(sel>=0)f+=`<polygon points="${xs[sel]},${y(hi[sel])} ${xs[sel+1]},${y(hi[sel+1])} ${xs[sel+1]},${y(lo[sel+1])} ${xs[sel]},${y(lo[sel])}" fill="#a9b8c6" opacity=".62"/>`;
-  f+=`<polyline points="${xs.map((x,i)=>x+','+y(cc[i])).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  pts.forEach((p,i)=>{const on=i===sel;f+=`<line x1="${xs[i+1]}" x2="${xs[i+1]}" y1="${y(p.hi)}" y2="${y(p.lo)}" stroke="#6f8196" stroke-width="${on?3.5:1.5}" opacity="${on?.9:.45}"/><circle cx="${xs[i+1]}" cy="${y(p.c)}" r="${on?8:5}" fill="#1f2430" stroke="#fff" stroke-width="${on?3:2}"/>`;});
+  f+=`<polygon points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')} ${xs.slice().reverse().map((x,i)=>x+','+y(lo[xs.length-1-i])).join(' ')}" fill="var(--ink)" opacity=".12"/>`;
+  f+=`<polyline points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')}" fill="none" stroke="var(--ink2)" stroke-width="1.75" opacity=".85"/><polyline points="${xs.map((x,i)=>x+','+y(lo[i])).join(' ')}" fill="none" stroke="var(--ink2)" stroke-width="1.75" opacity=".85"/>`;
+  if(sel>=0)f+=`<polygon points="${xs[sel]},${y(hi[sel])} ${xs[sel+1]},${y(hi[sel+1])} ${xs[sel+1]},${y(lo[sel+1])} ${xs[sel]},${y(lo[sel])}" fill="var(--ink)" opacity=".22"/>`;
+  f+=`<polyline points="${xs.map((x,i)=>x+','+y(cc[i])).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{const on=i===sel;f+=`<line x1="${xs[i+1]}" x2="${xs[i+1]}" y1="${y(p.hi)}" y2="${y(p.lo)}" stroke="var(--ink2)" stroke-width="${on?3.5:1.5}" opacity="${on?.9:.45}"/><circle cx="${xs[i+1]}" cy="${y(p.c)}" r="${on?8:5}" fill="var(--ink)" stroke="var(--card)" stroke-width="${on?3:2}"/>`;});
   f+='</g>';
   g+=f+`<text x="${xs[0]}" y="${H-14}" text-anchor="middle">Today</text>`;
   pts.forEach((p,i)=>{g+=`<text x="${xs[i+1]}" y="${H-14}" text-anchor="middle" ${i===sel?'class="lb"':''}>${esc(hShort(p.h))}</text>`;});
@@ -241,14 +244,14 @@ function drawDose(){
   const s=scen(),p=s.params.find(q=>q.type!=='toggle')||s.params[0],o='trust_gov';
   $('doseLegend').textContent=`Trust in government at ${hAfter(state.horizon)}, as "${p.label.toLowerCase()}" moves across its observed range; the other settings stay as set.`;
   const n=28,xs=[...Array(n+1)].map((_,i)=>p.min+(p.max-p.min)*i/n),pts=xs.map(v=>({v,...compute(o,state.horizon,{...state.vals[s.id],[p.id]:v})}));
-  const W=640,H=240,P={l:46,r:78,t:14,b:36},ext=Math.max(NOISE*1.4,...pts.map(q=>Math.max(Math.abs(q.lo),Math.abs(q.hi))))*1.1;
+  const W=640,H=240,P={l:46,r:100,t:14,b:36},ext=Math.max(NOISE*1.4,...pts.map(q=>Math.max(Math.abs(q.lo),Math.abs(q.hi))))*1.1;
   const y=v=>P.t+(1-(v+ext)/(2*ext))*(H-P.t-P.b),x=v=>P.l+(v-p.min)/((p.max-p.min)||1)*(W-P.l-P.r);
-  let g=`<rect x="${P.l}" y="${y(NOISE)}" width="${W-P.l-P.r}" height="${y(-NOISE)-y(NOISE)}" fill="#ece8df" opacity=".9"/>`;
-  ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#1f2430':'#e3dfd6'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
+  let g=`<rect x="${P.l}" y="${y(NOISE)}" width="${W-P.l-P.r}" height="${y(-NOISE)-y(NOISE)}" fill="var(--soft)" opacity=".9"/>`;
+  ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'var(--ink)':'var(--line)'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
   g+=`<text class="l2" x="${W-P.r+8}" y="${y(0)+5}" style="stroke:none">no change</text>`;
-  g+=`<path d="M${pts.map(q=>x(q.v)+','+y(q.hi)).join(' L')} L${pts.slice().reverse().map(q=>x(q.v)+','+y(q.lo)).join(' L')} Z" fill="#a9b8c6" opacity=".4"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.hi)).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.lo)).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.c)).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=`<path d="M${pts.map(q=>x(q.v)+','+y(q.hi)).join(' L')} L${pts.slice().reverse().map(q=>x(q.v)+','+y(q.lo)).join(' L')} Z" fill="var(--ink)" opacity=".12"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.hi)).join(' ')}" fill="none" stroke="var(--ink2)" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.lo)).join(' ')}" fill="none" stroke="var(--ink2)" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.c)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
   const cur=state.vals[s.id][p.id],cr=compute(o,state.horizon);
-  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${P.t}" y2="${H-P.b}" stroke="#6f8196" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x(cur)}" cy="${y(cr.c)}" r="7" fill="#1f2430" stroke="#fff" stroke-width="3"/><text class="l2" x="${x(cur)}" y="${P.t+10}" text-anchor="middle">your setting</text>`;
+  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${P.t}" y2="${H-P.b}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x(cur)}" cy="${y(cr.c)}" r="7" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/><text class="l2" x="${x(cur)}" y="${P.t+10}" text-anchor="middle">your setting</text>`;
   [p.min,(p.min+p.max)/2,p.max].forEach(v=>g+=`<text x="${x(v)}" y="${H-12}" text-anchor="${v===p.min?'start':v===p.max?'end':'middle'}">${+v.toFixed(1)}${p.unit&&p.unit.length<4?' '+p.unit:''}</text>`);
   $('doseChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trust in government against the size of the shock">${g}</svg>`;
 }
