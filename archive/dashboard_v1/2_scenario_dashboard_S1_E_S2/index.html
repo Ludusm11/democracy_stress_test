@@ -9,8 +9,8 @@
 <style>
 :root{
   --ink:#1f2430; --ink2:#454d5c; --mute:#5b6475; --ground:#ffffff; --panel:#f4f2ee; --line:#e3dfd6; --white:#fff;
-  --primary:#8a5a12; --primary-dark:#6b440b; --tint:#f7ebcf; --accent:#c99224; --accent-edge:#a87414; --noise:#ece8df;
-  --worse:#c4361d; --better:#17724a;
+  --primary:#3b4150; --primary-dark:#2b303b; --tint:#efece6; --accent:#a9b8c6; --accent-edge:#6f8196; --noise:#ece8df;
+  --worse:#b0473b; --better:#3b7a5c;
   --f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.16,1,.3,1); color-scheme:light}
 *{box-sizing:border-box}
 html{scrollbar-color:var(--line) transparent}
@@ -30,7 +30,7 @@ h1,h2,h3,p{margin:0}
 .tabs b{font-weight:800;margin-right:7px}
 .badge{margin-left:auto;font-size:13px;color:var(--ink2);background:var(--panel);border-radius:999px;padding:6px 13px;white-space:nowrap}
 .badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--better);margin-right:8px;vertical-align:0}
-.badge.ph{background:#fbe9b6;color:#4a3500;font-weight:600}.badge.ph:before{background:#b9770e}
+.badge.ph{background:#f3e6c4;color:#4a3500;font-weight:600}.badge.ph:before{background:#b9770e}
 /* layout */
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;grid-template-areas:"ctl top side" "ctl dose side";grid-template-rows:auto 1fr;min-height:calc(100vh - 68px)}
 .ctl{grid-area:ctl;background:var(--panel);padding:26px 24px;display:flex;flex-direction:column;gap:22px}
@@ -50,7 +50,7 @@ h1,h2,h3,p{margin:0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;margin:14px 0 6px;background:linear-gradient(to right,var(--primary) var(--p,50%),#d9d4c8 var(--p,50%));cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--primary);box-shadow:0 1px 5px rgba(31,36,48,.25);transition:box-shadow .2s}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary)}
-input[type=range].hint::-webkit-slider-thumb{box-shadow:0 0 0 7px #f1d9a0,0 1px 5px rgba(31,36,48,.25)}
+input[type=range].hint::-webkit-slider-thumb{box-shadow:0 0 0 7px #d9dee4,0 1px 5px rgba(31,36,48,.25)}
 select{font:inherit;font-size:14.5px;padding:10px 11px;border:1px solid #cfc9bb;border-radius:8px;background:#fff;color:var(--ink);width:100%}
 .tog{display:flex;gap:8px;margin-top:8px}.tog button{all:unset;cursor:pointer;padding:8px 18px;border:1px solid #cfc9bb;border-radius:999px;font-size:14.5px;background:#fff}.tog button[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .field>label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
@@ -61,7 +61,7 @@ select{font:inherit;font-size:14.5px;padding:10px 11px;border:1px solid #cfc9bb;
 .head p{color:var(--ink2);margin-top:8px;max-width:72ch;font-size:15.5px}
 .head .v{font-weight:800}.worse{color:var(--worse)}.better{color:var(--better)}.nil{color:var(--ink2)}
 .chip{display:inline-block;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;margin-right:8px;background:var(--panel)}
-.chip.worse{background:#fbe4de}.chip.better{background:#dcf1e6}
+.chip.worse{background:#f6e3df;color:#9a3a2f}.chip.better{background:#e0eee6;color:#2f6a4e}
 .fan{margin-top:16px}.fan svg{width:100%;height:auto;display:block}
 .fan .reveal{animation:open .8s var(--ease)}
 @keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -122,7 +122,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
     <div class="head"><h2 id="headline" aria-live="polite"></h2><p id="headsub"></p></div>
     <p class="start-m"><b>Start here:</b> scroll down and drag a slider to set the shock. This chart answers as you move it.</p>
     <div class="fan"><div id="fanChart"></div>
-      <div class="key"><span><i style="width:22px;height:12px;background:rgba(201,146,36,.26);border:1.5px solid rgba(168,116,20,.95);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid #1f2430"></i>Best estimate</span><span><i style="width:22px;height:12px;background:#ece8df;border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
+      <div class="key"><span><i style="width:22px;height:12px;background:rgba(169,184,198,.45);border:1.5px solid rgba(111,129,150,.95);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid #1f2430"></i>Best estimate</span><span><i style="width:22px;height:12px;background:#ece8df;border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
   </main>
   <section class="dose"><div class="sec"><h2>Bigger or smaller shock</h2><p id="doseLegend"></p><div id="doseChart"></div></div></section>
 
@@ -224,11 +224,11 @@ function drawFan(pts,reveal){
   ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#1f2430':'#e3dfd6'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
   g+=`<text class="l2" x="${W-P.r+8}" y="${y(0)+5}" style="stroke:none">no change</text>`;
   let f=`<g${reveal&&!reduce?' class="reveal"':''}>`;
-  f+=`<polygon points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')} ${xs.slice().reverse().map((x,i)=>x+','+y(lo[xs.length-1-i])).join(' ')}" fill="#c99224" opacity=".26"/>`;
-  f+=`<polyline points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.75" opacity=".85"/><polyline points="${xs.map((x,i)=>x+','+y(lo[i])).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.75" opacity=".85"/>`;
-  if(sel>=0)f+=`<polygon points="${xs[sel]},${y(hi[sel])} ${xs[sel+1]},${y(hi[sel+1])} ${xs[sel+1]},${y(lo[sel+1])} ${xs[sel]},${y(lo[sel])}" fill="#c99224" opacity=".4"/>`;
+  f+=`<polygon points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')} ${xs.slice().reverse().map((x,i)=>x+','+y(lo[xs.length-1-i])).join(' ')}" fill="#a9b8c6" opacity=".4"/>`;
+  f+=`<polyline points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.75" opacity=".85"/><polyline points="${xs.map((x,i)=>x+','+y(lo[i])).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.75" opacity=".85"/>`;
+  if(sel>=0)f+=`<polygon points="${xs[sel]},${y(hi[sel])} ${xs[sel+1]},${y(hi[sel+1])} ${xs[sel+1]},${y(lo[sel+1])} ${xs[sel]},${y(lo[sel])}" fill="#a9b8c6" opacity=".62"/>`;
   f+=`<polyline points="${xs.map((x,i)=>x+','+y(cc[i])).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  pts.forEach((p,i)=>{const on=i===sel;f+=`<line x1="${xs[i+1]}" x2="${xs[i+1]}" y1="${y(p.hi)}" y2="${y(p.lo)}" stroke="#a87414" stroke-width="${on?3.5:1.5}" opacity="${on?.9:.45}"/><circle cx="${xs[i+1]}" cy="${y(p.c)}" r="${on?8:5}" fill="#1f2430" stroke="#fff" stroke-width="${on?3:2}"/>`;});
+  pts.forEach((p,i)=>{const on=i===sel;f+=`<line x1="${xs[i+1]}" x2="${xs[i+1]}" y1="${y(p.hi)}" y2="${y(p.lo)}" stroke="#6f8196" stroke-width="${on?3.5:1.5}" opacity="${on?.9:.45}"/><circle cx="${xs[i+1]}" cy="${y(p.c)}" r="${on?8:5}" fill="#1f2430" stroke="#fff" stroke-width="${on?3:2}"/>`;});
   f+='</g>';
   g+=f+`<text x="${xs[0]}" y="${H-14}" text-anchor="middle">Today</text>`;
   pts.forEach((p,i)=>{g+=`<text x="${xs[i+1]}" y="${H-14}" text-anchor="middle" ${i===sel?'class="lb"':''}>${esc(hShort(p.h))}</text>`;});
@@ -246,9 +246,9 @@ function drawDose(){
   let g=`<rect x="${P.l}" y="${y(NOISE)}" width="${W-P.l-P.r}" height="${y(-NOISE)-y(NOISE)}" fill="#ece8df" opacity=".9"/>`;
   ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#1f2430':'#e3dfd6'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
   g+=`<text class="l2" x="${W-P.r+8}" y="${y(0)+5}" style="stroke:none">no change</text>`;
-  g+=`<path d="M${pts.map(q=>x(q.v)+','+y(q.hi)).join(' L')} L${pts.slice().reverse().map(q=>x(q.v)+','+y(q.lo)).join(' L')} Z" fill="#c99224" opacity=".26"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.hi)).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.lo)).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.c)).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=`<path d="M${pts.map(q=>x(q.v)+','+y(q.hi)).join(' L')} L${pts.slice().reverse().map(q=>x(q.v)+','+y(q.lo)).join(' L')} Z" fill="#a9b8c6" opacity=".4"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.hi)).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.lo)).join(' ')}" fill="none" stroke="#6f8196" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.c)).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/>`;
   const cur=state.vals[s.id][p.id],cr=compute(o,state.horizon);
-  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${P.t}" y2="${H-P.b}" stroke="#a87414" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x(cur)}" cy="${y(cr.c)}" r="7" fill="#1f2430" stroke="#fff" stroke-width="3"/><text class="l2" x="${x(cur)}" y="${P.t+10}" text-anchor="middle">your setting</text>`;
+  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${P.t}" y2="${H-P.b}" stroke="#6f8196" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x(cur)}" cy="${y(cr.c)}" r="7" fill="#1f2430" stroke="#fff" stroke-width="3"/><text class="l2" x="${x(cur)}" y="${P.t+10}" text-anchor="middle">your setting</text>`;
   [p.min,(p.min+p.max)/2,p.max].forEach(v=>g+=`<text x="${x(v)}" y="${H-12}" text-anchor="${v===p.min?'start':v===p.max?'end':'middle'}">${+v.toFixed(1)}${p.unit&&p.unit.length<4?' '+p.unit:''}</text>`);
   $('doseChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trust in government against the size of the shock">${g}</svg>`;
 }
