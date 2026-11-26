@@ -4,30 +4,34 @@
   "title": "Design System: Democracy Stress Test",
   "extensions": {
     "colorMeta": {
-      "navy": { "role": "primary", "displayName": "Bulletin Navy", "canonical": "#0b3b57", "tonalRamp": ["#04141e", "#072a3f", "#0b3b57", "#2a6283", "#5688a5", "#8fb0c5", "#c5d8e3", "#e8f0f5"] },
-      "navy-light": { "role": "primary", "displayName": "Harbour Blue", "canonical": "#1d5a7d", "tonalRamp": ["#08202e", "#0f3c56", "#1d5a7d", "#3d7a9d", "#6a9ab6", "#98b9cd", "#c8dae5", "#e8f0f5"] },
-      "worse-vermilion": { "role": "secondary", "displayName": "Vermilion", "canonical": "#b13a22", "tonalRamp": ["#3a120a", "#661f11", "#8c2d1a", "#b13a22", "#cd6a55", "#df978a", "#eec3bb", "#f8e5e1"] },
-      "better-green": { "role": "secondary", "displayName": "Evidence Green", "canonical": "#1c7a50", "tonalRamp": ["#07241a", "#0e4730", "#145f3e", "#1c7a50", "#4d9c76", "#82bc9f", "#b9dccb", "#e1f1e8"] },
-      "ground": { "role": "neutral", "displayName": "Cold Ground", "canonical": "#f7fafb", "tonalRamp": ["#1a2327", "#3a474d", "#5f6f77", "#8a9aa2", "#b4c2c8", "#d6e0e4", "#eaf0f2", "#f7fafb"] },
-      "panel": { "role": "neutral", "displayName": "Panel Blue-Grey", "canonical": "#eaf1f5", "tonalRamp": ["#182128", "#34444f", "#566975", "#7f93a0", "#a9bac5", "#c9d6de", "#dde8ee", "#eaf1f5"] },
-      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#cfdde5", "tonalRamp": ["#1a2830", "#38505e", "#587486", "#7d97a8", "#a1b6c4", "#bccbd6", "#cfdde5", "#e6eef3"] },
-      "ink": { "role": "neutral", "displayName": "Deep Ink", "canonical": "#0b2230", "tonalRamp": ["#050f16", "#0b2230", "#1f3a4a", "#3f5b6c", "#6c8696", "#9bb0bc", "#c8d5dc", "#e8eef1"] },
-      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#3f5b6c", "tonalRamp": ["#0e1b23", "#1f3441", "#2f4756", "#3f5b6c", "#5f7a8a", "#8399a6", "#aebdc7", "#d6dfe4"] },
-      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#53707f", "tonalRamp": ["#101c23", "#283d49", "#3d5767", "#53707f", "#738d9a", "#96aab5", "#bccad1", "#e0e8eb"] },
-      "placeholder-amber": { "role": "tertiary", "displayName": "Placeholder Amber", "canonical": "#f2c14e", "tonalRamp": ["#3a2a00", "#6b4d05", "#9a7410", "#c99a22", "#f2c14e", "#f6d37f", "#fae4b0", "#fdf3da"] }
+      "royal-blue": { "role": "primary", "displayName": "Royal Blue", "canonical": "#2d4fd7", "tonalRamp": ["#0b1647", "#142a82", "#2340b0", "#2d4fd7", "#6177e3", "#93a3ec", "#c4cdf5", "#e4e9ff"] },
+      "royal-blue-deep": { "role": "primary", "displayName": "Deep Royal Blue", "canonical": "#2340b0", "tonalRamp": ["#0a1340", "#122070", "#1a3090", "#2340b0", "#4d66c8", "#8191db", "#b9c3ee", "#e4e9ff"] },
+      "blue-tint": { "role": "primary", "displayName": "Start Tint", "canonical": "#e4e9ff", "tonalRamp": ["#2340b0", "#5069cf", "#7d90df", "#a3b1ec", "#c0caf4", "#d3daf9", "#e4e9ff", "#f2f4ff"] },
+      "worse-vermilion": { "role": "secondary", "displayName": "Vermilion", "canonical": "#c4361d", "tonalRamp": ["#3d0f07", "#6e1c0f", "#9a2814", "#c4361d", "#d8644f", "#e69384", "#f2c2b9", "#fbe4de"] },
+      "better-green": { "role": "secondary", "displayName": "Evidence Green", "canonical": "#17724a", "tonalRamp": ["#05231a", "#0a4730", "#0f5e3c", "#17724a", "#4a9873", "#7fbb9d", "#b5dbc9", "#dcf1e6"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1f2430", "tonalRamp": ["#0a0c11", "#1f2430", "#363c4b", "#454d5c", "#5b6475", "#8b92a1", "#bcc0ca", "#e6e8ec"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#454d5c", "tonalRamp": ["#14171d", "#272c36", "#363c4b", "#454d5c", "#5b6475", "#838b9a", "#aeb3be", "#d9dce2"] },
+      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#5b6475", "tonalRamp": ["#171a21", "#2b303b", "#414857", "#5b6475", "#7c8494", "#9ba1ae", "#c0c4cd", "#e3e5e9"] },
+      "ground": { "role": "neutral", "displayName": "White Ground", "canonical": "#ffffff", "tonalRamp": ["#1a1a1a", "#4a4a4a", "#7a7a7a", "#a8a8a8", "#cfcfcf", "#e8e8e8", "#f6f6f6", "#ffffff"] },
+      "stone-panel": { "role": "neutral", "displayName": "Stone Panel", "canonical": "#f4f2ee", "tonalRamp": ["#1d1c19", "#3d3b36", "#615e57", "#8b877e", "#b5b1a7", "#d3d0c8", "#e8e5df", "#f4f2ee"] },
+      "hairline": { "role": "neutral", "displayName": "Warm Hairline", "canonical": "#e3dfd6", "tonalRamp": ["#1f1e1a", "#45423b", "#6d6a60", "#97938a", "#bab6ab", "#d0ccc1", "#e3dfd6", "#f1eee8"] },
+      "noise-band": { "role": "neutral", "displayName": "Noise Band", "canonical": "#ece8df", "tonalRamp": ["#201f1a", "#46443b", "#6b6455", "#948d7c", "#b9b3a3", "#d3cebf", "#ece8df", "#f6f4ee"] },
+      "placeholder-amber": { "role": "tertiary", "displayName": "Placeholder Amber", "canonical": "#fbe9b6", "tonalRamp": ["#4a3500", "#7a5710", "#b9770e", "#d9a43a", "#eebe5e", "#f5d386", "#fbe9b6", "#fdf4d9"] }
     },
     "typographyMeta": {
       "headline": { "displayName": "Headline sentence", "purpose": "The one sentence above the fan; its number takes the earned tone." },
       "title": { "displayName": "Section title", "purpose": "Section heads and reliability figures." },
-      "brand": { "displayName": "Brand", "purpose": "Product name in the navy bar." },
+      "brand": { "displayName": "Brand", "purpose": "Product name in the top bar." },
       "reading": { "displayName": "Reading", "purpose": "Change figure in each outcome row." },
+      "slider-value": { "displayName": "Slider value", "purpose": "Live value beside each slider label, in deep blue." },
       "body": { "displayName": "Body", "purpose": "Base text with tabular figures." },
       "label": { "displayName": "Label", "purpose": "Slider, field and tab labels." },
       "note": { "displayName": "Note", "purpose": "Descriptions, ranges, captions, legend." },
       "column-head": { "displayName": "Column head", "purpose": "Table header only." }
     },
     "shadows": [
-      { "name": "slider-thumb", "value": "0 1px 4px rgba(11,34,48,.3)", "purpose": "Native-control affordance on the webkit slider thumb only; not a surface pattern." }
+      { "name": "slider-thumb", "value": "0 1px 5px rgba(31,36,48,.25)", "purpose": "Native-control affordance on the webkit slider thumb only; not a surface pattern." },
+      { "name": "slider-hint-ring", "value": "0 0 0 7px #e4e9ff, 0 1px 5px rgba(31,36,48,.25)", "purpose": "Pale blue halo on the first slider's thumb until the viewer touches any slider." }
     ],
     "motion": [
       { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Fan reveal: left-to-right clip over 0.8s on scenario or outcome change." },
@@ -44,57 +48,73 @@
       "name": "Scenario Tab",
       "kind": "nav",
       "refersTo": "scenario-tab",
-      "description": "Scenario switcher on the navy bar; selected tab inverts to white.",
+      "description": "Scenario switcher on the white bar; selected tab fills royal blue.",
       "html": "<div class=\"ds-bar\"><button class=\"ds-tab\"><b>S1</b>First scenario</button><button class=\"ds-tab\" aria-selected=\"true\"><b>E</b>Selected</button></div>",
-      "css": ".ds-bar{background:#0b3b57;padding:12px 16px;display:flex;gap:4px;font-family:'Public Sans',system-ui,sans-serif}.ds-tab{all:unset;cursor:pointer;padding:9px 16px;border-radius:5px;color:#c9deea;font-weight:500;font-size:14px;transition:background .15s,color .15s}.ds-tab b{font-weight:800;margin-right:7px}.ds-tab:hover{background:rgba(255,255,255,.1)}.ds-tab[aria-selected=true]{background:#fff;color:#0b3b57;font-weight:600}.ds-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+      "css": ".ds-bar{background:#fff;border-bottom:1px solid #e3dfd6;padding:12px 24px;display:flex;gap:8px;font-family:'Public Sans',system-ui,sans-serif}.ds-tab{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid #e3dfd6;color:#454d5c;font-weight:600;font-size:14.5px;transition:background .15s,color .15s,border-color .15s}.ds-tab b{font-weight:800;margin-right:7px}.ds-tab:hover{background:#f4f2ee}.ds-tab[aria-selected=true]{background:#2d4fd7;color:#fff;border-color:#2d4fd7}.ds-tab:focus-visible{outline:3px solid #2d4fd7;outline-offset:2px}"
     },
     {
       "name": "Evidence Badge",
       "kind": "chip",
       "refersTo": "evidence-badge",
-      "description": "Outlined pill on the bar; amber when the data is placeholder.",
-      "html": "<div class=\"ds-bar\"><span class=\"ds-badge\">Estimated without France</span> <span class=\"ds-badge ds-ph\">Placeholder data</span></div>",
-      "css": ".ds-bar{background:#0b3b57;padding:12px 16px;display:flex;gap:10px;font-family:'Public Sans',system-ui,sans-serif}.ds-badge{font-size:13px;color:#d9e9f2;border:1px solid #4d7c97;border-radius:999px;padding:5px 12px;white-space:nowrap}.ds-ph{background:#f2c14e;color:#3a2a00;border-color:#f2c14e;font-weight:600}"
+      "description": "Stone pill with a status dot; amber when the data is placeholder.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge\">Estimated without France</span> <span class=\"ds-badge ds-ph\">Placeholder data</span></div>",
+      "css": ".ds-row{display:flex;gap:10px;font-family:'Public Sans',system-ui,sans-serif}.ds-badge{font-size:13px;color:#454d5c;background:#f4f2ee;border-radius:999px;padding:6px 13px;white-space:nowrap}.ds-badge:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#17724a;margin-right:8px}.ds-ph{background:#fbe9b6;color:#4a3500;font-weight:600}.ds-ph:before{background:#b9770e}"
+    },
+    {
+      "name": "Start Here Callout",
+      "kind": "card",
+      "refersTo": "start-callout",
+      "description": "Pale blue instruction block at the top of the controls; tells a first-time viewer where to begin.",
+      "html": "<div class=\"ds-start\"><b>Start here</b>Drag a slider to set the shock. The chart and the numbers update as you move it.</div>",
+      "css": ".ds-start{background:#e4e9ff;border-radius:12px;padding:14px 16px;font:14.5px/1.45 'Public Sans',system-ui,sans-serif;color:#1f2430;width:260px}.ds-start b{display:block;font-size:15.5px;margin-bottom:2px;color:#2340b0}"
     },
     {
       "name": "Slider",
       "kind": "input",
       "refersTo": "controls-panel",
-      "description": "Parameter slider with live value and observed-range note, on the panel column.",
-      "html": "<div class=\"ds-panel\"><label class=\"ds-lab\" for=\"ds-r\">Size of the shock <output>12 pts</output></label><input class=\"ds-range\" id=\"ds-r\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--p:40%\"><div class=\"ds-n\">Observed range 0 to 25</div></div>",
-      "css": ".ds-panel{background:#eaf1f5;padding:26px 24px;width:280px;font-family:'Public Sans',system-ui,sans-serif;color:#0b2230}.ds-lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}.ds-lab output{font-weight:800;white-space:nowrap}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;margin:12px 0 4px;background:linear-gradient(to right,#0b3b57 var(--p,50%),#c3d4de var(--p,50%));cursor:pointer}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #0b3b57;box-shadow:0 1px 4px rgba(11,34,48,.3)}.ds-range:focus-visible{outline:2px solid #1d5a7d;outline-offset:2px}.ds-n{font-size:13.5px;color:#53707f;margin-top:4px}"
+      "description": "Parameter slider with a large live value and observed-range note, on the stone panel column; ring hint on the first slider.",
+      "html": "<div class=\"ds-panel\"><label class=\"ds-lab\" for=\"ds-r\">Size of the shock <output>12 pts</output></label><input class=\"ds-range hint\" id=\"ds-r\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--p:40%\"><div class=\"ds-n\">Observed range 0 to 25</div></div>",
+      "css": ".ds-panel{background:#f4f2ee;padding:26px 24px;width:300px;font-family:'Public Sans',system-ui,sans-serif;color:#1f2430}.ds-lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:14.5px}.ds-lab output{font-weight:800;font-size:19px;white-space:nowrap;color:#2340b0}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;margin:14px 0 6px;background:linear-gradient(to right,#2d4fd7 var(--p,50%),#d9d4c8 var(--p,50%));cursor:pointer}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #2d4fd7;box-shadow:0 1px 5px rgba(31,36,48,.25)}.ds-range.hint::-webkit-slider-thumb{box-shadow:0 0 0 7px #e4e9ff,0 1px 5px rgba(31,36,48,.25)}.ds-range:focus-visible{outline:3px solid #2d4fd7;outline-offset:2px}.ds-n{font-size:13.5px;color:#5b6475;margin-top:4px}"
     },
     {
       "name": "Yes/No Toggle",
       "kind": "button",
       "refersTo": "toggle",
-      "description": "Outlined binary choice; pressed fills navy.",
+      "description": "Outlined binary choice pills; pressed fills royal blue.",
       "html": "<div class=\"ds-tog\"><button aria-pressed=\"true\">Yes</button><button aria-pressed=\"false\">No</button></div>",
-      "css": ".ds-tog{display:flex;gap:6px;font-family:'Public Sans',system-ui,sans-serif}.ds-tog button{all:unset;cursor:pointer;padding:6px 16px;border:1px solid #9db8c6;border-radius:5px;font-size:14px;background:#fff;color:#0b2230}.ds-tog button[aria-pressed=true]{background:#0b3b57;color:#fff;border-color:#0b3b57}.ds-tog button:focus-visible{outline:2px solid #1d5a7d;outline-offset:2px}"
+      "css": ".ds-tog{display:flex;gap:8px;font-family:'Public Sans',system-ui,sans-serif}.ds-tog button{all:unset;cursor:pointer;padding:8px 18px;border:1px solid #cfc9bb;border-radius:999px;font-size:14.5px;background:#fff;color:#1f2430}.ds-tog button[aria-pressed=true]{background:#2d4fd7;color:#fff;border-color:#2d4fd7}.ds-tog button:focus-visible{outline:3px solid #2d4fd7;outline-offset:2px}"
     },
     {
       "name": "Select",
       "kind": "input",
       "refersTo": "select",
-      "description": "Full-width white select with a field-border outline.",
+      "description": "Full-width white select with a warm field border and 8px corners.",
       "html": "<div class=\"ds-field\"><label for=\"ds-s\">Read the effect after</label><select id=\"ds-s\"><option>2 waves (~1 year)</option></select></div>",
-      "css": ".ds-field{width:232px;font-family:'Public Sans',system-ui,sans-serif}.ds-field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#0b2230}.ds-field select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid #9db8c6;border-radius:5px;background:#fff;color:#0b2230;width:100%}.ds-field select:focus-visible{outline:2px solid #1d5a7d;outline-offset:2px}"
+      "css": ".ds-field{width:252px;font-family:'Public Sans',system-ui,sans-serif}.ds-field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px;color:#1f2430}.ds-field select{font:inherit;font-size:14.5px;padding:10px 11px;border:1px solid #cfc9bb;border-radius:8px;background:#fff;color:#1f2430;width:100%}.ds-field select:focus-visible{outline:3px solid #2d4fd7;outline-offset:2px}"
+    },
+    {
+      "name": "Verdict Chip",
+      "kind": "chip",
+      "refersTo": "verdict-chip",
+      "description": "Pill that opens the headline sub-line: Clear fall, Clear rise, Too small to tell, Not clear.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip worse\">Clear fall</span><span class=\"ds-chip better\">Clear rise</span><span class=\"ds-chip\">Too small to tell</span></div>",
+      "css": ".ds-chips{display:flex;gap:8px;font-family:'Public Sans',system-ui,sans-serif}.ds-chip{display:inline-block;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;background:#f4f2ee;color:#454d5c}.ds-chip.worse{background:#fbe4de;color:#c4361d}.ds-chip.better{background:#dcf1e6;color:#17724a}"
     },
     {
       "name": "Fan Chart",
       "kind": "custom",
       "refersTo": "fan",
-      "description": "Signature: one widening 90% band, vermilion best-estimate path, dashed survey-noise lines, selected horizon marked.",
-      "html": "<svg class=\"ds-fan\" viewBox=\"0 0 380 200\" role=\"img\" aria-label=\"Fan chart sample\"><line x1=\"30\" x2=\"360\" y1=\"100\" y2=\"100\" stroke=\"#0b2230\" stroke-width=\"1.4\"/><line x1=\"30\" x2=\"360\" y1=\"60\" y2=\"60\" stroke=\"#cfdde5\"/><line x1=\"30\" x2=\"360\" y1=\"140\" y2=\"140\" stroke=\"#cfdde5\"/><line x1=\"30\" x2=\"360\" y1=\"88\" y2=\"88\" stroke=\"#3f5b6c\" stroke-dasharray=\"5 4\"/><line x1=\"30\" x2=\"360\" y1=\"112\" y2=\"112\" stroke=\"#3f5b6c\" stroke-dasharray=\"5 4\"/><polygon points=\"30,100 120,92 210,80 300,66 360,58 360,140 300,128 210,118 120,108\" fill=\"#0b3b57\" opacity=\".22\"/><polygon points=\"210,80 300,66 300,128 210,118\" fill=\"#0b3b57\" opacity=\".3\"/><polyline points=\"30,100 120,100 210,99 300,97 360,96\" fill=\"none\" stroke=\"#b13a22\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"300\" cy=\"97\" r=\"7\" fill=\"#b13a22\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"30\" y=\"190\" text-anchor=\"middle\">Today</text><text x=\"300\" y=\"190\" text-anchor=\"middle\" class=\"lb\">+3 waves</text></svg>",
-      "css": ".ds-fan{width:100%;max-width:420px;display:block}.ds-fan text{fill:#53707f;font:14.5px 'Public Sans',system-ui,sans-serif}.ds-fan text.lb{fill:#0b2230;font-weight:800;font-size:16px;paint-order:stroke;stroke:#f7fafb;stroke-width:5px;stroke-linejoin:round}"
+      "description": "Signature: one widening 90% royal-blue band with hairline edges, ink best-estimate path, warm survey-noise band, direct labels, selected horizon marked.",
+      "html": "<svg class=\"ds-fan\" viewBox=\"0 0 380 200\" role=\"img\" aria-label=\"Fan chart sample\"><rect x=\"30\" y=\"88\" width=\"300\" height=\"24\" fill=\"#ece8df\" opacity=\".9\"/><text class=\"l2\" x=\"322\" y=\"106\" text-anchor=\"end\" style=\"fill:#6b6455\">within survey noise</text><line x1=\"30\" x2=\"330\" y1=\"60\" y2=\"60\" stroke=\"#e3dfd6\"/><line x1=\"30\" x2=\"330\" y1=\"140\" y2=\"140\" stroke=\"#e3dfd6\"/><line x1=\"30\" x2=\"330\" y1=\"100\" y2=\"100\" stroke=\"#1f2430\" stroke-width=\"1.8\"/><text class=\"l2\" x=\"338\" y=\"105\">no change</text><polygon points=\"30,100 100,92 170,80 240,66 300,58 300,140 240,128 170,118 100,108\" fill=\"#2d4fd7\" opacity=\".15\"/><polyline points=\"30,100 100,92 170,80 240,66 300,58\" fill=\"none\" stroke=\"#2d4fd7\" stroke-width=\"1.75\" opacity=\".85\"/><polyline points=\"30,100 100,108 170,118 240,128 300,140\" fill=\"none\" stroke=\"#2d4fd7\" stroke-width=\"1.75\" opacity=\".85\"/><polygon points=\"170,80 240,66 240,128 170,118\" fill=\"#2d4fd7\" opacity=\".26\"/><polyline points=\"30,100 100,100 170,99 240,97 300,96\" fill=\"none\" stroke=\"#1f2430\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"240\" cy=\"97\" r=\"8\" fill=\"#1f2430\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"30\" y=\"190\" text-anchor=\"middle\">Today</text><text x=\"240\" y=\"190\" text-anchor=\"middle\" class=\"lb\">+3 waves</text></svg>",
+      "css": ".ds-fan{width:100%;max-width:440px;display:block}.ds-fan text{fill:#5b6475;font:14.5px 'Public Sans',system-ui,sans-serif}.ds-fan text.lb{fill:#1f2430;font-weight:800;font-size:17px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.ds-fan text.l2{fill:#454d5c;font-size:13.5px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}"
     },
     {
       "name": "Reading Row",
       "kind": "card",
       "refersTo": "reading-row-selected",
-      "description": "One outcome: name, range and signal, mini range bar; change and before-after at right in the earned tone.",
-      "html": "<table class=\"ds-t\"><tbody><tr class=\"on\"><td><div class=\"o\">Trust in government</div><div class=\"rt\">−4.1 to −1.8 · Detectable</div><svg class=\"mini\" viewBox=\"0 0 170 12\" width=\"100%\" height=\"12\" preserveAspectRatio=\"none\"><rect x=\"68\" y=\"0\" width=\"34\" height=\"12\" fill=\"#0b3b57\" opacity=\".07\"/><line x1=\"85\" x2=\"85\" y1=\"0\" y2=\"12\" stroke=\"#0b2230\"/><line x1=\"55\" x2=\"75\" y1=\"6\" y2=\"6\" stroke=\"#0b3b57\" stroke-width=\"2\" opacity=\".5\"/><circle cx=\"65\" cy=\"6\" r=\"3.2\" fill=\"#0b2230\"/></svg></td><td><div class=\"ch worse\">−3.0</div><div class=\"af\">42% → 39%</div></td></tr></tbody></table>",
-      "css": ".ds-t{width:360px;border-collapse:collapse;background:#fff;font-family:'Public Sans',system-ui,sans-serif;color:#0b2230;font-variant-numeric:tabular-nums}.ds-t td{padding:12px 0;border-bottom:1px solid #cfdde5;text-align:right;vertical-align:top}.ds-t td:first-child{text-align:left;padding-right:12px;width:62%}.ds-t tr.on{background:#eaf1f5}.ds-t tbody tr:hover{background:#eaf1f5}.ds-t .o{font-weight:600;font-size:14.5px;line-height:1.25}.ds-t .rt{font-size:13.5px;color:#3f5b6c;margin-top:2px}.ds-t .ch{font-size:19px;font-weight:800;white-space:nowrap}.ds-t .af{font-size:13px;color:#3f5b6c;white-space:nowrap}.ds-t .worse{color:#b13a22}.ds-t .mini{display:block;margin-top:5px}"
+      "description": "One outcome: name, range and signal, mini range bar; change and before-after at right in the earned tone. Selected row takes the blue tint.",
+      "html": "<table class=\"ds-t\"><tbody><tr class=\"on\"><td><div class=\"o\">Trust in government</div><div class=\"rt\">−4.1 to −1.8 · Clear change</div><svg class=\"mini\" viewBox=\"0 0 170 12\" width=\"100%\" height=\"12\" preserveAspectRatio=\"none\"><rect x=\"68\" y=\"0\" width=\"34\" height=\"12\" fill=\"#ece8df\"/><line x1=\"85\" x2=\"85\" y1=\"0\" y2=\"12\" stroke=\"#1f2430\" stroke-width=\"1.2\"/><line x1=\"55\" x2=\"75\" y1=\"6\" y2=\"6\" stroke=\"#2d4fd7\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".6\"/><circle cx=\"65\" cy=\"6\" r=\"3.6\" fill=\"#1f2430\"/></svg></td><td><div class=\"ch worse\">−3.0</div><div class=\"af\">42% → 39%</div></td></tr></tbody></table>",
+      "css": ".ds-t{width:360px;border-collapse:collapse;background:#fff;font-family:'Public Sans',system-ui,sans-serif;color:#1f2430;font-variant-numeric:tabular-nums}.ds-t td{padding:13px 0;border-bottom:1px solid #e3dfd6;text-align:right;vertical-align:top}.ds-t td:first-child{text-align:left;padding-right:12px;width:62%}.ds-t tr.on{background:#e4e9ff}.ds-t tbody tr:hover{background:#f4f2ee}.ds-t tbody tr.on:hover{background:#e4e9ff}.ds-t .o{font-weight:600;font-size:15px;line-height:1.25}.ds-t .rt{font-size:13.5px;color:#454d5c;margin-top:2px}.ds-t .ch{font-size:21px;font-weight:800;white-space:nowrap}.ds-t .af{font-size:13.5px;color:#454d5c;white-space:nowrap}.ds-t .worse{color:#c4361d}.ds-t .mini{display:block;margin-top:6px}"
     },
     {
       "name": "Reliability Figure",
@@ -102,41 +122,44 @@
       "refersTo": "readings-column",
       "description": "Large figure beside a one-line caption, hairline-ruled; four stack in the readings column.",
       "html": "<dl class=\"ds-stats\"><div><dt>18</dt><dd>past events behind the estimate</dd></div><div><dt>4 / 6</dt><dd>outcomes clearly changed</dd></div></dl>",
-      "css": ".ds-stats{margin:0;padding:0;width:324px;font-family:'Public Sans',system-ui,sans-serif;color:#0b2230}.ds-stats div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #cfdde5}.ds-stats dt{font-size:17px;font-weight:800;margin:0}.ds-stats dd{margin:0;font-size:13.5px;color:#3f5b6c;line-height:1.3}"
+      "css": ".ds-stats{margin:0;padding:0;width:324px;font-family:'Public Sans',system-ui,sans-serif;color:#1f2430}.ds-stats div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #e3dfd6}.ds-stats dt{font-size:17px;font-weight:800;margin:0}.ds-stats dd{margin:0;font-size:13.5px;color:#454d5c;line-height:1.3}"
     }
   ],
   "narrative": {
     "northStar": "The Fan-Chart Bulletin",
-    "overview": "The system borrows the manner of central-bank report graphics. The range is the headline: one large fan shows how far a chosen outcome could move after a shock, with the best-guess path inside it, and every number on the page serves that picture. The page is a bulletin, not a dashboard. A deep navy bar carries the scenarios, a cold near-white ground holds the chart, and the data is the only thing allowed to be loud.\n\nDensity is moderate and ruled. Hairline grid lines, hairline dividers and tabular numerals do the structuring work that cards and shadows do elsewhere. Color is a fact, not decoration: blue is the data's range, vermilion is the best estimate and the \"worse\" direction, green is \"better\", and the last two appear only where a range excludes zero. Grey is the default for everything the data cannot distinguish from zero.",
+    "overview": "The system borrows the manner of central-bank report graphics, then warms it for a lay audience. The range is the headline: one large fan shows how far a chosen outcome could move after a shock, with the best-guess path inside it, and every number on the page serves that picture. A white bar carries the scenarios, a white page holds the chart, a warm stone panel holds the controls, and the data is the only thing allowed to be loud.\n\nDensity is moderate and ruled. Warm hairlines, tabular numerals and tonal panels do the structuring work that cards and shadows do elsewhere. Color is a fact, not decoration: royal blue is both the interface voice (selection, sliders, the Start here callout) and the data's range; the best estimate is plain ink; vermilion and green appear only on a worse or better number or chip. Grey and stone are the default for everything the data cannot distinguish from zero.\n\nThe viewer is a jury on a projector first and an analyst alone second, so sizes run large (15px body, 13.5px notes as the smallest prose, a 27px headline sentence, 14.5 to 17px chart text, 19px slider values) and the page reads in 30 seconds: headline and verdict chip, fan, right-hand numbers, reliability. A first-time viewer is told where to begin (\"Start here\", a ring on the first slider) and the chart labels itself directly rather than leaning on a key.",
     "keyCharacteristics": [
       "One signature graphic, the fan; everything else supports reading it.",
-      "Three columns at desktop: 280px controls, flexible centre, 380px readings.",
-      "Flat: no shadows on surfaces, no icons, no decorative imagery. Depth is tonal and ruled.",
-      "Signal color is earned by the data (range excludes zero), never assigned by category.",
+      "Three columns at desktop: 300px controls, flexible centre, 380px readings.",
+      "Flat: no surface shadows, no icons, no decorative imagery. Depth is tonal (white, stone, blue tint) and ruled.",
+      "Signal color is earned by the data (range excludes zero and clears survey noise), never assigned by category.",
       "Public Sans throughout, tabular figures, weight 800 for anything that is a number or a heading."
     ],
     "rules": [
-      { "name": "The Earned Tone Rule", "body": "Vermilion and green mark a change only where the 90% range excludes zero and (for surveys) the change exceeds survey noise. Everything else is grey ink. A colored number is a claim.", "section": "colors" },
-      { "name": "The One Hue Fan Rule", "body": "Ranges are the navy hue in two steps of opacity, never a second hue; the best estimate is the only warm line in the chart.", "section": "colors" },
+      { "name": "The Earned Tone Rule", "body": "Vermilion and green mark a change only where the 90% range excludes zero and (for surveys) the change exceeds survey noise. Everything else is ink or grey. A colored number is a claim.", "section": "colors" },
+      { "name": "The Ink Path Rule", "body": "The best estimate is always ink, never a signal color; the range is always the one royal blue at low opacity with hairline edges. The chart never carries a second hue.", "section": "colors" },
+      { "name": "The Blue Is Interface Rule", "body": "Royal blue means \"this is what you can act on, or the range you are reading\": selection, sliders, the callout, the band. It never marks a result as good or bad.", "section": "colors" },
       { "name": "The Weight-For-Findings Rule", "body": "Only headings and findings take 800. Supporting text never exceeds 600.", "section": "typography" },
       { "name": "The Tabular Rule", "body": "Every number sits in tabular figures so ranges and changes line up down the column.", "section": "typography" },
-      { "name": "The Hairline Rule", "body": "Separate with a 1px line rule, a tonal panel, or whitespace. Never a shadow, never a card.", "section": "elevation" }
+      { "name": "The Hairline Rule", "body": "Separate with a 1px warm hairline, a tonal panel, or whitespace. Never a shadow, never a bordered card.", "section": "elevation" }
     ],
     "dos": [
-      "Do lead each surface with the fan and the one-sentence headline; put the numbers beside it, not under a grid of cards.",
-      "Do draw ranges as one band in the navy hue and the best estimate as the single vermilion line.",
+      "Do lead each surface with the fan and the one-sentence headline plus verdict chip; put the numbers beside it, not under a grid of cards.",
+      "Do draw ranges as one royal-blue band with hairline edges and the best estimate as the single ink line.",
       "Do apply vermilion or green only where the range excludes zero and the change exceeds survey noise; otherwise use ink-soft grey.",
+      "Do label the chart directly (band ends, \"no change\", \"within survey noise\", axis title) so the key is a backup, not a requirement.",
       "Do keep tabular figures and 800 weight on every finding number.",
-      "Do separate with hairlines (line, 1px) and tonal panels.",
-      "Do generate scenarios, horizons and sliders from the data file.",
+      "Do separate with warm hairlines (1px) and tonal panels.",
+      "Do tell a first-time viewer where to begin and remove the hint once they act.",
       "Do keep chart text at 14.5px or larger and scale it up when the SVG narrows on small screens.",
-      "Do show the placeholder state in amber so format-only data is never read as a result."
+      "Do show the placeholder state in amber so format-only data is never read as a result.",
+      "Do generate scenarios, horizons and sliders from the data file."
     ],
     "donts": [
       "Don't use shadows on surfaces, cards, or icons of any kind.",
       "Don't build a grid of equal KPI cards with a blue accent.",
-      "Don't invent inner bands, extra series hues, or a second best-estimate color in the fan.",
-      "Don't color a change that the data cannot distinguish from zero.",
+      "Don't invent inner bands, extra series hues, or a signal color for the best-estimate line.",
+      "Don't color a change that the data cannot distinguish from zero, or use blue to mean good or bad.",
       "Don't introduce a second typeface or a display face."
     ]
   }
