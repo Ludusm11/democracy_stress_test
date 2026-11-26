@@ -42,7 +42,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.025em}
 @media (min-width:1181px){.ctl{position:sticky;top:12px}}
 .top{grid-area:top}.dose{grid-area:dose}.side{grid-area:side;display:flex;flex-direction:column;gap:16px}
 @media (max-width:1180px){.grid{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"ctl top" "ctl dose" "side side"}}
-@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ctl" "dose" "side"}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:24px}.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}.pills button{display:block;padding:8px;font-size:13px;line-height:1.25;border-radius:14px}.pills b{display:block;margin:0 0 2px}}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "ctl" "dose" "side"}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:21px}.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}.pills button{display:block;padding:8px;font-size:13px;line-height:1.25;border-radius:14px}.pills b{display:block;margin:0 0 2px}}
 /* controls */
 .start{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14.5px}.start b{display:block;font-size:15px;margin-bottom:2px}
 .start-m{display:none;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
@@ -126,7 +126,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <div class="head"><h2 id="headline" aria-live="polite"></h2><p id="headsub"></p></div>
       <p class="start-m"><b>Start here:</b> scroll down and drag a slider to set the shock. This chart answers as you move it.</p>
       <div class="fan"><div id="fanChart"></div>
-        <div class="key"><span><i style="width:22px;height:12px;background:color-mix(in srgb,var(--ink) 14%,transparent);border:1.5px solid var(--ink2);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid var(--ink)"></i>Best estimate</span><span><i style="width:22px;height:12px;background:var(--soft);border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
+        <div class="key"><span><i style="width:22px;height:12px;background:color-mix(in srgb,var(--ink) 14%,transparent);border:1.5px solid var(--ink2);border-radius:4px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid var(--ink)"></i>Best estimate</span><span><i style="width:22px;height:12px;background:var(--soft);border-radius:4px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
     </main>
     <section class="dose card sec"><h2>Bigger or smaller shock</h2><p id="doseLegend"></p><div id="doseChart"></div></section>
 

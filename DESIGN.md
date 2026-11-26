@@ -1,120 +1,121 @@
 ---
 name: Democracy Stress Test
-description: A warm, plain-spoken bulletin where one fan chart carries the finding and the range is the headline.
+description: A calm, card-based bulletin in cool greys and neutral ink, where one fan chart carries the finding and the range is the headline.
 colors:
-  charcoal: "#3b4150"
-  charcoal-deep: "#2b303b"
-  warm-tint: "#efece6"
-  range-slate: "#a9b8c6"
-  range-edge: "#6f8196"
-  hint-ring: "#d9dee4"
-  ink: "#1f2430"
-  ink-soft: "#454d5c"
-  mute: "#5b6475"
-  ground: "#ffffff"
-  stone-panel: "#f4f2ee"
-  hairline: "#e3dfd6"
-  noise-band: "#ece8df"
-  noise-label: "#6b6455"
-  field-border: "#cfc9bb"
-  slider-track: "#d9d4c8"
-  worse-brick: "#b0473b"
-  worse-tint: "#f6e3df"
-  worse-text: "#9a3a2f"
-  better-sage: "#3b7a5c"
-  better-tint: "#e0eee6"
-  better-text: "#2f6a4e"
+  ink: "#0f172a"
+  ink-2: "#475569"
+  mute: "#5f6c80"
+  page: "#f4f5f8"
+  card: "#ffffff"
+  soft: "#eff2f7"
+  line: "#e4e8ef"
+  worse-red: "#c8343a"
+  better-green: "#1c7a50"
   placeholder-amber: "#f3e6c4"
   placeholder-amber-text: "#4a3500"
   placeholder-amber-dot: "#b9770e"
+  dark-page: "#0b1018"
+  dark-card: "#131a25"
+  dark-soft: "#1a2331"
+  dark-line: "#212c3b"
+  dark-ink: "#e9eef6"
+  dark-ink-2: "#a9b5c6"
+  dark-mute: "#8a99b0"
+  dark-worse-red: "#ff6b70"
+  dark-better-green: "#43d18c"
 typography:
   headline:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "27px"
-    fontWeight: 800
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
+  page-title:
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "18px"
-    fontWeight: 800
-    lineHeight: 1.45
-  brand:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "18px"
-    fontWeight: 800
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
+    fontWeight: 700
+    lineHeight: 1.5
   reading:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "21px"
-    fontWeight: 800
-    lineHeight: 1.45
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "-0.02em"
     fontFeature: "tnum"
   slider-value:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "19px"
-    fontWeight: 800
-    lineHeight: 1.45
+    fontWeight: 700
+    lineHeight: 1.5
     fontFeature: "tnum"
   body:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.45
+    lineHeight: 1.5
     fontFeature: "tnum"
   label:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "14.5px"
     fontWeight: 600
-    lineHeight: 1.45
-  note:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "13.5px"
-    fontWeight: 400
-    lineHeight: 1.45
+    lineHeight: 1.5
+  pill:
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.5
   outcome-name:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "15px"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.25
   outcome-meta:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.45
+    lineHeight: 1.5
+  note:
+    fontFamily: "IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
-  sm: "3px"
   track: "4px"
-  field: "8px"
-  outcome: "8px"
+  outcome-bar: "8px"
   callout: "12px"
+  select: "12px"
+  outcome: "14px"
+  card: "18px"
   pill: "999px"
 spacing:
   xs: "6px"
-  sm: "12px"
-  md: "22px"
-  lg: "36px"
-  bar-gutter: "32px"
+  sm: "10px"
+  md: "16px"
+  lg: "22px"
   controls-width: "300px"
   readings-width: "380px"
+  page-max: "1240px"
 components:
-  scenario-tab:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink-soft}"
+  scenario-pill:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink-2}"
     rounded: "{rounded.pill}"
-    padding: "10px 18px"
-    typography: "{typography.label}"
-  scenario-tab-selected:
-    backgroundColor: "{colors.charcoal}"
-    textColor: "{colors.ground}"
+    padding: "8px 16px"
+    typography: "{typography.pill}"
+  scenario-pill-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.card}"
     rounded: "{rounded.pill}"
-    padding: "10px 18px"
-  scenario-tab-hover:
-    backgroundColor: "{colors.stone-panel}"
+    padding: "8px 16px"
   evidence-badge:
-    backgroundColor: "{colors.stone-panel}"
-    textColor: "{colors.ink-soft}"
+    backgroundColor: "{colors.soft}"
+    textColor: "{colors.ink-2}"
     rounded: "{rounded.pill}"
     padding: "6px 13px"
   evidence-badge-placeholder:
@@ -122,55 +123,64 @@ components:
     textColor: "{colors.placeholder-amber-text}"
     rounded: "{rounded.pill}"
     padding: "6px 13px"
+  card:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "22px"
+  controls-card:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.card}"
+    padding: "22px"
+    width: "{spacing.controls-width}"
+  outcomes-card:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.card}"
+    padding: "22px"
+    width: "{spacing.readings-width}"
   start-callout:
-    backgroundColor: "{colors.warm-tint}"
+    backgroundColor: "{colors.soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.callout}"
     padding: "14px 16px"
   toggle:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink-2}"
     rounded: "{rounded.pill}"
     padding: "8px 18px"
   toggle-pressed:
-    backgroundColor: "{colors.charcoal}"
-    textColor: "{colors.ground}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.card}"
     rounded: "{rounded.pill}"
     padding: "8px 18px"
   select:
-    backgroundColor: "{colors.ground}"
+    backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    padding: "10px 11px"
+    rounded: "{rounded.select}"
+    padding: "10px 12px"
   verdict-chip:
-    backgroundColor: "{colors.stone-panel}"
-    textColor: "{colors.ink-soft}"
+    backgroundColor: "{colors.soft}"
+    textColor: "{colors.ink-2}"
     rounded: "{rounded.pill}"
     padding: "3px 12px"
   verdict-chip-worse:
-    backgroundColor: "{colors.worse-tint}"
-    textColor: "{colors.worse-text}"
+    textColor: "{colors.worse-red}"
   verdict-chip-better:
-    backgroundColor: "{colors.better-tint}"
-    textColor: "{colors.better-text}"
-  controls-panel:
-    backgroundColor: "{colors.stone-panel}"
-    padding: "26px 24px"
-    width: "{spacing.controls-width}"
-  readings-column:
-    backgroundColor: "{colors.ground}"
-    padding: "28px 28px 40px"
-    width: "{spacing.readings-width}"
+    textColor: "{colors.better-green}"
+  theme-toggle:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    size: "38px"
   outcome-item:
-    backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
     rounded: "{rounded.outcome}"
     padding: "14px 12px"
   outcome-item-selected:
-    backgroundColor: "{colors.warm-tint}"
+    backgroundColor: "{colors.soft}"
   outcome-track:
-    backgroundColor: "{colors.stone-panel}"
-    rounded: "{rounded.outcome}"
+    backgroundColor: "{colors.soft}"
+    rounded: "{rounded.outcome-bar}"
     height: "14px"
 ---
 
@@ -180,149 +190,148 @@ components:
 
 **Creative North Star: "The Fan-Chart Bulletin"**
 
-The system borrows the manner of central-bank report graphics, then warms it for a lay audience. The range is the headline: one large fan shows how far a chosen outcome could move after a shock, with the best-guess path inside it, and every number on the page serves that picture. A white bar carries the scenarios, a white page holds the chart, a warm stone panel holds the controls, and the data is the only thing allowed to be loud.
+The system borrows the manner of central-bank report graphics for a lay audience, and now wears the same clothes as its sibling "What moves democracy?" matrix dashboard: IBM Plex Sans, a cool grey page, white rounded cards, neutral ink as the one interface colour. The range is still the headline. One large fan shows how far a chosen outcome could move after a shock, with the best-guess path inside it, and every number on the page serves that picture.
 
-Density is moderate and ruled. Warm hairlines, tabular numerals and tonal panels do the structuring work that cards and shadows do elsewhere. Color is a fact, not decoration: soft charcoal is the interface voice (selection, sliders, focus) and a dusty blue-grey is the data's range; the best estimate is plain ink; muted brick and sage green appear only on a worse or better number, bar or chip. Warm grey is the default for everything the data cannot distinguish from zero.
+Density is moderate and calm. Cards on a pale grey ground structure the page; tabular numerals and 1px cool hairlines structure what is inside them. Colour is a fact, not decoration: ink (near-black navy in light mode, near-white in dark) is the interface voice and also draws the fan, at low opacity for the range and at full strength for the best estimate. Red and green appear only on a clearly worse or clearly better number, bar or chip. Everything the data cannot distinguish from zero stays in ink-2 and grey.
 
-The viewer is a jury on a projector first and an analyst alone second, so sizes run large (15px body, 13.5px notes as the smallest prose, a 27px headline sentence, 14.5 to 18px chart text, 19px slider values, 21px outcome values) and the page reads in 30 seconds: headline and verdict chip, fan, right-hand outcome list, reliability. A first-time viewer is told where to begin ("Start here", a ring on the first slider) and the chart labels itself directly rather than leaning on a key.
+The viewer is a jury on a projector first and an analyst alone second, so sizes run large (15px body, 13.5px notes as the smallest prose, a 27px headline sentence, 14.5 to 18px chart text, 19px slider values, 21px outcome values) and the page reads in 30 seconds: headline and verdict chip, fan, right-hand outcome list, reliability. A first-time viewer is told where to begin and the chart labels itself directly rather than leaning on a key. A light and dark theme are both first-class.
 
 **Key Characteristics:**
 - One signature graphic, the fan; everything else supports reading it.
-- Three columns at desktop: 300px controls, flexible centre, 380px readings.
-- Flat: no surface shadows, no icons, no decorative imagery. Depth is tonal (white, stone, warm tint) and ruled.
-- Signal color is earned by the data (range excludes zero and clears survey noise), never assigned by category.
-- Public Sans throughout, tabular figures, weight 800 for anything that is a number or a heading.
+- Three card columns at desktop: 300px controls, flexible centre, 380px outcomes and reliability.
+- Soft, quiet card shadow; no other surface depth. No decorative imagery; one small theme-toggle icon.
+- Signal colour is earned by the data (range excludes zero and clears survey noise), never assigned by category.
+- IBM Plex Sans throughout, tabular figures, weight 700 for headings and every finding number.
+- Every colour is a CSS variable, so chart and chrome follow the light or dark theme together.
 
 ## Colors
 
-A warm, light palette: one soft charcoal for action, one dusty blue-grey for ranges, two muted signal colors held back for findings, and stone neutrals with a slight yellow cast.
+A cool, near-monochrome palette: one ink, two supporting greys, a pale page, two muted signal colours held back for findings.
 
 ### Primary
-- **Soft Charcoal** (`charcoal`): selected scenario tab, pressed toggle, slider fill and thumb ring, focus outline, text selection.
-- **Deep Charcoal** (`charcoal-deep`): the slider's live value and the "Start here" heading, where the accent as text needs more contrast.
-- **Range Slate** (`range-slate`, edge `range-edge`): the fan and dose-response band (about 40% fill, 62% on the selected horizon slice), its 1.75px hairline edges (85%) and range whiskers in the darker `range-edge` slate, the dose chart's dashed setting line, and the legend swatch.
-- **Warm Tint** (`warm-tint`): the "Start here" callout and the selected outcome row. `hint-ring` is the halo ring on the first slider's thumb until the viewer touches it.
+- **Ink** (`ink`, dark `dark-ink`): the interface colour: selected scenario pill, slider fill and thumb ring, pressed toggle, 2px focus ring, text selection, the selected outcome's inset ring. In the fan it is the best-estimate path (3.2px), markers, zero line, and, at 12% and 22% opacity, the range band and selected slice.
 
 ### Secondary
-- **Muted Brick** (`worse-brick`, tint `worse-tint`, chip text `worse-text`): a detectable negative change (value, bar fill, "Worse" verdict word, "Clear fall" chip), the live-data note, and "outside the range" on the France check.
-- **Sage Green** (`better-sage`, tint `better-tint`, chip text `better-text`): a detectable positive change (value, bar fill, "Better" verdict word, "Clear rise" chip), "inside the range" on the France check, and the status dot on the real-data badge.
+- **Worse Red** (`worse-red`, dark `dark-worse-red`): a detectable negative change: outcome value, bar fill, verdict word, headline number, "Clear fall" chip (13% red mixed into the card colour), and the live-data note.
+- **Better Green** (`better-green`, dark `dark-better-green`): a detectable positive change in the same places, plus the real-data badge dot.
 
 ### Neutral
-- **Ink** (`ink`): text, the best-estimate path and its markers, the zero line and zero tick, the outcome range line.
-- **Ink Soft** (`ink-soft`): secondary text, inactive tab text, unclear outcome names and values.
-- **Mute** (`mute`): chart axis text, group heads, captions.
-- **White Ground** (`ground`): page, top bar, readings column, form fields.
-- **Stone Panel** (`stone-panel`): the controls column, tab and row hover, the outcome bar track, the default chip and badge fill.
-- **Warm Hairline** (`hairline`): every divider, the chart grid, the bar's bottom rule, the readings column border.
-- **Noise Band** (`noise-band`, label `noise-label`): the grey band marking changes small enough to be survey noise, in the fan and dose chart.
-- **Field Border / Slider Track** (`field-border`, `slider-track`): select and toggle outlines, unfilled slider track. `field-border` (#cfc9bb) is also the warm-grey bar fill for outcomes that are not clear.
-- **Placeholder Amber** (`placeholder-amber`, text `placeholder-amber-text`, dot `placeholder-amber-dot`): the badge when data is placeholder, so format-only results cannot be mistaken for findings. It is a status colour, distinct from the charcoal accent.
+- **Ink 2** (`ink-2`, dark `dark-ink-2`): secondary text, inactive pill text, unclear outcome names and values, the fan's hairline edges and whiskers.
+- **Mute** (`mute`, dark `dark-mute`): chart axis text, captions, slider notes, the neutral bar fill (at 50%).
+- **Page** (`page`, dark `dark-page`): the cool grey ground behind the cards.
+- **Card** (`card`, dark `dark-card`): every card, pill and select; also the halo around chart labels and markers.
+- **Soft** (`soft`, dark `dark-soft`): the Start here callout, evidence badge, default chip, outcome track, slider unfilled track, survey-noise band, and the hover and selected outcome fill.
+- **Line** (`line`, dark `dark-line`): card borders, dividers, chart grid, and the first slider's hint ring.
+- **Placeholder Amber** (`placeholder-amber`, text `placeholder-amber-text`, dot `placeholder-amber-dot`): the badge when data is placeholder. It is a status colour, hard-coded and identical in both themes.
 
 ### Named Rules
-**The Earned Tone Rule.** Brick and sage mark a change only where the 90% range excludes zero and (for surveys) the change exceeds survey noise. Everything else is ink or grey. A colored number or bar is a claim.
+**The Earned Tone Rule.** Red and green mark a change only where the 90% range excludes zero and (for surveys) the change exceeds survey noise. Everything else is ink-2 or grey. A coloured number or bar is a claim.
 
-**The Ink Path Rule.** The best estimate is always ink, never a signal color; the range is always the one dusty blue-grey at low opacity with a darker slate hairline edge. The chart never carries a second hue.
+**The Ink Path Rule.** The best estimate is always full ink, never a signal colour; the range is always ink at low opacity with an ink-2 hairline edge. The chart never carries a second hue.
 
-**The Charcoal Is Interface Rule.** Charcoal and slate mean "this is what you can act on, or the range you are reading": selection, sliders, focus, the callout, the band. It never marks a result as good or bad.
+**The Ink Is Interface Rule.** Ink means "this is what you can act on, or the range you are reading". It never marks a result as good or bad.
 
 ## Typography
 
-**Display, Body and Label Font:** Public Sans (with system-ui, -apple-system, Segoe UI, sans-serif). Loaded from Google Fonts at 400, 500, 600 and 800.
+**Display, Body and Label Font:** IBM Plex Sans (with system-ui, -apple-system, Segoe UI, sans-serif). Loaded from Google Fonts at 400, 500, 600 and 700.
 
-**Character:** A civic, institutional sans set with tabular numerals everywhere (`font-variant-numeric: tabular-nums` on the body), so columns of changes and ranges align. Weight does the hierarchy: 800 for headings and every figure that is a finding, 600 to 700 for labels, tabs and verdict words, 400 for prose.
+**Character:** A plain technical sans set with tabular numerals everywhere (`font-variant-numeric: tabular-nums` on the body), so columns of changes and ranges align. Weight does the hierarchy: 700 for headings and every finding, 600 for labels, pills, outcome names and verdict chips, 400 for prose. Nothing is heavier than 700.
 
 ### Hierarchy
-- **Headline** (800, 27px, 1.2, -0.02em): the one sentence above the fan, 34ch and balanced; its number takes the earned tone. 21px below 760px.
-- **Title** (800, 18px): "Bigger or smaller shock", "All outcomes", "How far to trust it", details summary; controls heading 18px.
-- **Brand** (800, 18px, -0.01em): product name in the bar, with a 13px regular subline in mute.
-- **Reading** (800, 21px, -0.02em): the signed value in each outcome row, no wrap, followed by a 14px/600 "pts" in ink-soft.
-- **Slider value** (800, 19px, deep charcoal): the live value beside each slider label.
-- **Body** (400, 15px, 1.45): base; the headline's sub-line is 15.5px at up to 72ch.
-- **Label** (600, 14.5px): slider, field and tab labels.
-- **Outcome name** (700, 15px, 1.25): each outcome in the list.
-- **Outcome meta** (400, 14px, ink-soft): the verdict word (700, ink or earned tone), likely range, and today to after, wrapping on a 14px gap.
-- **Note** (400, 13.5px): descriptions, captions, legend key, reliability captions; prose measure capped at 72 to 78ch.
-- **Chart text** (400, 14.5px mute; direct labels 600, 13.5px ink-soft; selected labels 800, 18px ink), all with a 4 to 5px white halo.
+- **Page title** (700, 28px, -0.025em; 24px on mobile): "Democracy Stress Test", above a 15px ink-2 lead capped at 640px.
+- **Headline** (700, 27px, 1.2, -0.02em): the one sentence above the fan, 34ch and balanced; its number takes the earned tone. 
+- **Title** (700, 18px): card headings ("Bigger or smaller shock", "All outcomes", "How far to trust it", the details summary, the controls heading).
+- **Reading** (700, 21px, -0.02em): the signed value in each outcome row, no wrap, followed by 14px/600 "pts" in ink-2.
+- **Slider value** (700, 19px): the live value beside each slider label.
+- **Body** (400, 15px, 1.5); the headline's sub-line is 15.5px at up to 72ch.
+- **Label** (600, 14.5px): slider, field and select text.
+- **Pill** (600, 14px; 13px badge; 13px on mobile): scenario pills with a bold scenario id.
+- **Outcome name** (600, 15px, 1.25) and **outcome meta** (400, 14px, ink-2) with a 700 verdict word in ink or the earned tone.
+- **Note** (400, 13.5px): descriptions, captions, key, reliability captions.
+- **Chart text** (400, 14.5px mute; direct labels 600, 13.5px ink-2; selected labels 700, 18px ink), with a 4 to 5px card-colour halo. On mobile 21px, labels 27px, secondary labels 19px.
 
 ### Named Rules
-**The Weight-For-Findings Rule.** Only headings and findings take 800. Supporting text never exceeds 700, and only for names and verdict words.
+**The Weight-For-Findings Rule.** Only headings and findings take 700. Supporting text is 600 at most.
 
 **The Tabular Rule.** Every number sits in tabular figures so ranges and changes line up down the column.
 
 ## Layout
 
-A three-column grid at desktop: 300px controls, a flexible centre (headline and verdict, fan, dose-response beneath), and a 380px readings column that spans both centre rows. The bar is 68px minimum with 32px side padding and 28px between items. Centre padding is 28px top and 36px sides; the fan is drawn on a 760 by 440 canvas and scales to the column. Sections inside the centre are separated by a hairline with 30px above and 18px below. Control groups sit 22px apart, sliders 20px.
+A centred wrap (max 1240px, 28px top, 20px sides) with a header row (title and lead left, theme toggle right), a nav row (scenario pills and evidence badge, 10px by 18px gap), then a three-column grid with 16px gaps: a 300px controls card (sticky at 12px from the top on wide screens), a flexible centre (headline, verdict, fan; dose-response card beneath) and a 380px side column of two cards (outcomes, reliability). Controls stack with 20px gaps. Outcome rows bleed 12px past the card padding so hover and selected fills reach the rules.
 
-The readings column is a grouped list, "Clear changes" first, then "Not clear" (or "No clear change in any outcome"). Each outcome is a 14px-padded block that bleeds 12px past the column edge so its hover and selected fill reach the rules, separated by hairlines.
+Responsive: at 1180px and below the side column drops under the full width and controls narrow to 280px; at 900px the details body collapses to one column; at 760px everything stacks (fan card, controls, dose-response, outcomes), the Start here callout moves into the fan card as a one-line note, wrap padding falls to 14px, card padding to 16px, and pills become a three-column grid of 14px-radius blocks with the scenario id above its name.
 
-Responsive: below 1180px the readings column moves under the full width and controls narrow to 270px; below 900px the details body collapses to one column; below 760px everything stacks (title, then controls, dose-response, readings), tabs become a three-column grid with the scenario id above its name, gutters fall to 16px, the "Start here" callout moves into the centre column as a one-line note, and chart text scales up (21px, labels 27px) because the SVG shrinks. Everything flows from `data.js`: scenarios, horizons and sliders are generated, never hard-coded.
-
-Spacing rhythm: 6 / 12 / 22 / 36 px steps, with 14px vertical padding per outcome.
+Spacing rhythm: 6 / 10 / 16 / 22px steps (pill gaps, nav gaps, card gaps, card padding), 14px vertical padding per outcome row.
 
 ## Elevation & Depth
 
-Flat. Surfaces carry no shadows; depth is tonal and ruled: white for page, bar and readings; warm stone for controls, hover and bar tracks; pale warm tint for the selected row and the callout; warm hairlines between. The slider thumb carries one small soft shadow (`0 1px 5px rgba(31,36,48,.25)`) as a native-control affordance, and the first slider carries a 7px pale slate (`hint-ring`) ring around the thumb as a spread, not an offset, until touched. Neither is a pattern to extend to surfaces.
+A single quiet card elevation on a pale ground: cards lift off the page with a 1px line border and a soft two-layer shadow (`0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05)`; in dark mode a deeper `0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25)`). Inside a card, depth is tonal (soft fill) and ruled (1px line). The slider thumb carries its own small shadow (`0 2px 8px rgba(0,0,0,.25)`) as a native-control affordance, and the first thumb adds a 7px `line`-coloured ring until touched. The selected outcome row adds a 2px inset ink ring.
 
 ### Named Rules
-**The Hairline Rule.** Separate with a 1px warm hairline, a tonal panel, or whitespace. Never a shadow, never a bordered card.
+**The One Elevation Rule.** The card shadow is the only surface shadow. Nothing inside a card casts one except the slider thumb; never add hard offset shadows.
 
 ## Shapes
 
-Soft but not bubbly. Three radii only: pill (999px) for anything you press (scenario tabs, toggles, badge, verdict chips); 12px for the Start here callouts and mobile tabs; 8px for selects, outcome rows and the outcome bar track and fill. The slider track (4px) and legend swatches (3px) are native-control and key details, not surface radii. Chart geometry stays straight: a polygon band with hairline edges, polylines and round markers (5px, 8px on the selected horizon, with a white 2 to 3px ring). Dividers and chart grid are 1px; the zero line is heavier (1.8px) in ink.
+Round and soft, on a documented scale: 18px cards, 14px outcome rows (and 14px mobile pills), 12px selects and the Start here callout, 8px outcome bar track and fill, 4px slider track, 3px legend swatches, and the pill (999px) for anything you press or any chip, badge or the circular theme toggle. Chart geometry stays straight: a polygon band with hairline edges, polylines and round markers (5px, 8px on the selected horizon, with a card-colour 2 to 3px ring). Dividers and grid are 1px; the zero line is 1.8px ink.
 
 ## Components
 
-### Scenario tabs
-Outlined pills on the white bar. Unselected: soft ink text, 1px hairline border, stone fill on hover. Selected: soft-charcoal fill, white text, matching border. The scenario id is bold before the name. 10px 18px padding, weight 600, tab role with `aria-selected`, 3px charcoal focus ring.
+### Scenario pills
+Outlined pills on the page ground, in a tablist. Unselected: ink-2 text, 1px line border, card fill, border darkens to mute on hover. Selected: ink fill, card-colour text. The scenario id is bold before the name. 8px 16px padding, 600 at 14px, 2px ink focus ring, `scale(.98)` on press.
 
 ### Evidence badge
-A stone pill, right-aligned on the bar, with a small green status dot for real estimates. In placeholder mode it fills pale amber with dark brown text and an amber-brown dot so it cannot be read as a result.
+A soft pill beside the pills with a small green dot for real estimates. In placeholder mode it fills pale amber with dark brown text and an amber dot.
+
+### Cards
+18px radius, card fill, 1px line border, 22px padding (16px on mobile), the soft card shadow. Controls, fan, dose-response, outcomes and reliability are each a card.
 
 ### Start here callout
-A pale warm tint block (12px radius) at the top of the controls with a deep-charcoal bold heading and one instruction sentence; on mobile it reappears as a shorter note above the chart. It is paired with a halo ring on the first slider thumb that disappears at the first input.
+A soft-fill block (12px radius) at the top of the controls with a bold heading and one instruction sentence; on mobile it reappears as a shorter note above the chart. Paired with a halo ring on the first slider thumb until the first input.
 
 ### Sliders and toggles
-An 8px track filled soft charcoal to the current value over warm grey; a 26px white thumb with a 3px charcoal ring. The label sits left and its live value (19px, 800, deep charcoal) right; the observed note sits below in mute. Yes/No toggles are outlined pills; the pressed one fills soft charcoal with white text.
+An 8px track filled ink to the current value over soft; a 26px card-colour thumb with a 3px ink ring that scales to 1.15 while pressed. The label sits left and its live value (19px, 700) right; the observed note sits below in mute. Yes/No toggles are outlined pills; the pressed one fills ink.
 
 ### Selects
-White fill, 1px `field-border`, 8px radius, 14.5px text, full width of the controls column.
+Card fill, 1px line border, 12px radius, 14.5px/600 text, full width; border darkens to mute on hover.
+
+### Theme toggle
+A 38px circular icon button, top right: card fill, 1px line border, one inline half-filled circle glyph in currentColor that rotates 20 degrees on hover. It follows the system theme until pressed, then holds the choice via `data-theme`.
 
 ### The fan (signature)
-The 90% range at each horizon as one widening dusty blue-grey band (about 40% fill, 1.75px darker-slate edges at 85%), the survey-noise band as a warm grey rectangle labelled "within survey noise", the zero line in ink labelled "no change" at the right, the best-estimate path in ink (3.2px) with round ink markers, and a "Change in points" axis title. The selected horizon is a darker band slice (62%), a thicker whisker, a larger marker, a bold label and the value, with the band's top and bottom values labelled at the end. Horizons are click targets. It reveals once per scenario or outcome change with a left-to-right clip animation (0.8s, expo-out, off under reduced motion). A three-item key sits under the chart.
+The 90% range as one widening band in ink at 12% opacity with 1.75px ink-2 edges at 85%; the survey-noise band as a soft rectangle labelled "within survey noise"; the zero line in full ink labelled "no change"; the best-estimate path in ink (3.2px) with round ink markers; range whiskers in ink-2. The selected horizon is an ink slice at 22%, a 3.5px whisker, an 8px marker, a bold label and value. Horizons are click targets. It reveals once per scenario or outcome change with a left-to-right clip animation (0.8s, ease `cubic-bezier(.2,.8,.2,1)`, off under reduced motion). A key sits under the chart.
 
 ### Dose-response chart
-Same grammar as the fan, smaller: noise band, slate band with hairline edges, a 3px ink line, a dashed darker-slate vertical at the current setting with an ink marker and a "your setting" label, three axis labels (min, middle, max).
+Same grammar, smaller: noise band, ink band at 12% with ink-2 edges, a 3px ink line, a dashed ink-2 vertical at the current setting with an ink marker and a "your setting" label.
 
 ### Outcome list (signature)
-Grouped, not tabular. Each item: the name (15px, 700) left and the signed value (21px, 800) with a small "pts" right; below, a diverging bar and a meta line. The bar is a 14px track in the stone panel colour with an ink zero tick at the centre, a 10px fill from zero to the best estimate, and a thin ink range line for the likely range. The fill is brick or sage only for clear changes and warm grey (#cfc9bb) otherwise; unclear names and values go ink-soft. The meta line opens with a bold verdict word (Worse, Better, Too small to tell, No clear change), then the likely range and "today to after". Survey rows are clickable and focusable; hover uses stone, the selected row the warm tint.
+Grouped, not tabular ("Clear changes", then "Not clear"). Each item: name (15px, 600) left and signed value (21px, 700) with a small "pts" right; below, a diverging bar and a meta line. The bar is a 14px soft track with an ink-2 zero tick at the centre, a 10px fill from zero to the best estimate (red or green only for clear changes, mute at 50% otherwise) and a thin ink range line. Unclear names and values go ink-2. The meta line opens with a bold verdict word, then the likely range and today to after. Survey rows are focusable and clickable; hover fills soft, the selected row fills soft with a 2px inset ink ring.
 
 ### Verdict chips
-A pill (14px, 700) before the headline's sub-line: stone for "Too small to tell" and "Not clear", brick on its tint for "Clear fall", sage on its tint for "Clear rise". Each is followed by one plain sentence saying why.
+A 14px/700 pill before the headline's sub-line: soft fill and ink-2 text for "Too small to tell" and "Not clear"; for "Clear fall" and "Clear rise" the text is red or green on 13% of that colour mixed into the card fill.
 
 ### Reliability strip
-A definition list of four 18px/800 figures beside 13.5px captions, hairline-ruled; then the rule text and the France check, with its verdict in sage or brick.
+A definition list of four 18px/700 figures beside 13.5px captions, line-ruled; then the rule text and the France check.
 
 ### Details disclosure
-"Why and limits" as a ruled `details` with a plus/minus marker and a three-column body of 14px notes.
+"Why and limits" as a `details` with a plus/minus marker in mute and a three-column body of 14px ink-2 notes.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** lead each surface with the fan and the one-sentence headline plus verdict chip; put the numbers beside it, not under a grid of cards.
-- **Do** draw ranges as one dusty blue-grey band with a darker slate hairline edge and the best estimate as the single ink line.
-- **Do** apply brick or sage (value, bar fill, verdict word) only where the range excludes zero and the change exceeds survey noise; otherwise use ink-soft and warm grey.
-- **Do** label the chart directly (band ends, "no change", "within survey noise", axis title) so the key is a backup, not a requirement.
-- **Do** keep tabular figures and 800 weight on every finding number, and say the verdict in words as well as colour.
-- **Do** separate with warm hairlines (1px) and tonal panels.
-- **Do** tell a first-time viewer where to begin and remove the hint once they act.
-- **Do** keep chart text at 14.5px or larger and scale it up when the SVG narrows on small screens.
+- **Do** lead each surface with the fan and the one-sentence headline plus verdict chip; put the numbers beside it, not under a grid of equal tiles.
+- **Do** draw ranges as ink at low opacity (12%, 22% on the selected slice) with ink-2 hairline edges, and the best estimate as the single full-ink line.
+- **Do** apply red or green (value, bar fill, verdict word, chip) only where the range excludes zero and the change exceeds survey noise; otherwise ink-2 and grey.
+- **Do** express every colour through the CSS variables so light and dark themes switch together, chart included.
+- **Do** label the chart directly (band ends, "no change", "within survey noise", axis title) so the key is a backup.
+- **Do** keep tabular figures and 700 weight on every finding number, and say the verdict in words as well as colour.
+- **Do** keep chart text at 14.5px or larger and scale it up when the SVG narrows.
 - **Do** show the placeholder state in amber so format-only data is never read as a result.
 - **Do** generate scenarios, horizons and sliders from the data file.
 
 ### Don't:
-- **Don't** use shadows on surfaces, cards, or icons of any kind.
-- **Don't** build a grid of equal KPI cards with an accent color.
-- **Don't** invent inner bands, extra series hues, or a signal color for the best-estimate line.
-- **Don't** color a change that the data cannot distinguish from zero, or use charcoal or slate to mean good or bad.
-- **Don't** add radii beyond pill, 12px and 8px.
-- **Don't** introduce a second typeface or a display face.
+- **Don't** add shadows beyond the card shadow and the slider thumb, and never a hard offset shadow.
+- **Don't** build a grid of equal KPI cards with an accent colour.
+- **Don't** invent inner bands, extra series hues, or a signal colour for the best-estimate line.
+- **Don't** colour a change the data cannot distinguish from zero, or use ink to mean good or bad.
+- **Don't** add radii off the 18 / 14 / 12 / 8 / pill scale.
+- **Don't** introduce a second typeface, a display face, or weights above 700.
