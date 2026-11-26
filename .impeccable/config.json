@@ -83,6 +83,24 @@
         ],
         "createdAt": "2026-11-25T16:42:19.429Z",
         "reason": "Original prototype restored unmodified at the user's request; its design is the historical reference"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "archive/dashboard_v1/2_scenario_dashboard_S1_E_S2/index_before_redesign.html"
+        ],
+        "createdAt": "2026-11-26T14:23:40.520Z",
+        "reason": "The look before the redesign, kept unmodified as a reference copy; not shipped"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "archive/dashboard_v1/2_scenario_dashboard_S1_E_S2/index_before_redesign.html"
+        ],
+        "createdAt": "2026-11-26T14:23:40.542Z",
+        "reason": "The look before the redesign, kept unmodified as a reference copy; not shipped"
       }
     ]
   }

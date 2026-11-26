@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T00:00:00Z",
+  "title": "Design System: Democracy Stress Test",
+  "extensions": {
+    "colorMeta": {
+      "navy": { "role": "primary", "displayName": "Bulletin Navy", "canonical": "#0b3b57", "tonalRamp": ["#04141e", "#072a3f", "#0b3b57", "#2a6283", "#5688a5", "#8fb0c5", "#c5d8e3", "#e8f0f5"] },
+      "navy-light": { "role": "primary", "displayName": "Harbour Blue", "canonical": "#1d5a7d", "tonalRamp": ["#08202e", "#0f3c56", "#1d5a7d", "#3d7a9d", "#6a9ab6", "#98b9cd", "#c8dae5", "#e8f0f5"] },
+      "worse-vermilion": { "role": "secondary", "displayName": "Vermilion", "canonical": "#b13a22", "tonalRamp": ["#3a120a", "#661f11", "#8c2d1a", "#b13a22", "#cd6a55", "#df978a", "#eec3bb", "#f8e5e1"] },
+      "better-green": { "role": "secondary", "displayName": "Evidence Green", "canonical": "#1c7a50", "tonalRamp": ["#07241a", "#0e4730", "#145f3e", "#1c7a50", "#4d9c76", "#82bc9f", "#b9dccb", "#e1f1e8"] },
+      "ground": { "role": "neutral", "displayName": "Cold Ground", "canonical": "#f7fafb", "tonalRamp": ["#1a2327", "#3a474d", "#5f6f77", "#8a9aa2", "#b4c2c8", "#d6e0e4", "#eaf0f2", "#f7fafb"] },
+      "panel": { "role": "neutral", "displayName": "Panel Blue-Grey", "canonical": "#eaf1f5", "tonalRamp": ["#182128", "#34444f", "#566975", "#7f93a0", "#a9bac5", "#c9d6de", "#dde8ee", "#eaf1f5"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#cfdde5", "tonalRamp": ["#1a2830", "#38505e", "#587486", "#7d97a8", "#a1b6c4", "#bccbd6", "#cfdde5", "#e6eef3"] },
+      "ink": { "role": "neutral", "displayName": "Deep Ink", "canonical": "#0b2230", "tonalRamp": ["#050f16", "#0b2230", "#1f3a4a", "#3f5b6c", "#6c8696", "#9bb0bc", "#c8d5dc", "#e8eef1"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#3f5b6c", "tonalRamp": ["#0e1b23", "#1f3441", "#2f4756", "#3f5b6c", "#5f7a8a", "#8399a6", "#aebdc7", "#d6dfe4"] },
+      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#53707f", "tonalRamp": ["#101c23", "#283d49", "#3d5767", "#53707f", "#738d9a", "#96aab5", "#bccad1", "#e0e8eb"] },
+      "placeholder-amber": { "role": "tertiary", "displayName": "Placeholder Amber", "canonical": "#f2c14e", "tonalRamp": ["#3a2a00", "#6b4d05", "#9a7410", "#c99a22", "#f2c14e", "#f6d37f", "#fae4b0", "#fdf3da"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline sentence", "purpose": "The one sentence above the fan; its number takes the earned tone." },
+      "title": { "displayName": "Section title", "purpose": "Section heads and reliability figures." },
+      "brand": { "displayName": "Brand", "purpose": "Product name in the navy bar." },
+      "reading": { "displayName": "Reading", "purpose": "Change figure in each outcome row." },
+      "body": { "displayName": "Body", "purpose": "Base text with tabular figures." },
+      "label": { "displayName": "Label", "purpose": "Slider, field and tab labels." },
+      "note": { "displayName": "Note", "purpose": "Descriptions, ranges, captions, legend." },
+      "column-head": { "displayName": "Column head", "purpose": "Table header only." }
+    },
+    "shadows": [
+      { "name": "slider-thumb", "value": "0 1px 4px rgba(11,34,48,.3)", "purpose": "Native-control affordance on the webkit slider thumb only; not a surface pattern." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Fan reveal: left-to-right clip over 0.8s on scenario or outcome change." },
+      { "name": "state-quick", "value": "150ms", "purpose": "Tab and row hover background and colour changes. All motion off under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow-desktop", "value": "1180px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "mobile", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Scenario Tab",
+      "kind": "nav",
+      "refersTo": "scenario-tab",
+      "description": "Scenario switcher on the navy bar; selected tab inverts to white.",
+      "html": "<div class=\"ds-bar\"><button class=\"ds-tab\"><b>S1</b>First scenario</button><button class=\"ds-tab\" aria-selected=\"true\"><b>E</b>Selected</button></div>",
+      "css": ".ds-bar{background:#0b3b57;padding:12px 16px;display:flex;gap:4px;font-family:'Public Sans',system-ui,sans-serif}.ds-tab{all:unset;cursor:pointer;padding:9px 16px;border-radius:5px;color:#c9deea;font-weight:500;font-size:14px;transition:background .15s,color .15s}.ds-tab b{font-weight:800;margin-right:7px}.ds-tab:hover{background:rgba(255,255,255,.1)}.ds-tab[aria-selected=true]{background:#fff;color:#0b3b57;font-weight:600}.ds-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Evidence Badge",
+      "kind": "chip",
+      "refersTo": "evidence-badge",
+      "description": "Outlined pill on the bar; amber when the data is placeholder.",
+      "html": "<div class=\"ds-bar\"><span class=\"ds-badge\">Estimated without France</span> <span class=\"ds-badge ds-ph\">Placeholder data</span></div>",
+      "css": ".ds-bar{background:#0b3b57;padding:12px 16px;display:flex;gap:10px;font-family:'Public Sans',system-ui,sans-serif}.ds-badge{font-size:13px;color:#d9e9f2;border:1px solid #4d7c97;border-radius:999px;padding:5px 12px;white-space:nowrap}.ds-ph{background:#f2c14e;color:#3a2a00;border-color:#f2c14e;font-weight:600}"
+    },
+    {
+      "name": "Slider",
+      "kind": "input",
+      "refersTo": "controls-panel",
+      "description": "Parameter slider with live value and observed-range note, on the panel column.",
+      "html": "<div class=\"ds-panel\"><label class=\"ds-lab\" for=\"ds-r\">Size of the shock <output>12 pts</output></label><input class=\"ds-range\" id=\"ds-r\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" style=\"--p:40%\"><div class=\"ds-n\">Observed range 0 to 25</div></div>",
+      "css": ".ds-panel{background:#eaf1f5;padding:26px 24px;width:280px;font-family:'Public Sans',system-ui,sans-serif;color:#0b2230}.ds-lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}.ds-lab output{font-weight:800;white-space:nowrap}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;margin:12px 0 4px;background:linear-gradient(to right,#0b3b57 var(--p,50%),#c3d4de var(--p,50%));cursor:pointer}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #0b3b57;box-shadow:0 1px 4px rgba(11,34,48,.3)}.ds-range:focus-visible{outline:2px solid #1d5a7d;outline-offset:2px}.ds-n{font-size:13.5px;color:#53707f;margin-top:4px}"
+    },
+    {
+      "name": "Yes/No Toggle",
+      "kind": "button",
+      "refersTo": "toggle",
+      "description": "Outlined binary choice; pressed fills navy.",
+      "html": "<div class=\"ds-tog\"><button aria-pressed=\"true\">Yes</button><button aria-pressed=\"false\">No</button></div>",
+      "css": ".ds-tog{display:flex;gap:6px;font-family:'Public Sans',system-ui,sans-serif}.ds-tog button{all:unset;cursor:pointer;padding:6px 16px;border:1px solid #9db8c6;border-radius:5px;font-size:14px;background:#fff;color:#0b2230}.ds-tog button[aria-pressed=true]{background:#0b3b57;color:#fff;border-color:#0b3b57}.ds-tog button:focus-visible{outline:2px solid #1d5a7d;outline-offset:2px}"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Full-width white select with a field-border outline.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-s\">Read the effect after</label><select id=\"ds-s\"><option>2 waves (~1 year)</option></select></div>",
+      "css": ".ds-field{width:232px;font-family:'Public Sans',system-ui,sans-serif}.ds-field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#0b2230}.ds-field select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid #9db8c6;border-radius:5px;background:#fff;color:#0b2230;width:100%}.ds-field select:focus-visible{outline:2px solid #1d5a7d;outline-offset:2px}"
+    },
+    {
+      "name": "Fan Chart",
+      "kind": "custom",
+      "refersTo": "fan",
+      "description": "Signature: one widening 90% band, vermilion best-estimate path, dashed survey-noise lines, selected horizon marked.",
+      "html": "<svg class=\"ds-fan\" viewBox=\"0 0 380 200\" role=\"img\" aria-label=\"Fan chart sample\"><line x1=\"30\" x2=\"360\" y1=\"100\" y2=\"100\" stroke=\"#0b2230\" stroke-width=\"1.4\"/><line x1=\"30\" x2=\"360\" y1=\"60\" y2=\"60\" stroke=\"#cfdde5\"/><line x1=\"30\" x2=\"360\" y1=\"140\" y2=\"140\" stroke=\"#cfdde5\"/><line x1=\"30\" x2=\"360\" y1=\"88\" y2=\"88\" stroke=\"#3f5b6c\" stroke-dasharray=\"5 4\"/><line x1=\"30\" x2=\"360\" y1=\"112\" y2=\"112\" stroke=\"#3f5b6c\" stroke-dasharray=\"5 4\"/><polygon points=\"30,100 120,92 210,80 300,66 360,58 360,140 300,128 210,118 120,108\" fill=\"#0b3b57\" opacity=\".22\"/><polygon points=\"210,80 300,66 300,128 210,118\" fill=\"#0b3b57\" opacity=\".3\"/><polyline points=\"30,100 120,100 210,99 300,97 360,96\" fill=\"none\" stroke=\"#b13a22\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"300\" cy=\"97\" r=\"7\" fill=\"#b13a22\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"30\" y=\"190\" text-anchor=\"middle\">Today</text><text x=\"300\" y=\"190\" text-anchor=\"middle\" class=\"lb\">+3 waves</text></svg>",
+      "css": ".ds-fan{width:100%;max-width:420px;display:block}.ds-fan text{fill:#53707f;font:14.5px 'Public Sans',system-ui,sans-serif}.ds-fan text.lb{fill:#0b2230;font-weight:800;font-size:16px;paint-order:stroke;stroke:#f7fafb;stroke-width:5px;stroke-linejoin:round}"
+    },
+    {
+      "name": "Reading Row",
+      "kind": "card",
+      "refersTo": "reading-row-selected",
+      "description": "One outcome: name, range and signal, mini range bar; change and before-after at right in the earned tone.",
+      "html": "<table class=\"ds-t\"><tbody><tr class=\"on\"><td><div class=\"o\">Trust in government</div><div class=\"rt\">−4.1 to −1.8 · Detectable</div><svg class=\"mini\" viewBox=\"0 0 170 12\" width=\"100%\" height=\"12\" preserveAspectRatio=\"none\"><rect x=\"68\" y=\"0\" width=\"34\" height=\"12\" fill=\"#0b3b57\" opacity=\".07\"/><line x1=\"85\" x2=\"85\" y1=\"0\" y2=\"12\" stroke=\"#0b2230\"/><line x1=\"55\" x2=\"75\" y1=\"6\" y2=\"6\" stroke=\"#0b3b57\" stroke-width=\"2\" opacity=\".5\"/><circle cx=\"65\" cy=\"6\" r=\"3.2\" fill=\"#0b2230\"/></svg></td><td><div class=\"ch worse\">−3.0</div><div class=\"af\">42% → 39%</div></td></tr></tbody></table>",
+      "css": ".ds-t{width:360px;border-collapse:collapse;background:#fff;font-family:'Public Sans',system-ui,sans-serif;color:#0b2230;font-variant-numeric:tabular-nums}.ds-t td{padding:12px 0;border-bottom:1px solid #cfdde5;text-align:right;vertical-align:top}.ds-t td:first-child{text-align:left;padding-right:12px;width:62%}.ds-t tr.on{background:#eaf1f5}.ds-t tbody tr:hover{background:#eaf1f5}.ds-t .o{font-weight:600;font-size:14.5px;line-height:1.25}.ds-t .rt{font-size:13.5px;color:#3f5b6c;margin-top:2px}.ds-t .ch{font-size:19px;font-weight:800;white-space:nowrap}.ds-t .af{font-size:13px;color:#3f5b6c;white-space:nowrap}.ds-t .worse{color:#b13a22}.ds-t .mini{display:block;margin-top:5px}"
+    },
+    {
+      "name": "Reliability Figure",
+      "kind": "custom",
+      "refersTo": "readings-column",
+      "description": "Large figure beside a one-line caption, hairline-ruled; four stack in the readings column.",
+      "html": "<dl class=\"ds-stats\"><div><dt>18</dt><dd>past events behind the estimate</dd></div><div><dt>4 / 6</dt><dd>outcomes clearly changed</dd></div></dl>",
+      "css": ".ds-stats{margin:0;padding:0;width:324px;font-family:'Public Sans',system-ui,sans-serif;color:#0b2230}.ds-stats div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #cfdde5}.ds-stats dt{font-size:17px;font-weight:800;margin:0}.ds-stats dd{margin:0;font-size:13.5px;color:#3f5b6c;line-height:1.3}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fan-Chart Bulletin",
+    "overview": "The system borrows the manner of central-bank report graphics. The range is the headline: one large fan shows how far a chosen outcome could move after a shock, with the best-guess path inside it, and every number on the page serves that picture. The page is a bulletin, not a dashboard. A deep navy bar carries the scenarios, a cold near-white ground holds the chart, and the data is the only thing allowed to be loud.\n\nDensity is moderate and ruled. Hairline grid lines, hairline dividers and tabular numerals do the structuring work that cards and shadows do elsewhere. Color is a fact, not decoration: blue is the data's range, vermilion is the best estimate and the \"worse\" direction, green is \"better\", and the last two appear only where a range excludes zero. Grey is the default for everything the data cannot distinguish from zero.",
+    "keyCharacteristics": [
+      "One signature graphic, the fan; everything else supports reading it.",
+      "Three columns at desktop: 280px controls, flexible centre, 380px readings.",
+      "Flat: no shadows on surfaces, no icons, no decorative imagery. Depth is tonal and ruled.",
+      "Signal color is earned by the data (range excludes zero), never assigned by category.",
+      "Public Sans throughout, tabular figures, weight 800 for anything that is a number or a heading."
+    ],
+    "rules": [
+      { "name": "The Earned Tone Rule", "body": "Vermilion and green mark a change only where the 90% range excludes zero and (for surveys) the change exceeds survey noise. Everything else is grey ink. A colored number is a claim.", "section": "colors" },
+      { "name": "The One Hue Fan Rule", "body": "Ranges are the navy hue in two steps of opacity, never a second hue; the best estimate is the only warm line in the chart.", "section": "colors" },
+      { "name": "The Weight-For-Findings Rule", "body": "Only headings and findings take 800. Supporting text never exceeds 600.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every number sits in tabular figures so ranges and changes line up down the column.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Separate with a 1px line rule, a tonal panel, or whitespace. Never a shadow, never a card.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do lead each surface with the fan and the one-sentence headline; put the numbers beside it, not under a grid of cards.",
+      "Do draw ranges as one band in the navy hue and the best estimate as the single vermilion line.",
+      "Do apply vermilion or green only where the range excludes zero and the change exceeds survey noise; otherwise use ink-soft grey.",
+      "Do keep tabular figures and 800 weight on every finding number.",
+      "Do separate with hairlines (line, 1px) and tonal panels.",
+      "Do generate scenarios, horizons and sliders from the data file.",
+      "Do keep chart text at 14.5px or larger and scale it up when the SVG narrows on small screens.",
+      "Do show the placeholder state in amber so format-only data is never read as a result."
+    ],
+    "donts": [
+      "Don't use shadows on surfaces, cards, or icons of any kind.",
+      "Don't build a grid of equal KPI cards with a blue accent.",
+      "Don't invent inner bands, extra series hues, or a second best-estimate color in the fan.",
+      "Don't color a change that the data cannot distinguish from zero.",
+      "Don't introduce a second typeface or a display face."
+    ]
+  }
+}
