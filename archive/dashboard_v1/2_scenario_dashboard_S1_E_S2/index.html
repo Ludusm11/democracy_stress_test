@@ -9,7 +9,7 @@
 <style>
 :root{
   --ink:#1f2430; --ink2:#454d5c; --mute:#5b6475; --ground:#ffffff; --panel:#f4f2ee; --line:#e3dfd6; --white:#fff;
-  --primary:#2d4fd7; --primary-dark:#2340b0; --tint:#e4e9ff; --noise:#ece8df;
+  --primary:#8a5a12; --primary-dark:#6b440b; --tint:#f7ebcf; --accent:#c99224; --accent-edge:#a87414; --noise:#ece8df;
   --worse:#c4361d; --better:#17724a;
   --f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ease:cubic-bezier(.16,1,.3,1); color-scheme:light}
 *{box-sizing:border-box}
@@ -50,7 +50,7 @@ h1,h2,h3,p{margin:0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;margin:14px 0 6px;background:linear-gradient(to right,var(--primary) var(--p,50%),#d9d4c8 var(--p,50%));cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--primary);box-shadow:0 1px 5px rgba(31,36,48,.25);transition:box-shadow .2s}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--primary)}
-input[type=range].hint::-webkit-slider-thumb{box-shadow:0 0 0 7px var(--tint),0 1px 5px rgba(31,36,48,.25)}
+input[type=range].hint::-webkit-slider-thumb{box-shadow:0 0 0 7px #f1d9a0,0 1px 5px rgba(31,36,48,.25)}
 select{font:inherit;font-size:14.5px;padding:10px 11px;border:1px solid #cfc9bb;border-radius:8px;background:#fff;color:var(--ink);width:100%}
 .tog{display:flex;gap:8px;margin-top:8px}.tog button{all:unset;cursor:pointer;padding:8px 18px;border:1px solid #cfc9bb;border-radius:999px;font-size:14.5px;background:#fff}.tog button[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .field>label{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
@@ -68,15 +68,24 @@ select{font:inherit;font-size:14.5px;padding:10px 11px;border:1px solid #cfc9bb;
 svg text{fill:var(--mute);font:14.5px var(--f)}svg text.lb{fill:var(--ink);font-weight:800;font-size:18px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}svg text.l2{fill:var(--ink2);font-size:13.5px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--ink2);margin-top:8px}.key i{display:inline-block;vertical-align:middle;margin-right:6px}
 .sec{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}.sec h2{font-size:18px;font-weight:800}.sec p{font-size:14px;color:var(--ink2);margin:4px 0 10px}
+/* outcomes list */
+.oc-h{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:20px 0 4px}
+.oc{padding:14px 12px;margin:0 -12px;border-bottom:1px solid var(--line);border-radius:10px;cursor:default}
+.oc[tabindex]{cursor:pointer;transition:background .15s}.oc[tabindex]:hover{background:var(--panel)}.oc.on{background:var(--tint)}
+.oc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.oc-name{font-weight:700;font-size:16px;line-height:1.25}
+.oc-val{font-weight:800;font-size:24px;letter-spacing:-.02em;white-space:nowrap}.oc-val small{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:0}
+.oc-bar{position:relative;height:14px;margin:10px 0 8px;background:var(--panel);border-radius:7px}
+.oc-bar .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
+.oc-bar .f{position:absolute;top:2px;height:10px;border-radius:5px;background:#cfc9bb}
+.oc.worse .f{background:var(--worse)}.oc.better .f{background:var(--better)}
+.oc-bar .rg{position:absolute;top:6px;height:2px;background:var(--ink);opacity:.55}
+.oc-meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--ink2)}
+.oc-meta b{font-weight:700;color:var(--ink)}.oc.worse .oc-meta b,.oc.worse .oc-val{color:var(--worse)}.oc.better .oc-meta b,.oc.better .oc-val{color:var(--better)}
+.oc.none .oc-name,.oc.none .oc-val{color:var(--ink2)}
 /* right column */
 .side h2{font-size:18px;font-weight:800}
-table{width:100%;border-collapse:collapse;margin-top:8px}
-th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:right;padding:6px 0;border-bottom:1.5px solid var(--ink)}th:first-child{text-align:left}
-td{padding:13px 0;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}td:first-child{text-align:left;padding-right:12px;width:62%}
-tbody tr[tabindex]{cursor:pointer;transition:background .15s}tbody tr[tabindex]:hover{background:var(--panel)}tbody tr.on{background:var(--tint)}
-.o{font-weight:600;font-size:15px;line-height:1.25}.rt{font-size:13.5px;color:var(--ink2);margin-top:2px}
-.ch{font-size:21px;font-weight:800;white-space:nowrap}.af{font-size:13.5px;color:var(--ink2);white-space:nowrap}
-.mini{display:block;margin-top:6px}
+.rt{font-size:13.5px;color:var(--ink2);margin-top:2px}
 .verdict{font-size:15px;margin:6px 0 4px;color:var(--ink)}
 .stats{margin:10px 0 0;padding:0}.stats div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.stats dt{font-size:18px;font-weight:800;margin:0}.stats dd{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.3}
 .fr{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}.fr .t{font-weight:600}
@@ -113,15 +122,15 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
     <div class="head"><h2 id="headline" aria-live="polite"></h2><p id="headsub"></p></div>
     <p class="start-m"><b>Start here:</b> scroll down and drag a slider to set the shock. This chart answers as you move it.</p>
     <div class="fan"><div id="fanChart"></div>
-      <div class="key"><span><i style="width:22px;height:12px;background:rgba(45,79,215,.16);border:1.5px solid rgba(45,79,215,.9);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid #1f2430"></i>Best estimate</span><span><i style="width:22px;height:12px;background:#ece8df;border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
+      <div class="key"><span><i style="width:22px;height:12px;background:rgba(201,146,36,.26);border:1.5px solid rgba(168,116,20,.95);border-radius:3px"></i>Likely range (90%), darker where you are reading</span><span><i style="width:22px;border-top:3px solid #1f2430"></i>Best estimate</span><span><i style="width:22px;height:12px;background:#ece8df;border-radius:3px"></i>Changes this small could be survey noise (±<span id="noiseTxt"></span> pts)</span></div><p class="rt" id="fanCaveat" style="margin-top:8px;max-width:78ch"></p></div>
   </main>
   <section class="dose"><div class="sec"><h2>Bigger or smaller shock</h2><p id="doseLegend"></p><div id="doseChart"></div></div></section>
 
   <aside class="side" aria-label="Readings">
     <h2>All outcomes</h2>
     <p class="verdict" id="verdict"></p>
-    <table><caption class="rt" style="text-align:left;caption-side:top;padding-top:4px" id="tcap"></caption>
-      <thead><tr><th>Outcome</th><th>Change</th></tr></thead><tbody id="readTable"></tbody></table>
+    <p class="rt" id="tcap" style="margin-top:2px"></p>
+    <div id="readList"></div>
     <h2 style="margin-top:30px">How far to trust it</h2>
     <dl class="stats" id="relBox"></dl>
     <p class="rt" style="margin-top:10px" id="ruleTxt"></p>
@@ -202,8 +211,6 @@ const tone=(sg,c)=>sg.k==='det'?(c<0?'worse':'better'):'nil';
 
 /* ---- drawing ---- */
 const ticks=(a,b)=>{const sp=b-a,st=Math.pow(10,Math.floor(Math.log10(sp/4))),m=[1,2,5,10].find(k=>sp/(k*st)<=6)*st,o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(6));return o;};
-function miniBar(r,kind,M){const W=170,H=12,x=v=>4+(v+M)/(2*M)*(W-8),nz=kind==='survey'?`<rect x="${x(-NOISE)}" y="0" width="${x(NOISE)-x(-NOISE)}" height="${H}" fill="#ece8df"/>`:'';
-  return `<svg class="mini" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" aria-hidden="true">${nz}<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H}" stroke="#1f2430" stroke-width="1.2"/><line x1="${x(r.lo)}" x2="${x(r.hi)}" y1="${H/2}" y2="${H/2}" stroke="#2d4fd7" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="${x(r.c)}" cy="${H/2}" r="3.6" fill="#1f2430"/></svg>`;}
 let fanAnim=null,lastFan=null;
 function fanPoints(o){return horizons().map(z=>({h:z.value,...compute(o.id,z.value)}));}
 function drawFan(pts,reveal){
@@ -217,11 +224,11 @@ function drawFan(pts,reveal){
   ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#1f2430':'#e3dfd6'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
   g+=`<text class="l2" x="${W-P.r+8}" y="${y(0)+5}" style="stroke:none">no change</text>`;
   let f=`<g${reveal&&!reduce?' class="reveal"':''}>`;
-  f+=`<polygon points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')} ${xs.slice().reverse().map((x,i)=>x+','+y(lo[xs.length-1-i])).join(' ')}" fill="#2d4fd7" opacity=".15"/>`;
-  f+=`<polyline points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')}" fill="none" stroke="#2d4fd7" stroke-width="1.75" opacity=".85"/><polyline points="${xs.map((x,i)=>x+','+y(lo[i])).join(' ')}" fill="none" stroke="#2d4fd7" stroke-width="1.75" opacity=".85"/>`;
-  if(sel>=0)f+=`<polygon points="${xs[sel]},${y(hi[sel])} ${xs[sel+1]},${y(hi[sel+1])} ${xs[sel+1]},${y(lo[sel+1])} ${xs[sel]},${y(lo[sel])}" fill="#2d4fd7" opacity=".26"/>`;
+  f+=`<polygon points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')} ${xs.slice().reverse().map((x,i)=>x+','+y(lo[xs.length-1-i])).join(' ')}" fill="#c99224" opacity=".26"/>`;
+  f+=`<polyline points="${xs.map((x,i)=>x+','+y(hi[i])).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.75" opacity=".85"/><polyline points="${xs.map((x,i)=>x+','+y(lo[i])).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.75" opacity=".85"/>`;
+  if(sel>=0)f+=`<polygon points="${xs[sel]},${y(hi[sel])} ${xs[sel+1]},${y(hi[sel+1])} ${xs[sel+1]},${y(lo[sel+1])} ${xs[sel]},${y(lo[sel])}" fill="#c99224" opacity=".4"/>`;
   f+=`<polyline points="${xs.map((x,i)=>x+','+y(cc[i])).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  pts.forEach((p,i)=>{const on=i===sel;f+=`<line x1="${xs[i+1]}" x2="${xs[i+1]}" y1="${y(p.hi)}" y2="${y(p.lo)}" stroke="#2d4fd7" stroke-width="${on?3.5:1.5}" opacity="${on?.9:.45}"/><circle cx="${xs[i+1]}" cy="${y(p.c)}" r="${on?8:5}" fill="#1f2430" stroke="#fff" stroke-width="${on?3:2}"/>`;});
+  pts.forEach((p,i)=>{const on=i===sel;f+=`<line x1="${xs[i+1]}" x2="${xs[i+1]}" y1="${y(p.hi)}" y2="${y(p.lo)}" stroke="#a87414" stroke-width="${on?3.5:1.5}" opacity="${on?.9:.45}"/><circle cx="${xs[i+1]}" cy="${y(p.c)}" r="${on?8:5}" fill="#1f2430" stroke="#fff" stroke-width="${on?3:2}"/>`;});
   f+='</g>';
   g+=f+`<text x="${xs[0]}" y="${H-14}" text-anchor="middle">Today</text>`;
   pts.forEach((p,i)=>{g+=`<text x="${xs[i+1]}" y="${H-14}" text-anchor="middle" ${i===sel?'class="lb"':''}>${esc(hShort(p.h))}</text>`;});
@@ -239,9 +246,9 @@ function drawDose(){
   let g=`<rect x="${P.l}" y="${y(NOISE)}" width="${W-P.l-P.r}" height="${y(-NOISE)-y(NOISE)}" fill="#ece8df" opacity=".9"/>`;
   ticks(-ext,ext).forEach(t=>g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'#1f2430':'#e3dfd6'}" stroke-width="${t===0?1.8:1}"/><text x="${P.l-8}" y="${y(t)+5}" text-anchor="end">${fmt(t,0)}</text>`);
   g+=`<text class="l2" x="${W-P.r+8}" y="${y(0)+5}" style="stroke:none">no change</text>`;
-  g+=`<path d="M${pts.map(q=>x(q.v)+','+y(q.hi)).join(' L')} L${pts.slice().reverse().map(q=>x(q.v)+','+y(q.lo)).join(' L')} Z" fill="#2d4fd7" opacity=".15"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.hi)).join(' ')}" fill="none" stroke="#2d4fd7" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.lo)).join(' ')}" fill="none" stroke="#2d4fd7" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.c)).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=`<path d="M${pts.map(q=>x(q.v)+','+y(q.hi)).join(' L')} L${pts.slice().reverse().map(q=>x(q.v)+','+y(q.lo)).join(' L')} Z" fill="#c99224" opacity=".26"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.hi)).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.lo)).join(' ')}" fill="none" stroke="#a87414" stroke-width="1.5" opacity=".8"/><polyline points="${pts.map(q=>x(q.v)+','+y(q.c)).join(' ')}" fill="none" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/>`;
   const cur=state.vals[s.id][p.id],cr=compute(o,state.horizon);
-  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${P.t}" y2="${H-P.b}" stroke="#2d4fd7" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x(cur)}" cy="${y(cr.c)}" r="7" fill="#1f2430" stroke="#fff" stroke-width="3"/><text class="l2" x="${x(cur)}" y="${P.t+10}" text-anchor="middle">your setting</text>`;
+  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${P.t}" y2="${H-P.b}" stroke="#a87414" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${x(cur)}" cy="${y(cr.c)}" r="7" fill="#1f2430" stroke="#fff" stroke-width="3"/><text class="l2" x="${x(cur)}" y="${P.t+10}" text-anchor="middle">your setting</text>`;
   [p.min,(p.min+p.max)/2,p.max].forEach(v=>g+=`<text x="${x(v)}" y="${H-12}" text-anchor="${v===p.min?'start':v===p.max?'end':'middle'}">${+v.toFixed(1)}${p.unit&&p.unit.length<4?' '+p.unit:''}</text>`);
   $('doseChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trust in government against the size of the shock">${g}</svg>`;
 }
@@ -268,12 +275,17 @@ function render(reveal){
   const q0=s.single_q&&s.single_q[state.out+'|'+state.horizon];$('fanCaveat').textContent=q0!=null?`The range is for the average effect. One future episode could land about ±${q0.toFixed(0)} points from the best estimate.`:'';
   drawDose();
   // right column
-  $('tcap').textContent=`Change in points, with today → after below it. ${hAfter(state.horizon)} for surveys; votes at the next election. 90% range under each name.`;
-  $('readTable').innerHTML=res.map(({o,r})=>{const sg=signal(o,r),bl=o.baseline==null,af=bl?null:Math.max(0,Math.min(100,o.baseline+r.c)),sel=o.id===state.out,t=tone(sg,r.c);
-    const click=o.kind==='survey'?` tabindex="0" data-o="${o.id}" title="Show ${esc(o.label)} in the fan"`:'';
-    if(r.na)return `<tr><td><div class="o">${esc(o.label)}</div><div class="rt">No estimate for this scenario yet</div></td><td class="ch nil">–</td></tr>`;
-    return `<tr class="${sel?'on':''}"${click}><td><div class="o">${esc(o.label)}</div><div class="rt">${fmt(r.lo)} to ${fmt(r.hi)} · ${esc(sg.txt)}</div>${miniBar(r,o.kind,M)}</td><td><div class="ch ${t}">${fmt(r.c)}</div><div class="af">${bl?'':o.baseline.toFixed(0)+'% → '+af.toFixed(0)+'%'}</div></td></tr>`;}).join('');
-  $('readTable').querySelectorAll('tr[data-o]').forEach(tr=>{tr.onclick=()=>{state.out=tr.dataset.o;$('outPath').value=state.out;render(true);};tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tr.click();}};});
+  $('tcap').textContent=`Change in points, ${hAfter(state.horizon)} for surveys and at the next election for votes. Click a survey outcome to see it in the chart.`;
+  const LOWER_BETTER={radical_vote:1},tone2=(o,sg,c)=>sg.k==='det'?(((c>0)===!LOWER_BETTER[o.id])?'better':'worse'):'nil';
+  const bar=(r)=>{const half=x=>50*Math.max(-1,Math.min(1,x/M));return `<div class="oc-bar" aria-hidden="true"><i class="z"></i><i class="f" style="left:${r.c<0?50+half(r.c):50}%;width:${Math.abs(half(r.c))}%"></i><i class="rg" style="left:${50+half(r.lo)}%;width:${half(r.hi)-half(r.lo)}%"></i></div>`;};
+  const item=({o,r})=>{const sg=signal(o,r),t=tone2(o,sg,r.c),bl=o.baseline==null,af=bl?null:Math.max(0,Math.min(100,o.baseline+r.c)),sel=o.id===state.out;
+    const click=o.kind==='survey'?` tabindex="0" data-o="${o.id}" title="Show ${esc(o.label)} in the chart"`:'';
+    if(r.na)return `<div class="oc none"><div class="oc-top"><span class="oc-name">${esc(o.label)}</span><span class="oc-val">–</span></div><div class="oc-meta">No estimate for this scenario yet</div></div>`;
+    const word=sg.k==='det'?(t==='better'?'Better':'Worse'):(sg.txt==='Within survey noise'?'Too small to tell':'No clear change');
+    return `<div class="oc ${t==='nil'?'none':t}${sel?' on':''}"${click}><div class="oc-top"><span class="oc-name">${esc(o.label)}</span><span class="oc-val">${fmt(r.c)}<small> pts</small></span></div>${bar(r)}<div class="oc-meta"><b>${word}</b><span>Likely range ${fmt(r.lo)} to ${fmt(r.hi)}</span>${bl?'':`<span>${o.baseline.toFixed(0)}% → ${af.toFixed(0)}%</span>`}</div></div>`;};
+  const clearR=res.filter(x=>!x.r.na&&signal(x.o,x.r).k==='det'),otherR=res.filter(x=>!clearR.includes(x));
+  $('readList').innerHTML=(clearR.length?`<h3 class="oc-h">Clear changes</h3>`+clearR.map(item).join(''):'')+(otherR.length?`<h3 class="oc-h">${clearR.length?'Not clear':'No clear change in any outcome'}</h3>`+otherR.map(item).join(''):'');
+  $('readList').querySelectorAll('.oc[data-o]').forEach(el=>{el.onclick=()=>{state.out=el.dataset.o;$('outPath').value=state.out;render(true);};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};});
   // reliability
   const main=compute('trust_gov',state.horizon),det=res.filter(x=>signal(x.o,x.r).k==='det').length;
   const bt=(D.backtest||[]).filter(b=>b.scenario===s.id&&(!s.grid||(b.outcome==='trust_gov'&&+b.horizon===state.horizon))),ins=bt.filter(b=>b.actual>=b.pred_low&&b.actual<=b.pred_high).length;
