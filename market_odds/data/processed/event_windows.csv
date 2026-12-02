@@ -1,3 +1,0 @@
-event,iso3,event_date,event_type,source,market_id,title,price_before,date_before,price_after,date_after,change,volume
-FRA_2024_25_instability,FRA,2024-12-04,government fall: successful_no_confidence_vote,polymarket,513657,Michel Barnier out as prime minister of France in 2024? | Michel Barnier out as prime minister of France in 2024?,0.745,2024-12-03,0.9595,2024-12-05,0.2145,630013.98845
-FRA_2024_25_instability,FRA,2024-12-04,government fall: successful_no_confidence_vote,polymarket,505896,Macron out as president of France in 2024? | Macron out as president of France in 2024?,0.0575,2024-12-03,0.074,2024-12-05,0.0165,206359.007347

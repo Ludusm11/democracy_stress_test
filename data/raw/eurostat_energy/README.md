@@ -35,4 +35,3 @@ Decoding: the value index is `geo_position × number_of_months + time_position` 
 ## Added 25 November 2026: all-items HICP (headline inflation)
 - `prc_hicp_manr_allitems.json`: all-items HICP (`CP00`), monthly annual rate of change, to December 2025. `prc_hicp_manr?coicop=CP00&unit=RCH_A&sinceTimePeriod=1997-01&format=JSON&lang=EN`
 - `prc_hicp_minr_allitems_ecoicop2.json`: the same under the 2026 classification (`coicop18=TOTAL`), January 2025 to October 2026. `prc_hicp_minr?coicop18=TOTAL&unit=RCH_A&sinceTimePeriod=2025-01&format=JSON&lang=EN`. Used from January 2026 on.
-Used by `src/build_input_race.py` as the headline-inflation input.
