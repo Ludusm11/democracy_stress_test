@@ -1,9 +1,0 @@
-outcome,input,n,countries,per_sd,coef,ci_low,ci_high,spec,sig
-trust_gov,unemp,1299,26,1.0,-0.786,-1.401,-0.057,today and 12 months ahead,True
-trust_gov,unemp_lead12,1299,26,1.0,-0.873,-1.549,-0.319,today and 12 months ahead,True
-trust_parl,unemp,1273,26,1.0,-0.911,-1.564,-0.211,today and 12 months ahead,True
-trust_parl,unemp_lead12,1273,26,1.0,-0.824,-1.52,-0.172,today and 12 months ahead,True
-trust_parties,unemp,1169,26,1.0,-0.731,-1.317,-0.142,today and 12 months ahead,True
-trust_parties,unemp_lead12,1169,26,1.0,-0.189,-0.665,0.245,today and 12 months ahead,False
-swd,unemp,1011,26,1.0,-1.425,-2.091,-0.532,today and 12 months ahead,True
-swd,unemp_lead12,1011,26,1.0,-0.69,-1.479,-0.008,today and 12 months ahead,True
