@@ -16,3 +16,11 @@ data/raw/evs_wvs_joint_2017_2022_v5/EVS_WVS_Joint_Csv_v5_0.csv
 
 # GESIS Eurobarometer respondent files: terms of use bar redistribution, and some exceed GitHub's 100 MB limit
 /data/new/
+
+# Local files and tool setup
+.DS_Store
+.claude/
+.impeccable/
+
+# market_odds raw downloads (93 MB); rebuilt from the public APIs by market_odds/src/fetch_*.py
+/market_odds/data/raw/

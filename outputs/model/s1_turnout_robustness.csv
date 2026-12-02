@@ -1,6 +1,0 @@
-sample,outcome,falls,effect_per_fall,ci_low,ci_high
-all falls,turnout,42,-2.45,-3.68,-1.25
-falls not within 180 days before an election,turnout,27,-2.90,-4.16,-1.62
-falls within 180 days before an election,turnout,15,0.05,-6.23,5.63
-all falls,radical_vote,42,0.48,-1.82,2.56
-falls not within 180 days before an election,radical_vote,27,1.10,-2.55,4.34

@@ -1,5 +1,5 @@
 # The "What moves democracy?" dashboard (input x outcome matrix)
 
-The version of `dashboard/` before it was reverted to the original prototype: 15 inputs against 35 outcomes, graded evidence (strict and lenient), input view, outcome view and overview.
+The final matrix dashboard: 15 inputs against 35 outcomes, graded evidence (strict and lenient), input view, outcome view and overview. Open `index.html`; it loads `data.js` from the same folder.
 
-To bring it back: copy `index.html` and `data.js` from this folder into `dashboard/`, or rebuild the data with `PYTHONPATH=src .venv/bin/python src/build_dashboard_matrix.py` (that script writes `dashboard/data.js`) and restore `index.html` from here.
+To rebuild the data: `PYTHONPATH=src .venv/bin/python src/build_dashboard_matrix.py` (it writes `data.js` here), then `.venv/bin/python src/check_dashboard.py`. The build order is in the main [README](../../README.md).

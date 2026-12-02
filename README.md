@@ -4,6 +4,8 @@ We are building a way to explain how democracies might hold up under pressure. F
 
 ## Start here
 
+Open the [scenario dashboard](scenario_dashboard/index.html) for government collapse, energy-price shocks and financial crises. Its data and [instructions](scenario_dashboard/README.md) are in `scenario_dashboard/`.
+
 1. **Explore the website.** Run the command below, then open the address. The **Shocks** view shows the three documented France scenarios and their reference episodes. **Explore data** lets you chart the prepared datasets by country and measure.
 2. Read [Where the project stands](outputs/data_audit/report.md) for a short account of what we know and what remains uncertain.
 3. Use [the data guide](data_sets_legend.txt) to understand a source. The [short notebook](notebooks/01_data_audit_and_analysis.ipynb) is another gentle introduction.
@@ -100,11 +102,13 @@ In VS Code, open the folder and select the **Capstone (.venv Python 3.12)** kern
 
 ## Shock analyses and the dashboard
 
+The [S1/E/S2 scenario dashboard](scenario_dashboard/index.html) includes historical cases, estimates by survey wave and back-tests. See its [data guide](scenario_dashboard/README.md#data) for the source tables.
+
 Run from the project folder with `.venv/bin/python` (notebooks: `jupyter nbconvert --execute --inplace --ExecutePreprocessor.kernel_name=capstone-democracy`). Scripts need `PYTHONPATH=src`.
 
-**Main product: the "what moves democracy" dashboard** (see [dashboard/README.md](dashboard/README.md)). Build order: `build_radical_vote_panel.py` → `build_annual_inputs.py` → `build_outcome_panels.py` → `build_matrix.py` → `calibrate_matrix.py` (about 6 minutes) → `build_dashboard_matrix.py` → `check_dashboard.py`. Inputs are in `data/processed/country_year_inputs.csv` (Eurostat; extra downloads in `data/raw/eurostat_inputs/`), outcomes in `data/processed/outcomes_long.csv` (Eurobarometer, ESS, V-Dem, elections), results in `outputs/model/matrix.csv`.
+**Main product: the "what moves democracy" dashboard** (open [archive/dashboard_matrix_latest/index.html](archive/dashboard_matrix_latest/index.html); see its [README](archive/dashboard_matrix_latest/README.md)). Build order: `build_radical_vote_panel.py` → `build_annual_inputs.py` → `build_outcome_panels.py` → `build_matrix.py` → `calibrate_matrix.py` (about 6 minutes) → `build_dashboard_matrix.py` → `check_dashboard.py`. Inputs are in `data/processed/country_year_inputs.csv` (Eurostat; extra downloads in `data/raw/eurostat_inputs/`), outcomes in `data/processed/outcomes_long.csv` (Eurobarometer, ESS, V-Dem, elections), results in `outputs/model/matrix.csv`.
 
-**Earlier event-based studies** (kept as supporting evidence, not part of the dashboard): `notebooks/Shock_1_gov_collapse.ipynb`, `Shock_1b_timing_clean_events.ipynb`, `Shock_E_energy_price.ipynb`, `Shock_2_financial_crisis_analysis.ipynb`, `Shock_3_integrity_scandal.ipynb` (parked); `src/build_s1_grid.py`, `build_vote_effects.py`, `build_continuous_panel.py`, `build_input_race.py`, `build_u_grid.py`; `src/freeze_e_forecast_2026.py` (frozen 2026 energy forecast, `outputs/forecast/`).
+**Earlier event-based studies** (kept as supporting evidence, not part of the dashboard): `notebooks/Shock_1_gov_collapse.ipynb`, `Shock_1b_timing_clean_events.ipynb`, `Shock_E_energy_price.ipynb`, `Shock_2_financial_crisis_analysis.ipynb`; `src/build_s1_grid.py`, `build_vote_effects.py`, `build_continuous_panel.py`, `build_input_race.py`, `build_u_grid.py`; `src/freeze_e_forecast_2026.py` (frozen 2026 energy forecast, `outputs/forecast/`).
 
 ## What remains open
 

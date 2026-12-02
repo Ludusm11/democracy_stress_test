@@ -1,0 +1,71 @@
+iso3,date,type,label,file
+CZE,2005-04-25,scandal,CZE_2005_Gross,s3_events
+CZE,2006-10-03,government fall: failed_initial_confidence_vote,CZE_2006_formation,s1_verified_events
+LVA,2007-11-07,scandal,LVA_2007_Kalvitis,s3_events
+IRL,2008-04-02,scandal,IRL_2008_Ahern,s3_events
+HUN,2008-11-04,bailout approved,Hungary Balance of payments programme 2008,s2_bailout_programmes
+HUN,2008-11-06,bailout approved,Hungary Stand-by arrangement 2008,s2_bailout_programmes
+LVA,2008-12-18,bailout approved,Latvia Multilateral package 2008,s2_bailout_programmes
+LVA,2008-12-18,bailout approved,Latvia Balance of payments programme 2008,s2_bailout_programmes
+BEL,2008-12-19,scandal,BEL_2008_Leterme,s3_events
+LVA,2008-12-23,bailout approved,Latvia Stand-by arrangement 2008,s2_bailout_programmes
+CZE,2009-03-24,government fall: successful_no_confidence_vote,CZE_2009_Topolanek,s1_verified_events
+HUN,2009-04-14,government fall: successful_constructive_censure,HUN_2009_financial_crisis,s1_verified_events
+ROU,2009-05-04,bailout approved,Romania Stand-by arrangement 2009,s2_bailout_programmes
+PL,2009-05-06,bailout approved,Poland Precautionary lines 2009-2017,s2_bailout_programmes
+ROU,2009-05-06,bailout approved,Romania Balance of payments programme 2009,s2_bailout_programmes
+GRC,2010-05-02,bailout approved,Greece First programme,s2_bailout_programmes
+GRC,2010-05-09,bailout approved,Greece Stand-by arrangement 2010,s2_bailout_programmes
+IRL,2010-12-07,bailout approved,Ireland Economic adjustment programme,s2_bailout_programmes
+IRL,2010-12-07,bailout approved,Ireland Economic adjustment programme,s2_bailout_programmes
+IRL,2010-12-16,bailout approved,Ireland Extended Fund Facility 2010,s2_bailout_programmes
+ROU,2011-05-12,bailout approved,Romania Programme 2011,s2_bailout_programmes
+PRT,2011-05-17,bailout approved,Portugal Economic adjustment programme,s2_bailout_programmes
+PRT,2011-05-20,bailout approved,Portugal Extended Fund Facility 2011,s2_bailout_programmes
+SVK,2011-10-11,government fall: confidence_vote_defeat,SVK_2011_euro_rescue,s1_verified_events
+DEU,2012-02-17,scandal,DEU_2012_Wulff,s3_events
+GRC,2012-03-15,bailout approved,Greece Extended Fund Facility 2012,s2_bailout_programmes
+HUN,2012-04-02,scandal,HUN_2012_Schmitt,s3_events
+NLD,2012-04-23,government fall: resignation_after_budget_talks_failed,NLD_2012_Rutte,s1_verified_events
+ROU,2012-04-27,government fall: successful_no_confidence_vote,ROU_2012_Ungureanu,s1_verified_events
+MLT,2012-12-10,government fall: budget_vote_defeat,MLT_2012_budget,s1_verified_events
+ITA,2012-12-21,government fall: resignation_after_party_withdrawal,ITA_2012_Monti,s1_verified_events
+SVN,2013-02-27,scandal,SVN_2013_Jansa,s3_events
+SVN,2013-02-27,government fall: successful_constructive_censure,SVN_2013_corruption,s1_verified_events
+CYP,2013-05-15,bailout approved,Cyprus Extended Fund Facility 2013,s2_bailout_programmes
+CZE,2013-06-17,scandal,CZE_2013_Necas,s3_events
+LUX,2013-07-10,scandal,LUX_2013_SREL,s3_events
+LUX,2013-07-10,government fall: resignation_after_coalition_withdrawal,LUX_2013_SREL,s1_verified_events
+ROU,2013-10-22,bailout approved,Romania Programme 2013,s2_bailout_programmes
+GRC,2014-12-29,government fall: failed_presidential_election,GRC_2014_presidential_vote,s1_verified_events
+GRC,2015-07-17,bailout approved,Greece Bridge loan 2015,s2_bailout_programmes
+ROU,2015-11-04,scandal,ROU_2015_Ponta,s3_events
+PRT,2015-11-10,government fall: government_programme_rejected,PRT_2015_formation,s1_verified_events
+HRV,2016-06-16,scandal,HRV_2016_Karamarko,s3_events
+EST,2016-11-09,government fall: successful_no_confidence_vote,EST_2016_Roivas,s1_verified_events
+ROU,2017-06-21,government fall: successful_no_confidence_vote,ROU_2017_Grindeanu,s1_verified_events
+ROU,2018-01-15,government fall: resignation_after_party_withdrawal,ROU_2018_Tudose,s1_verified_events
+CZE,2018-01-16,government fall: failed_initial_confidence_vote,CZE_2017_formation,s1_verified_events
+SVK,2018-03-14,scandal,SVK_2018_Fico,s3_events
+ESP,2018-06-01,government fall: successful_constructive_censure,ESP_2018_Gurtel,s1_verified_events
+ESP,2018-06-01,scandal,ESP_2018_Rajoy,s3_events
+AUT,2019-05-18,scandal,AUT_2019_Ibiza,s3_events
+AUT,2019-05-27,government fall: successful_no_confidence_vote,AUT_2019_Ibiza,s1_verified_events
+ROU,2019-10-10,government fall: successful_no_confidence_vote,ROU_2019_Dancila,s1_verified_events
+MLT,2019-12-01,scandal,MLT_2019_Muscat,s3_events
+ROU,2020-02-05,government fall: successful_no_confidence_vote,ROU_2020_Orban,s1_verified_events
+EST,2021-01-13,scandal,EST_2021_Ratas,s3_events
+NLD,2021-01-15,scandal,NLD_2021_Rutte,s3_events
+SWE,2021-06-21,government fall: successful_no_confidence_vote,SWE_2021_Lofven,s1_verified_events
+ROU,2021-10-05,government fall: successful_no_confidence_vote,ROU_2021_Citu,s1_verified_events
+AUT,2021-10-09,scandal,AUT_2021_Kurz,s3_events
+BGR,2022-06-22,government fall: successful_no_confidence_vote,BGR_2022_Petkov,s1_verified_events
+SVK,2022-12-15,government fall: successful_no_confidence_vote,SVK_2022_23_crisis,s1_verified_events
+SVK,2023-06-15,government fall: failed_initial_confidence_vote,SVK_2022_23_crisis,s1_verified_events
+PRT,2023-11-07,scandal,PRT_2023_Costa,s3_events
+POL,2023-12-11,government fall: failed_initial_confidence_vote,POL_2023_formation,s1_verified_events
+HUN,2024-02-10,scandal,HUN_2024_Novak,s3_events
+FRA,2024-12-04,government fall: successful_no_confidence_vote,FRA_2024_25_instability,s1_verified_events
+PRT,2025-03-11,government fall: confidence_vote_defeat,PRT_2025_Montenegro,s1_verified_events
+PRT,2025-03-11,scandal,PRT_2025_Montenegro,s3_events
+LTU,2025-07-31,scandal,LTU_2025_Paluckas,s3_events

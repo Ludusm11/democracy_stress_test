@@ -1,4 +1,4 @@
-"""Automatic checks on dashboard/data.js (the matrix dashboard). Run after src/build_dashboard_matrix.py:  .venv/bin/python src/check_dashboard.py
+"""Automatic checks on archive/dashboard_matrix_latest/data.js (the matrix dashboard). Run after src/build_dashboard_matrix.py:  .venv/bin/python src/check_dashboard.py
 
 Fails (exit 1) when: a cell's effect lies outside its own range; a value is missing; an input or outcome id is unknown; a grade does not match its q-value and checks
 (robust and probable need q <= 0.10, suggestive needs p < 0.10, none must not); q is smaller than p; a France baseline is outside the outcome's plausible range.
@@ -6,7 +6,7 @@ Fails (exit 1) when: a cell's effect lies outside its own range; a value is miss
 import json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-src = (ROOT / "dashboard/data.js").read_text(encoding="utf8")
+src = (ROOT / "archive/dashboard_matrix_latest/data.js").read_text(encoding="utf8")
 D = json.loads(src[src.index("window.MATRIX = ") + len("window.MATRIX = "):].rstrip().rstrip(";"))
 inputs, outs = {i["id"] for i in D["inputs"]}, {o["id"]: o for o in D["outcomes"]}
 err = []

@@ -1,0 +1,1017 @@
+country,date,markets_moved,mean_abs_move,volume,example
+SWE,2026-09-14,58,0.379,10577839.824,Who will be in the next Swedish government? | Will Moderate Party be a part of the next government in Sweden? 
+NLD,2025-10-30,25,0.33,10360170.351,Next Prime Minister of the Netherlands | Will Frans Timmermans become the next Prime Minister of the Netherlan
+FRA,2025-02-16,24,0.426,8509569.01,French presidential election | Will Bernard Cazeneuve win the 2027 French presidential election? Bernard Cazen
+FRA,2025-05-26,22,0.318,7371384.62,French presidential election | Will Bernard Cazeneuve win the 2027 French presidential election? Bernard Cazen
+FRA,2025-05-29,22,0.318,7371384.62,French presidential election | Will Bernard Cazeneuve win the 2027 French presidential election? Bernard Cazen
+SWE,2026-09-12,21,0.247,668020.953,Who will be in the next Swedish government? | Will Green Party be a part of the next government in Sweden? Gre
+SWE,2026-11-07,19,0.239,8746460.297,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+FRA,2026-06-03,19,0.397,551871.655,Next French Presidential Election: who will advance to the 2nd round? | Will Marine Le Pen advance to the seco
+SWE,2026-11-27,18,0.213,991556.282,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+PRT,2025-08-31,16,0.242,87306117.787,Portugal Presidential Election | Will Tim Vieira win the 2026 Portugal presidential election?
+FRA,2025-11-15,16,0.257,74625859.527,Next French Presidential Election | Will Éric Zemmour win the 2027 French presidential election?
+SVN,2026-03-23,15,0.293,6531628.395,Next Prime Minister of Slovenia | Will Robert Golob be the next Prime Minister of Slovenia?
+NLD,2025-10-31,14,0.287,2859690.375,Which Party wins 2nd most seats in Netherlands election? | Will the Party for Freedom win the second most seat
+FRA,2026-07-08,13,0.523,12504226.582,French presidential election | Will Jordan Bardella win the 2027 French presidential election? Jordan Bardella
+ESP,2026-06-28,13,0.231,10213081.071,Next Prime Minister of Spain? | Will Pedro Sánchez be the next Prime Minister of Spain?
+SWE,2026-11-16,13,0.297,8956313.422,Who will be in the next Swedish government? | Will Liberals be a part of the next government in Sweden? Libera
+SWE,2026-09-10,13,0.235,444029.254,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+FRA,2026-04-25,13,0.22,222342.969,2027 French Presidential Election: who will be on the ballot? | Will François Ruffin be on the ballot for the 
+GBR,2026-05-09,12,0.429,11834269.034,2026 United Kingdom Local Elections: Reform wins ___ seats? | Will Reform UK win at least 1800 council seat el
+HUN,2026-03-18,12,0.228,1425325.411,# of seats won by TISZA in Hungary parliamentary election? | Will Tisza win 100–109 seats in the Hungarian Nat
+ESP,2026-10-30,12,0.183,191690.719,Spain General Election: Vox # of seats? | Will Vox win 56-60 seats in the 2026 Spanish general election?
+NLD,2025-10-29,11,0.209,4773546.864,Next Prime Minister of the Netherlands | Will Rob Jetten become the next Prime Minister of the Netherlands?
+NLD,2025-10-26,11,0.241,1355722.323,Which Party wins 2nd most seats in Netherlands election? | Will the GreenLeft–Labour Party alliance win the se
+SWE,2026-09-04,11,0.201,455158.243,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+SWE,2026-08-14,11,0.257,204006.851,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-11-24,10,0.191,8792227.656,Who will be in the next Swedish government? | Will Green Party be a part of the next government in Sweden? Gre
+HUN,2026-03-07,10,0.263,4184914.192,Hungary Parliamentary Election:  Popular Vote Winner | Will Fidesz–KDNP win the most national list votes in th
+BGR,2026-01-21,10,0.195,388241.341,Bulgaria Presidential Election | Will Blagomir Kotsev win the next Bulgarian presidential election?
+FRA,2026-04-29,10,0.238,234224.247,Will France pass a national budget by December 31? | Will France pass a national budget by December 31?
+SWE,2026-09-17,10,0.301,181268.009,Next Regional Board Chair of Gävleborg? | Will Eva Lindberg be the next Regional Board Chair of Region Gävlebo
+SWE,2026-09-05,10,0.238,172835.68,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+ESP,2026-10-28,10,0.2,170106.211,Which parties will win a seat in the Spanish general election? | Will Podemos win at least 1 seat in the 2026 
+FRA,2026-04-28,10,0.253,168696.962,2027 French Presidential Election: who will be on the ballot? | Will David Lisnard be on the ballot for the 20
+SWE,2026-09-11,10,0.295,119717.449,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+GBR,2026-06-20,9,0.3,9494851.671,Candidates in next Labour leadership election? | Will Keir Starmer be a candidate in the next Labour Party lea
+SWE,2026-11-11,9,0.223,4239693.165,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+GBR,2026-07-16,9,0.259,375398.255,Next UK Foreign Secretary in 2026? | Will there be no next Foreign Secretary of the UK in 2026?
+FRA,2026-09-28,9,0.257,123475.811,2027 French Presidential Election: who will be on the ballot? | Will François Hollande be on the ballot for th
+PRT,2026-02-09,8,0.308,4725174.566,Portugal Presidential Election Margin of Victory: Second Round | Will António José Seguro win the second round
+ROU,2026-06-15,8,0.284,1094744.439,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by June 30?
+SWE,2026-08-15,8,0.269,443631.983,Next Regional Board Chair of Kronoberg? | Will Henrietta Modig Serrate be the next Regional Board Chair of Reg
+GBR,2026-06-27,8,0.394,354700.054,"UK election called by...? | Will the next UK election be called by June 30, 2027?"
+LVA,2025-12-18,8,0.344,296240.462,Latvian Parliamentary Election Winner | Will Zaļo un Zemnieku Savienība (ZZS) win the most seats in the 2026 L
+SWE,2026-09-03,8,0.189,190146.802,Next Regional Board Chair of Sörmland? | Will Urban Granström be the next Regional Board Chair of Region Sörml
+ESP,2026-11-02,8,0.245,115030.976,Spain General Election: Turnout | Will voter turnout be between 66% and 68% in the 2026 Spanish general electi
+GBR,2026-05-20,8,0.338,82829.293,Candidates in next Labour leadership election? | Will Andy Burnham be a candidate in the next Labour Party lea
+ESP,2026-11-07,8,0.187,77494.666,Spain General Election: ERC # of seats? | Will ERC win 8-9 seats in the 2026 Spanish general election?
+ESP,2026-11-09,8,0.215,69953.394,Spain General Election: Broad Front (FA) # of seats? | Will Broad Front (FA) win 6-8 seats in the 2026 Spanish
+POL,2024-11-30,7,0.443,78895398.904,Poland Presidential Election | Will Karol Nawrocki be the next President of Poland?
+ROU,2026-09-18,7,0.298,1047008.614,Next Prime Minister of Romania? | Will Alexandru Nazare be the next Prime Minister of Romania?
+SWE,2026-09-08,7,0.223,387316.503,Next Regional Board Chair of Skåne? | Will Carl Johan Sonesson be the next Regional Board Chair of Region Skån
+ESP,2026-10-24,7,0.219,376776.104,Spain election | Who will win the next Spanish general election? People's Party
+SVN,2026-03-24,7,0.207,227215.67,# of seats won by GS in Slovenian Parliamentary Election? | Will the Freedom Movement (GS) win 25-29 seats in 
+FRA,2026-04-27,7,0.249,197365.198,2027 French Presidential Election: who will be on the ballot? | Will Marine Tondelier be on the ballot for the
+ESP,2026-11-05,7,0.232,143301.929,Spain General Election: PSOE # of seats? | Will PSOE win 108-113 seats in the 2026 Spanish general election?
+PRT,2025-12-05,7,0.292,122097.197,Turnout in 2025 Portugal Presidential Election First Round | Will turnout in the first round of the 2026 Portu
+ROU,2025-05-19,6,0.334,23613593.842,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2026-06-23,6,0.237,1641697.298,Who will be the next Romanian PM? | Will Sorin Grindeanu be the next Prime Minister of Romania? Sorin Grindean
+ROU,2026-10-06,6,0.258,1080414.136,Next Prime Minister of Romania? | Will Alexandru Nazare be the next Prime Minister of Romania?
+NLD,2025-10-22,6,0.208,830814.265,Which Party wins 2nd most seats in Netherlands election? | Will the GreenLeft–Labour Party alliance win the se
+NLD,2025-09-18,6,0.228,536797.758,Dutch parliamentary election: CDA seats | Will CDA win 21 or fewer seats in the 2025 Netherlands parliamentary
+MLT,2026-05-03,6,0.344,498830.474,Next Prime Minister of Malta | Will Robert Abela be the next Prime Minister of Malta following the 2026 Maltes
+ROU,2026-05-13,6,0.222,311989.298,Which parties will be part of the next government of Romania? | Will the Save Romania Union (USR) be included 
+DEU,2026-09-21,6,0.422,162977.92,Berlin State Election: 4th Place | Will Die Linke finish 4th in the 2026 Berlin state election? Die Linke
+SWE,2026-08-27,6,0.224,154189.379,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+GBR,2026-07-08,6,0.273,142514.086,Next UK Culture Secretary in 2026? | Will Louise Haigh be the next Culture Secretary of the UK in 2026?
+FRA,2026-04-24,6,0.26,132162.334,2027 French Presidential Election: who will be on the ballot? | Will Jordan Bardella be on the ballot for the 
+SWE,2026-09-23,6,0.226,128868.148,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+ESP,2026-11-08,6,0.214,111466.401,Spanish general election party vote share | Will the People's Party and Vox combined receive at least 50% of t
+SWE,2026-09-25,6,0.249,106477.915,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+SWE,2026-11-12,6,0.236,94594.822,Who will be in the next Swedish government? | Will Green Party be a part of the next government in Sweden? Gre
+SWE,2026-08-13,6,0.268,81788.439,Next Regional Board Chair of Jönköping? | Will Jimmy Ekström be the next Regional Board Chair of Region Jönköp
+DNK,2026-03-18,6,0.222,71565.289,Which parties will be part of the next Government of Denmark? | Will the Social Democrats be part of the next 
+FRA,2026-06-25,6,0.326,64804.488,Next French Presidential Election: who will advance to the 2nd round? | Will Jordan Bardella advance to the se
+GBR,2026-07-21,6,0.426,54159.1,Who will be in the Burnham cabinet? | Will Rachel Reeves be in the Burnham cabinet?
+FRA,2026-04-26,6,0.258,50969.58,2027 French Presidential Election: who will be on the ballot? | Will François Ruffin be on the ballot for the 
+FRA,2026-10-06,6,0.432,46575.34,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+GBR,2026-05-13,5,0.272,20447892.161,Next UK Prime Minister in 2026? | Will no next Prime Minister of the United Kingdom be appointed in 2026?
+ROU,2024-12-11,5,0.236,14413975.221,(Old) Romania Election | Will another candidate win the 2024 Romanian Presidential election?
+PRT,2026-01-19,5,0.375,12351530.759,João Cotrim de Figueiredo vote share in Portuguese presidential first round? | Will João Cotrim de Figueiredo 
+GBR,2026-05-17,5,0.241,10116736.398,"Starmer out by...? | Starmer out by May 31, 2026?"
+SVN,2026-03-20,5,0.206,4800295.168,Slovenian Parliamentary Election: 2nd Place | Will the Slovenian Democratic Party (SDS) win the second most se
+ROU,2025-03-10,5,0.234,2743767.688,Old Presidential Election of Romania Margin of Victory? | Will Călin Georgescu win the Romanian Presidential e
+GBR,2026-05-15,5,0.263,1914189.029,Next UK Prime Minister in 2026? | Will Andy Burnham be the next Prime Minister of the United Kingdom in 2026?
+SVN,2026-03-21,5,0.194,1652718.245,Next Prime Minister of Slovenia | Will Robert Golob be the next Prime Minister of Slovenia?
+HUN,2026-03-17,5,0.23,929854.058,# of seats won by TISZA in Hungary parliamentary election? | Will Tisza win 70–79 seats in the Hungarian Natio
+ROU,2026-06-10,5,0.221,872267.166,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+ROU,2026-10-14,5,0.202,699250.437,Next Prime Minister of Romania? | Will Luca Niculescu be the next Prime Minister of Romania?
+GBR,2026-07-10,5,0.24,646527.918,Norfolk Police and Crime Commissioner By-Election Winner | Will Colin Sutton win the 2026 Norfolk Police and C
+ESP,2026-10-27,5,0.2,359861.702,Which parties will win a seat in the Spanish general election? | Will Podemos win at least 1 seat in the 2026 
+FRA,2024-07-08,5,0.312,320999.603,Next French Prime Minister | Laurent Berger next Prime Minister of France?
+SWE,2026-08-21,5,0.257,277287.107,Which parties will be in next Swedish Government? | Will the Moderate Party (M) be in the next Swedish governm
+SWE,2026-05-21,5,0.231,199923.024,Sweden Parliamentary Election: 3rd Place | Will the Sweden Democrats (SD) win the third most seats in the 2026
+SWE,2026-11-10,5,0.207,169784.025,Which parties will be in next Swedish Government? | Will the Moderate Party (M) be in the next Swedish governm
+LTU,2024-09-15,5,0.404,139778.469,Which party wins the most seats in Lithuanian Election? | Will TS-LKD win the most seats in the 2024 Lithuania
+SWE,2026-09-07,5,0.262,131686.825,Next Regional Board Chair of Halland? | Will Per Svensson be the next Regional Board Chair of Region Halland?
+GBR,2026-06-18,5,0.184,111567.74,Candidates in next Labour leadership election? | Will Wes Streeting be a candidate in the next Labour Party le
+SWE,2026-08-28,5,0.233,110422.46,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+ROU,2026-10-15,5,0.269,106880.975,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+SWE,2026-08-16,5,0.268,106436.131,Next Regional Board Chair of Värmland? | Will Åsa Johansson be the next Regional Board Chair of Region Värmlan
+ESP,2026-11-06,5,0.177,98896.864,Spain General Election: ERC # of seats? | Will ERC win 10-11 seats in the 2026 Spanish general election?
+GBR,2026-09-02,5,0.388,91927.865,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+SVN,2026-03-17,5,0.197,89269.565,Which parties will be part of the next Government of Slovenia? | Will the Slovenian Democratic Party (SDS) be 
+ESP,2026-11-03,5,0.183,85900.204,Which parties will win a seat in the Spanish general election? | Will Podemos win at least 1 seat in the 2026 
+FRA,2026-06-26,5,0.235,65224.104,2027 French Presidential Election: who will be on the ballot? | Will Dominique de Villepin be on the ballot fo
+GBR,2026-07-17,5,0.219,53023.313,Who will be in the Burnham cabinet? | Will Wes Streeting be in the Burnham cabinet?
+SWE,2026-09-26,5,0.256,52790.229,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+SWE,2026-09-13,5,0.234,52557.879,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+SWE,2026-09-22,5,0.238,49246.991,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+SWE,2026-09-24,5,0.241,43233.88,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+GBR,2026-05-12,4,0.231,17313421.708,"Starmer out by...? | Starmer out by May 15, 2026?"
+PRT,2026-01-14,4,0.208,8363815.633,Luís Marques Mendes vote share in Portuguese presidential first round? | Will Luís Marques Mendes win less tha
+ROU,2025-02-27,4,0.218,2589109.856,Georgescu banned from Romania election? | Georgescu banned from Romania election?
+DNK,2026-05-09,4,0.224,1750685.652,Next Prime Minister of Denmark? | Will Mette Frederiksen be the next prime minister of Denmark after the 2026 
+ROU,2026-09-08,4,0.203,861310.746,Who will be the next Romanian PM? | Will Alexandru Nazare be the next Prime Minister of Romania? Alexandru Naz
+HUN,2026-03-20,4,0.224,644823.127,Hungary Election: TISZA wins___seats? | Will Tisza win at least 110 seats?
+ROU,2026-07-14,4,0.18,527459.358,Next Prime Minister of Romania? | Will Alexandru Nazare be the next Prime Minister of Romania?
+ESP,2026-09-25,4,0.245,505241.82,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+DEU,2026-07-08,4,0.354,204059.949,AfD wins the most seats in how many September state elections? | Will AfD win the most seats in 0 German state
+GBR,2026-06-11,4,0.284,197126.861,"Starmer out by...? | Starmer out by October 31, 2026?"
+GBR,2026-07-09,4,0.256,196859.24,Next UK Defence Secretary in 2026? | Will Al Carns be the next Defence Secretary of the UK in 2026?
+GBR,2026-01-29,4,0.217,178082.68,Gorton and Denton by-election Winner | Will Amanda Gardner – Green Party win the Gorton and Denton by-election
+GBR,2024-06-04,4,0.271,175670.952,# of Conservative seats after UK Election? (125-200) | Will Conservative Party win less than 125 seats in the 
+DEU,2026-09-18,4,0.198,170838.196,Mecklenburg-Vorpommern state election margin of victory? | Will the margin of victory for AfD in the 2026 Meck
+GBR,2024-06-01,4,0.406,156034.054,# of Labour seats after UK Election? (325-450) | Will Labour win 400-424 seats in the next UK Election?
+GBR,2026-06-23,4,0.338,152117.177,Candidates in next Labour leadership election? | Will Wes Streeting be a candidate in the next Labour Party le
+SVN,2026-03-25,4,0.215,144505.418,Which parties will be part of the next Government of Slovenia? | Will the Social Democrats (SD) be part of the
+ROU,2026-06-28,4,0.212,128592.118,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+GBR,2026-07-05,4,0.311,121440.498,Next UK Foreign Secretary in 2026? | Will Wes Streeting be the next Foreign Secretary of the UK in 2026?
+ROU,2026-09-19,4,0.195,121416.434,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be a member of PNL?
+SWE,2026-09-20,4,0.217,102043.522,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+GBR,2026-04-28,4,0.192,101389.618,2026 United Kingdom Local Elections: Reform wins ___ seats? | Will Reform UK win at least 2200 council seat el
+FRA,2026-07-16,4,0.233,75476.554,Socialist Party of France Presidential Nominee | Will Segolene Royal win the Socialist Party nomination to con
+SVN,2026-03-19,4,0.273,69291.37,Slovenian Parliamentary Election: 2nd Place | Will the Slovenian Democratic Party (SDS) win the second most se
+GBR,2026-05-06,4,0.215,68043.349,2026 United Kingdom Local Elections: Labour wins ___ seats? | Will the Labour Party win at least 500 council s
+SWE,2026-08-24,4,0.277,63880.867,Next Regional Board Chair of Östergötland? | Will Mattias Ottosson be the next Regional Board Chair of Region 
+SWE,2026-08-25,4,0.256,62474.2,Sweden Parliamentary Election: C Vote Share? | Will Centre Party (C) win between 5% and 7% of all valid votes?
+FRA,2026-06-29,4,0.223,55178.399,2027 French Presidential Election: who will be on the ballot? | Will Éric Zemmour be on the ballot for the 202
+GBR,2026-07-20,4,0.212,54673.022,Who will be in the Burnham cabinet? | Will James Murray be in the Burnham cabinet?
+FRA,2026-07-19,4,0.179,54419.434,French Socialist-bloc nominee | Will Raphaël Glucksmann win the primary to select the French pôle socialiste’s
+ESP,2026-11-04,4,0.229,49754.108,Spain General Election: Vox % of vote? | Will Vox receive between 20% and 22% of the vote in the 2026 Spanish 
+FRA,2026-08-31,4,0.26,49040.281,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+SWE,2026-08-19,4,0.16,45032.105,Next Regional Board Chair of Jämtland Härjedalen? | Will Bengt Bergqvist be the next Regional Board Chair of R
+FRA,2026-05-05,4,0.199,43015.138,2027 French Presidential Election: who will be on the ballot? | Will Olivier Faure be on the ballot for the 20
+ESP,2026-10-07,4,0.275,42065.67,Who will be in the next Spanish government? | Will Vox be a part of the next government in Spain? Vox
+FRA,2026-05-21,4,0.306,37363.127,French Presidential Election: who will announce a run in 2026? | Will Élisabeth Borne announce their candidacy
+FRA,2026-08-26,4,0.192,34502.819,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+FRA,2026-06-21,4,0.272,31990.205,Next French Presidential Election: who will advance to the 2nd round? | Will Olivier Faure advance to the seco
+GBR,2026-09-25,4,0.244,30781.56,British Columbia general election winner | Will BC Conservatives win the 2026 British Columbia general electio
+FRA,2026-10-02,4,0.187,30230.352,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+ROU,2024-11-25,3,0.356,31916265.709,(Old) Romania Election | Will Marcel Ciolacu win the 2024 Romanian Presidential election?
+ROU,2024-12-07,3,0.222,17207609.659,(Old) Romania Election | Will George Simion win the 2024 Romanian Presidential election?
+ROU,2024-11-26,3,0.239,11188631.017,(Old) Romania Election | Will Elena Lasconi win the 2024 Romanian Presidential election?
+PRT,2026-01-06,3,0.213,4958715.616,Portugal Presidential Election | Will Luís Marques Mendes win the 2026 Portugal presidential election?
+NLD,2025-11-04,3,0.203,2231658.677,Which Parties will be part of next Government of the Netherlands? | Will JA21 be part of the next Government o
+BGR,2026-07-29,3,0.162,2024357.993,Who will win the 2026 Bulgarian presidential election? | Will Andrey Gyurov win the 2026 Bulgarian presidentia
+ROU,2025-06-13,3,0.175,1939948.088,Party of Next Prime Minister of Romania | Will the next Prime Minister of Romania be a member of PNL?
+ROU,2025-06-17,3,0.256,1939948.088,Party of Next Prime Minister of Romania | Will the next Prime Minister of Romania be a member of PNL?
+ROU,2025-06-20,3,0.296,1939948.088,Party of Next Prime Minister of Romania | Will the next Prime Minister of Romania be a member of PNL?
+ROU,2025-06-21,3,0.342,1939948.088,Party of Next Prime Minister of Romania | Will the next Prime Minister of Romania be a member of PNL?
+DNK,2026-05-23,3,0.183,1712787.955,Next Prime Minister of Denmark? | Will Mette Frederiksen be the next prime minister of Denmark after the 2026 
+PRT,2025-11-28,3,0.255,1661757.816,Who will qualify for the second round of the Portugal Presidential Election? | Will André Ventura qualify for 
+ROU,2024-12-08,3,0.271,1579250.933,Which candidates will advance in Romanian Election 1st round? | Will Elena Lasconi advance to the Romanian Pre
+NLD,2025-12-09,3,0.197,1453163.258,Which Parties will be part of next Government of the Netherlands? | Will JA21 be part of the next Government o
+HUN,2026-04-13,3,0.38,1198128.527,Hungary Parliamentary Election:  Popular Vote Winner | Will Tisza win the most national list votes in the 2026
+ROU,2026-06-17,3,0.208,833866.609,Next Prime Minister of Romania? | Will Alexandru Nazare be the next Prime Minister of Romania?
+FRA,2026-01-16,3,0.418,769817.44,French presidential election | Will Dominique de Villepin win the 2027 French presidential election? Dominique
+FRA,2025-10-09,3,0.385,736034.009,French election called by...? | French election called by December 31?
+FRA,2025-10-15,3,0.215,716083.481,French election called by...? | French election called by December 31?
+SVN,2026-04-12,3,0.236,714252.105,Next Prime Minister of Slovenia | Will Matej Tonin be the next Prime Minister of Slovenia?
+FRA,2025-10-17,3,0.193,686151.063,French election called by...? | French election called by December 31?
+FRA,2024-06-12,3,0.509,679671.595,Which party wins the most seats in French Election? | Will National Rally win the most seats in the National A
+ROU,2026-10-10,3,0.212,555201.667,Next Prime Minister of Romania? | Will Luca Niculescu be the next Prime Minister of Romania?
+HUN,2026-04-02,3,0.208,474517.3,Hungary Election: Popular Vote Margin of Victory (Higher Strikes for Tisza) | Will Tisza win the national list
+ESP,2026-09-26,3,0.248,429042.56,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+ROU,2026-06-11,3,0.317,403459.538,Who will be the next Romanian PM? | Will Sorin Grindeanu be the next Prime Minister of Romania? Sorin Grindean
+ROU,2026-09-07,3,0.268,398724.357,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+ROU,2026-08-29,3,0.246,388379.737,Who will be the next Romanian PM? | Will Alexandru Nazare be the next Prime Minister of Romania? Alexandru Naz
+GBR,2026-08-03,3,0.207,375879.534,Clacton by-election: Nigel Farage Vote % | Will Nigel Farage win 70–80% of votes in the Clacton parliamentary 
+SWE,2026-05-22,3,0.167,305241.435,Sweden Parliamentary Election: 2nd Place | Will the Moderate Party (M) win the second most seats in the 2026 S
+FRA,2025-10-13,3,0.202,301456.487,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+ROU,2026-07-08,3,0.178,263067.077,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be a member of PSD?
+ESP,2026-10-15,3,0.18,259758.167,Spanish general election party vote share | Will the People's Party and Vox combined receive at least 50% of t
+ESP,2026-05-23,3,0.276,255142.486,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+GBR,2026-06-12,3,0.178,239027.015,Makerfield by-election: Margin of Victory | Will Andy Burnham win the 2026 Makerfield by-election by 9% or mor
+ROU,2026-06-27,3,0.267,207692.981,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be a member of PSD?
+ESP,2026-10-03,3,0.213,205250.502,"Spain snap election | Will Spain announce a snap election before Jan 1, 2027? Before Jan 1, 2027"
+FRA,2024-07-09,3,0.233,194554.262,Next French Prime Minister | Laurent Berger next Prime Minister of France?
+ROU,2026-10-01,3,0.159,178087.049,Which parties will be part of the next government of Romania? | Will the Social Democratic Party (PSD) be incl
+GBR,2026-06-26,3,0.18,177732.443,"UK election called by...? | Will the next UK election be called by June 30, 2027?"
+GBR,2026-07-14,3,0.2,174720.189,Next UK Foreign Secretary in 2026? | Will Wes Streeting be the next Foreign Secretary of the UK in 2026?
+FRA,2024-07-01,3,0.248,149016.411,National Rally coalition wins majority of seats in French Election? | National Rally coalition wins majority o
+SVN,2026-03-26,3,0.18,138179.755,Which parties will be part of the next Government of Slovenia? | Will The Left (Levica) be part of the next Go
+SWE,2026-09-01,3,0.237,131156.485,Next Regional Board Chair of Värmland? | Will Åsa Johansson be the next Regional Board Chair of Region Värmlan
+SWE,2026-10-13,3,0.198,127447.119,Next Regional Board Chair of Västra Götaland? | Will My Alnebratt be the next Regional Board Chair of Region V
+GBR,2026-05-29,3,0.268,111408.975,Candidates in next Labour leadership election? | Will Ed Miliband be a candidate in the next Labour Party lead
+ESP,2026-10-14,3,0.217,110316.557,Spanish general election party vote share | Will the People's Party and Vox combined receive at least 50% of t
+PRT,2026-01-09,3,0.168,109219.444,Turnout in 2025 Portugal Presidential Election First Round (Higher Strikes) | Will turnout in the first round 
+SWE,2026-10-09,3,0.205,102761.334,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-10-16,3,0.214,97947.304,Next Regional Board Chair of Blekinge? | Will Lars Markus Hildingsson be the next Regional Board Chair of Regi
+DEU,2026-10-07,3,0.188,93013.047,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+DEU,2026-09-07,3,0.447,90675.897,Next Minister-President of Saxony-Anhalt | Will Sven Schulze win the Saxony-Anhalt Minister-President election
+NLD,2025-10-25,3,0.21,84364.917,Which Party wins 4th most seats in Netherlands election? | Will the Democrats 66 win the fourth most seats in 
+PRT,2026-01-17,3,0.265,84034.303,João Cotrim de Figueiredo vote share in Portuguese presidential first round? | Will João Cotrim de Figueiredo 
+SWE,2026-08-31,3,0.282,74634.086,Which parties will be in next Swedish Government? | Will the Christian Democrats (KD) be in the next Swedish g
+SWE,2026-11-08,3,0.239,70158.64,Next Regional Board Chair of Jämtland Härjedalen? | Will Bengt Bergqvist be the next Regional Board Chair of R
+PRT,2024-03-11,3,0.328,69057.259,Portugal Legislative Election | Portugal Legislative Election: Will the Socialist Party win the most votes?
+SWE,2026-09-06,3,0.185,67834.287,Next Regional Board Chair of Kronoberg? | Will Henrietta Modig Serrate be the next Regional Board Chair of Reg
+PRT,2026-01-02,3,0.245,65953.073,Portugal Presidential Election Margin of Victory: First Round | Will André Ventura win the first round by less
+SWE,2026-09-15,3,0.242,65269.47,Next Regional Board Chair of Skåne? | Will Carl Johan Sonesson be the next Regional Board Chair of Region Skån
+GBR,2024-07-04,3,0.36,64520.086,# of Labour seats after UK Election? (325-450) | Will Labour win 375-399 seats in the next UK Election?
+SWE,2026-10-21,3,0.258,64161.936,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+BGR,2026-03-15,3,0.213,61833.389,Next Prime Minister of Bulgaria | Will Assen Vassilev be the next prime minister of Bulgaria after the 2026 pa
+ROU,2026-10-09,3,0.238,56717.706,Which coalition will form the next Romanian government? | Will another result occur for the next governing coa
+SWE,2026-08-12,3,0.268,55787.841,Next Regional Board Chair of Gävleborg? | Will Eva Lindberg be the next Regional Board Chair of Region Gävlebo
+PRT,2024-03-08,3,0.225,53799.572,Portugal Legislative Election | Portugal Legislative Election: Will the Socialist Party win the most votes?
+GBR,2024-05-01,3,0.232,46331.226,When will UK election be held? | UK election in October? 
+ROU,2026-06-06,3,0.232,45357.23,Which parties will be part of the next government of Romania? | Will the National Liberal Party (PNL) be inclu
+FRA,2026-06-27,3,0.2,45310.729,Will France pass a national budget by December 31? | Will France pass a national budget by December 31?
+DNK,2026-03-15,3,0.192,44686.219,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+ESP,2026-11-24,3,0.156,44199.419,Spain General Election: Vox # of seats? | Will Vox win fewer than 56 seats in the 2026 Spanish general electio
+FRA,2026-04-30,3,0.203,44170.769,2027 French Presidential Election: who will be on the ballot? | Will François Asselineau be on the ballot for 
+GBR,2026-08-31,3,0.278,40814.019,How many UK parliamentary by-elections in 2026? | Will there be 5 or fewer UK parliamentary by-elections in 20
+ROU,2026-09-20,3,0.258,40158.026,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+LVA,2026-08-31,3,0.313,39026.866,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+GBR,2026-05-04,3,0.182,38891.069,2026 United Kingdom Local Elections: Labour wins ___ seats? | Will the Labour Party win at least 300 council s
+SVN,2026-03-18,3,0.243,38784.08,# of seats won by GS in Slovenian Parliamentary Election? | Will the Freedom Movement (GS) win 40+ seats in th
+ROU,2026-05-27,3,0.267,37771.204,Who will be the next Romanian PM? | Will Alexandru Nazare be the next Prime Minister of Romania? Alexandru Naz
+GBR,2026-07-18,3,0.215,37705.022,Who will be in the Burnham cabinet? | Will Wes Streeting be in the Burnham cabinet?
+DEU,2026-09-20,3,0.33,34925.33,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+ESP,2026-11-10,3,0.157,33239.259,Spain General Election: Broad Front (FA) # of seats? | Will Broad Front (FA) win 12-14 seats in the 2026 Spani
+FRA,2026-05-17,3,0.197,33022.672,French Presidential Election: who will announce a run in 2026? | Will Éric Zemmour announce their candidacy fo
+DEU,2026-09-26,3,0.16,28389.44,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+SWE,2026-11-20,3,0.351,27700.271,Next Regional Board Chair of Jämtland Härjedalen? | Will Bengt Bergqvist be the next Regional Board Chair of R
+GBR,2026-07-12,3,0.357,27426.394,Next UK Culture Secretary in 2026? | Will Bridget Phillipson be the next Culture Secretary of the UK in 2026?
+SVK,2026-09-02,3,0.323,26611.912,Žilina Region Governor Election Winner | Will Erika Jurinová win the 2026 Žilina Region gubernatorial election
+FRA,2026-08-25,3,0.213,25827.933,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+FRA,2026-05-10,3,0.187,24888.894,2027 French Presidential Election: who will be on the ballot? | Will Fabien Roussel be on the ballot for the 2
+FRA,2026-08-19,3,0.185,24731.295,Who will appear on the French presidential ballot? | Will Éric Zemmour appear on the official candidate list f
+GBR,2026-05-05,3,0.178,24563.675,2026 United Kingdom Local Elections: Conservative wins ___ seats? | Will the Conservative Party win at least 3
+DEU,2026-09-22,3,0.303,22438.03,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+GBR,2026-10-26,3,0.292,17858.44,Next leader of the Conservative Party of British Columbia | Will Lorne Doerkson be the next leader of the Cons
+ROU,2025-05-05,2,0.356,39170186.366,Romania Presidential Election Winner | Will George Simion win the Romanian presidential election?
+GBR,2026-05-19,2,0.267,10019255.387,"Starmer out by...? | Starmer out by May 31, 2026?"
+HUN,2025-12-18,2,0.439,6226063.0,Hungary Parliamentary Election Winner | Will the Christian Democratic People’s Party (KDNP) win the most seats
+SVN,2025-12-25,2,0.288,4689932.72,Slovenian Parliamentary Election Winner | Will the Slovenian Democratic Party (SDS) win the most seats in the 
+BGR,2026-06-21,2,0.26,3525886.058,Bulgaria Presidential Election | Will Iliana Iotova win the next Bulgarian presidential election?
+ROU,2024-12-13,2,0.195,2592245.145,Which candidates will advance in Romanian Election 1st round? | Will George Simion advance to the Romanian Pre
+NLD,2025-12-13,2,0.226,2201789.611,Which coalition will form the next Dutch government? | Will the next Dutch government be VVD + CDA + JA21 + D6
+BGR,2026-01-23,2,0.22,1997732.373,Who will win the 2026 Bulgarian presidential election? | Will Iliana Yotova win the 2026 Bulgarian presidentia
+BGR,2026-05-24,2,0.258,1997732.373,Who will win the 2026 Bulgarian presidential election? | Will Iliana Yotova win the 2026 Bulgarian presidentia
+BGR,2026-10-28,2,0.416,1583670.428,Bulgaria Presidential Election | Will Аndrey Gyurov win the next Bulgarian presidential election?
+ROU,2024-12-02,2,0.464,1554430.739,Romania Parliamentary Election  | Will PSD win the most seats in the Romanian parliamentary election?
+GBR,2024-07-25,2,0.45,860932.525,Next UK leader of the Conservatives? | James Cleverly next Conservative party leader?
+GBR,2024-07-26,2,0.438,860932.525,Next UK leader of the Conservatives? | James Cleverly next Conservative party leader?
+ROU,2026-05-06,2,0.216,828116.008,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by December 31?
+GBR,2024-07-07,2,0.449,748632.007,Next UK leader of the Conservatives? | Kemi Badenoch next Conservative party leader?
+GBR,2026-07-23,2,0.19,720495.462,Clacton by-election: Nigel Farage Vote % | Will Nigel Farage win 60–70% of votes in the Clacton parliamentary 
+FRA,2025-10-11,2,0.178,556991.275,French election called by...? | French election called by December 31?
+FRA,2025-10-12,2,0.16,556991.275,French election called by...? | French election called by December 31?
+BGR,2026-09-25,2,0.15,515559.428,Bulgaria Presidential Election First Round: Margin of Victory | Will Iliana Iotova win the 2026 Bulgarian pres
+ROU,2026-06-04,2,0.158,507970.665,Next Prime Minister of Romania? | Will Eugen Tomac be the next Prime Minister of Romania?
+GBR,2024-10-10,2,0.424,441566.992,Next UK leader of the Conservatives? | Kemi Badenoch next Conservative party leader?
+FRA,2025-10-07,2,0.302,427280.334,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+ROU,2026-06-03,2,0.262,387858.264,Next Prime Minister of Romania? | Will Eugen Tomac be the next Prime Minister of Romania?
+HUN,2026-03-27,2,0.182,387425.443,Turnout in 2026 Hungary Parliamentary Election | Will voter turnout be 71–74% in the 2026 Hungarian parliament
+ROU,2026-05-25,2,0.309,376478.367,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+BGR,2026-10-23,2,0.355,336795.704,Bulgaria Presidential Election First Round: Margin of Victory | Will Iliana Iotova win the 2026 Bulgarian pres
+FRA,2026-05-23,2,0.337,304437.038,French presidential election | Will François Hollande win the 2027 French presidential election? François Holl
+SWE,2026-09-02,2,0.208,302155.447,Sweden Parliamentary Election: Liberals Win Seats? | Sweden Parliamentary Election: Liberals Win Seats?
+PRT,2026-01-20,2,0.734,260259.973,João Cotrim de Figueiredo vote share in Portuguese presidential first round? | Will João Cotrim de Figueiredo 
+ESP,2026-06-09,2,0.279,242321.48,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+ESP,2026-08-11,2,0.251,242321.48,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+ESP,2026-08-12,2,0.244,242321.48,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+ESP,2026-09-20,2,0.285,242321.48,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+ESP,2026-09-21,2,0.285,242321.48,Spain election | Who will win the next Spanish general election? Spanish Socialist Workers' Party
+ROU,2026-05-07,2,0.365,227318.131,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by May 31?
+FRA,2025-10-27,2,0.269,217713.95,Will any of the stolen Louvre jewels be recovered by...? | Will any of the stolen Louvre jewels be returned by
+ESP,2026-10-02,2,0.175,199896.232,Spain snap election called by...? | Spain snap election called in 2026?
+FRA,2025-10-08,2,0.228,185369.405,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+SWE,2026-11-13,2,0.203,180630.043,Which parties will be in next Swedish Government? | Will the Liberals (L) be in the next Swedish government?
+GBR,2026-07-15,2,0.332,175979.086,Next UK Foreign Secretary in 2026? | Will Wes Streeting be the next Foreign Secretary of the UK in 2026?
+GRC,2025-01-16,2,0.297,165170.729,Next President of Greece? | Will Kostas Tasoulas be next Greek President?
+ESP,2026-10-31,2,0.25,161033.286,Spain General Election: ERC # of seats? | Will ERC win 10-11 seats in the 2026 Spanish general election?
+GRC,2025-01-12,2,0.407,157342.997,Next President of Greece? | WIll Christos Rammos be next Greek President?
+ROU,2026-10-08,2,0.16,157121.546,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be an Independent or a Tech
+LVA,2026-06-03,2,0.184,153226.959,Latvian Parliamentary Election Winner | Will Apvienotais Saraksts (AS) win the most seats in the 2026 Latvian 
+ROU,2026-06-24,2,0.17,148853.418,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+SWE,2026-11-25,2,0.284,146662.321,Which parties will be in next Swedish Government? | Will the Swedish Social Democratic Party (S) be in the nex
+ROU,2026-06-05,2,0.223,144118.238,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+SVN,2026-03-22,2,0.223,139430.541,Which parties will be part of the next Government of Slovenia? | Will the Freedom Movement (GS) be part of the
+GBR,2026-06-30,2,0.24,137249.315,Next UK Foreign Secretary in 2026? | Will there be no next Foreign Secretary of the UK in 2026?
+LTU,2024-10-15,2,0.203,136926.992,Which party wins the most seats in Lithuanian Election? | Will TS-LKD win the most seats in the 2024 Lithuania
+GBR,2025-10-28,2,0.219,132464.013,"UK snap election announced? | Will the UK announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+GRC,2025-01-14,2,0.268,131715.513,Next President of Greece? | Will Kostas Karamanlis be next Greek President?
+GBR,2026-06-25,2,0.205,130330.603,Starmer officially leaves office by…? | Will Starmer officially leave office by July 17?
+FRA,2026-05-03,2,0.21,130036.103,2027 French Presidential Election: who will be on the ballot? | Will Gérald Darmanin be on the ballot for the 
+ESP,2026-10-05,2,0.247,129051.242,"Spain snap election | Will Spain announce a snap election before Jan 1, 2027? Before Jan 1, 2027"
+GBR,2026-06-22,2,0.186,126563.555,"Labour leadership election scheduled by ...? | Labour leadership election scheduled by December 31, 2026?"
+LVA,2026-07-03,2,0.17,122906.59,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+FRA,2026-07-10,2,0.242,122062.699,French Presidential Election: who will announce a run in 2026? | Will Bernard Cazeneuve announce their candida
+LVA,2026-04-29,2,0.161,120186.29,Latvian Parliamentary Election Winner | Will Apvienotais Saraksts (AS) win the most seats in the 2026 Latvian 
+NLD,2025-11-25,2,0.218,117856.563,Which Parties will be part of next Government of the Netherlands? | Will GL/PvdA be part of the next Governmen
+NLD,2025-11-26,2,0.182,117856.563,Which Parties will be part of next Government of the Netherlands? | Will GL/PvdA be part of the next Governmen
+ROU,2025-03-27,2,0.498,116290.102,Which candidates will advance in Romanian Election 1st round? | Will Cristian-Vasile Terheș advance to the Rom
+GRC,2026-10-11,2,0.185,103650.813,Kimberly Guilfoyle out as US Ambassador to Greece | Will Kimberly Guilfoyle be out as US Ambassador to Greece 
+ESP,2026-10-17,2,0.17,102249.731,Spain General Election: Turnout | Will voter turnout be between 68% and 70% in the 2026 Spanish general electi
+FRA,2024-07-04,2,0.322,96199.782,Next French Prime Minister | Another New Popular Front member next Prime Minister of France? 
+FRA,2024-07-06,2,0.25,96199.782,Next French Prime Minister | Another New Popular Front member next Prime Minister of France? 
+SWE,2026-11-06,2,0.358,95786.114,Next Swedish Prime Minister | Will No one become Prime Minister of Sweden following the 2026 Swedish general e
+GBR,2026-07-13,2,0.178,95710.723,Who will be in the Burnham cabinet? | Will Darren Jones be in the Burnham cabinet?
+ESP,2026-07-05,2,0.268,94189.138,Carles Puigdemont back in Spain by...? | Carles Puigdemont back in Spain in 2026?
+SVN,2026-04-26,2,0.24,91733.403,Which parties will be part of the next Government of Slovenia? | Will Resni.ca (Res) be part of the next Gover
+ROU,2026-06-19,2,0.198,91528.926,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+ESP,2026-10-20,2,0.213,87940.58,Will Elon Musk be criminally charged in Spain or France? | Will Elon Musk be charged with a crime in Spain or 
+BGR,2026-02-28,2,0.166,87750.485,Bulgaria Presidential Election | Will Rosen Zhelyazkov win the next Bulgarian presidential election?
+GBR,2026-05-24,2,0.202,86848.844,"UK snap election announced? | Will the UK announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+FRA,2024-07-19,2,0.214,83991.97,Next French Prime Minister | Another New Popular Front member next Prime Minister of France? 
+NLD,2025-11-09,2,0.218,82540.839,Which Parties will be part of next Government of the Netherlands? | Will GL/PvdA be part of the next Governmen
+SWE,2026-10-19,2,0.288,81066.866,Next Regional Board Chair of Blekinge? | Will Lars Markus Hildingsson be the next Regional Board Chair of Regi
+SVN,2026-05-21,2,0.439,78265.835,Which parties will be part of the next Government of Slovenia? | Will the Freedom Movement (GS) be part of the
+FRA,2025-08-31,2,0.228,77307.369,French election called by...? | French election called by September 15?
+BGR,2026-10-26,2,0.225,76997.75,Who will win the 2026 Bulgarian presidential election? | Will Andrey Gyurov win the 2026 Bulgarian presidentia
+BGR,2026-11-02,2,0.339,76997.75,Who will win the 2026 Bulgarian presidential election? | Will Andrey Gyurov win the 2026 Bulgarian presidentia
+PRT,2026-01-04,2,0.328,75181.756,Turnout in 2025 Portugal Presidential Election First Round (Higher Strikes) | Will turnout in the first round 
+FRA,2026-09-29,2,0.187,74834.523,2027 French Presidential Election: who will be on the ballot? | Will François Hollande be on the ballot for th
+SWE,2026-10-10,2,0.155,71983.242,Next Regional Board Chair of Västernorrland? | Will Sara Nylund be the next Regional Board Chair of Region Väs
+DNK,2026-05-18,2,0.24,68640.074,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+DNK,2026-05-19,2,0.163,66808.494,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+GBR,2026-09-03,2,0.26,66722.118,Which wealth taxes will the UK announce? | Will the United Kingdom agree to or announce an increase in any mai
+SWE,2026-10-11,2,0.177,65102.997,Next Regional Board Chair of Jämtland Härjedalen? | Will Bengt Bergqvist be the next Regional Board Chair of R
+FRA,2024-07-03,2,0.32,63874.089,Next French Prime Minister | Jordan Bardella next Prime Minister of France?
+PRT,2026-01-18,2,0.18,62949.452,João Cotrim de Figueiredo vote share in Portuguese presidential first round? | Will João Cotrim de Figueiredo 
+FRA,2024-07-05,2,0.45,62436.213,How many seats will the Ensemble coalition win in the French election? | Will Ensemble win 130 or more seats i
+DNK,2026-03-26,2,0.225,61003.062,Which parties will be part of the next Government of Denmark? | Will Green Left be part of the next Government
+GBR,2026-04-26,2,0.235,60720.892,2026 United Kingdom Local Elections: Liberal Democrats wins ___ seats? | Will the Liberal Democrats win at lea
+GBR,2026-04-27,2,0.17,60720.892,2026 United Kingdom Local Elections: Liberal Democrats wins ___ seats? | Will the Liberal Democrats win at lea
+SVK,2024-03-24,2,0.325,60683.359,Slovakia Presidential Election Winner | Slovakia Presidential Election: Will Peter Pellegrini win?
+GBR,2026-05-18,2,0.3,60504.849,Candidates in next Labour leadership election? | Will Keir Starmer be a candidate in the next Labour Party lea
+SWE,2026-11-17,2,0.24,60382.124,Next Regional Board Chair of Kronoberg? | Will Henrietta Modig Serrate be the next Regional Board Chair of Reg
+GBR,2024-06-02,2,0.303,58946.598,# of Conservative seats after UK Election? (125-200) | Will Conservative Party win 125-139 seats in the next U
+PRT,2024-03-19,2,0.202,56642.169,Portugal Legislative Election | Portugal Legislative Election: Will the Socialist Party win the most votes?
+FRA,2024-08-17,2,0.191,56221.324,Next French Prime Minister | Another New Popular Front member next Prime Minister of France? 
+GBR,2026-10-03,2,0.245,55047.137,British Columbia Premier after the election? | Will David Eby become Premier of British Columbia following the
+EST,2026-08-01,2,0.22,54292.499,Next President of Estonia? | Will Ülle Madise be the next President of Estonia?
+DNK,2026-03-22,2,0.172,54067.347,Which parties will be part of the next Government of Denmark? | Will Denmark Democrats be part of the next Gov
+SWE,2026-09-09,2,0.185,53797.873,Sweden Parliamentary Election: More Votes to MP or KD? | Sweden Parliamentary Election: More Votes to MP or KD
+FRA,2026-10-20,2,0.193,53067.38,"France state of emergency | Will France declare a state of emergency before Jan 1, 2027? Before Jan 1, 2027"
+ESP,2026-10-18,2,0.277,52997.276,Will Elon Musk be criminally charged in Spain or France? | Will Elon Musk be charged with a crime in Spain or 
+DNK,2026-04-23,2,0.241,52480.19,Which parties will be part of the next Government of Denmark? | Will Green Left be part of the next Government
+ROU,2026-09-10,2,0.176,51875.858,Will the next Prime Minister of Romania be a technocrat? | Will the next Prime Minister of Romania be a techno
+EST,2026-08-19,2,0.164,51524.543,"Next President of Estonia | Will Ülle Madise be the next President of Estonia before Jan 1, 2027? Ülle Madise"
+BGR,2026-02-24,2,0.159,51484.888,Bulgaria Presidential Election | Will Blagomir Kotsev win the next Bulgarian presidential election?
+SWE,2026-11-22,2,0.233,51462.522,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+GBR,2026-04-16,2,0.453,50118.221,Which party wins control of the most London borough councils? | Will the Conservative Party win control of the
+FRA,2026-06-11,2,0.289,49832.491,2027 French Presidential Election: who will be on the ballot? | Will Éric Zemmour be on the ballot for the 202
+SVN,2026-03-16,2,0.2,49689.828,Slovenian Parliamentary Election: 2nd Place | Will the Slovenian Democratic Party (SDS) win the second most se
+ROU,2026-09-03,2,0.26,48591.378,Who will be the next Romanian PM? | Will Sorin Grindeanu be the next Prime Minister of Romania? Sorin Grindean
+CZE,2025-09-24,2,0.205,48372.371,AUTO % of vote in Czech Election? | Will Motoristé get between 5% and 7% of the vote in the Czech election?
+ROU,2026-08-10,2,0.159,48070.434,Which coalition will form the next Romanian government? | Will another result occur for the next governing coa
+GBR,2024-07-05,2,0.368,47530.977,UK Election: Labour % of the vote? | Labour wins 35-40% of votes?
+LVA,2026-09-07,2,0.358,47440.315,Latvian Parliamentary Election: 2nd Place | Will SV come 2nd place in the next Latvian parliamentary elections
+LVA,2026-10-02,2,0.215,47440.315,Latvian Parliamentary Election: 2nd Place | Will SV come 2nd place in the next Latvian parliamentary elections
+SWE,2026-10-05,2,0.288,46599.682,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+PRT,2025-12-25,2,0.488,46249.2,Who will qualify for the second round of the Portugal Presidential Election? | Will Manuel João Vieira qualify
+SWE,2026-10-17,2,0.176,45815.127,Next Regional Board Chair of Blekinge? | Will Lars Markus Hildingsson be the next Regional Board Chair of Regi
+LVA,2026-08-08,2,0.205,43814.943,Latvian Parliamentary Election: 2nd Place | Will SV come 2nd place in the next Latvian parliamentary elections
+ROU,2026-09-27,2,0.21,43367.144,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+SVN,2026-05-19,2,0.321,43344.711,Which parties will be part of the next Government of Slovenia? | Will The Left (Levica) be part of the next Go
+ROU,2026-09-14,2,0.176,41802.854,Who will be the next Romanian PM? | Will Sorin Grindeanu be the next Prime Minister of Romania? Sorin Grindean
+FRA,2026-11-12,2,0.188,41329.217,2027 French Presidential Election: who will be on the ballot? | Will Éric Zemmour be on the ballot for the 202
+FRA,2026-05-14,2,0.19,40457.104,2027 French Presidential Election: who will be on the ballot? | Will Éric Zemmour be on the ballot for the 202
+ROU,2026-05-08,2,0.223,40281.781,Which parties will be part of the next government of Romania? | Will the Social Democratic Party (PSD) be incl
+SWE,2026-09-16,2,0.228,39039.794,Next Regional Board Chair of Västernorrland? | Will Sara Nylund be the next Regional Board Chair of Region Väs
+ITA,2026-06-11,2,0.19,38362.283,Italy Senate approves Nuclear Power Bill by...? | Italy Senate approves Nuclear Power Bill by August 31?
+HUN,2026-08-09,2,0.374,38018.767,Next President of Hungary? | Will Botond Fülöp be the next President of Hungary?
+BGR,2026-02-27,2,0.193,37162.097,Bulgaria Presidential Election | Will Yanaki Stoilov win the next Bulgarian presidential election?
+SWE,2026-10-20,2,0.211,37063.974,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-10-24,2,0.217,37063.974,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+DNK,2026-03-25,2,0.174,36826.986,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+SVN,2026-05-03,2,0.152,36628.422,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+CZE,2025-10-04,2,0.276,35816.547,Turnout in 2025 Czech Parliamentary Election? | Will turnout be between 63% and 66% in the Czech election?
+SWE,2026-09-18,2,0.273,35537.166,Next Regional Board Chair of Västmanland? | Will Mikael Andersson Elfgren be the next Regional Board Chair of 
+ROU,2026-06-16,2,0.206,35258.251,Which parties will be part of the next government of Romania? | Will the Save Romania Union (USR) be included 
+ROU,2026-10-03,2,0.235,35017.728,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+ROU,2026-07-01,2,0.268,34971.485,Next Romania PM appointed by…? | Will the next Prime Minister of Romania be appointed by July 31?
+ROU,2026-07-02,2,0.193,34971.485,Next Romania PM appointed by…? | Will the next Prime Minister of Romania be appointed by July 31?
+ROU,2026-05-31,2,0.27,34309.08,Which parties will be part of the next government of Romania? | Will the National Liberal Party (PNL) be inclu
+GBR,2025-01-07,2,0.213,33484.51,UK elections | Will Labour win the next U.K. election? Labour party
+SWE,2026-08-18,2,0.17,30965.112,Next Regional Board Chair of Halland? | Will Per Svensson be the next Regional Board Chair of Region Halland?
+GBR,2026-07-22,2,0.305,30403.692,"Clacton by-election: Turnout | Will the number of votes cast in the 2026 Clacton by-election be between 20,000"
+GBR,2026-06-19,2,0.2,30381.688,Candidates in next Labour leadership election? | Will Andy Burnham be a candidate in the next Labour Party lea
+AUT,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+BEL,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+BGR,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+CYP,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+CZE,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+DEU,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+DNK,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+ESP,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+EST,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+FIN,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+GRC,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+HRV,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+HUN,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+IRL,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+ITA,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+LTU,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+LUX,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+MLT,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+NLD,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+POL,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+PRT,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+ROU,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+SVK,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+SVN,2026-08-31,2,0.34,30359.426,European military action against Iran by...? | Will a European country take military action on Iran by October
+SWE,2026-11-09,2,0.185,30037.431,Next Regional Board Chair of Jämtland Härjedalen? | Will Bengt Bergqvist be the next Regional Board Chair of R
+ROU,2026-07-12,2,0.31,28719.232,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-06-13,2,0.395,28558.96,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+ROU,2026-09-04,2,0.215,28558.96,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+GBR,2026-05-22,2,0.183,27124.56,UK elections | Will Liberal Democratic win the next U.K. election? Liberal Democratic party
+GBR,2026-05-03,2,0.216,26816.613,2026 United Kingdom Local Elections: Labour wins ___ seats? | Will the Labour Party win at least 300 council s
+FRA,2026-08-17,2,0.205,26690.37,French Socialist-bloc nominee | Will Raphaël Glucksmann win the primary to select the French pôle socialiste’s
+SVN,2026-04-10,2,0.17,26428.35,Which parties will be part of the next Government of Slovenia? | Will the Social Democrats (SD) be part of the
+FRA,2026-06-10,2,0.278,26045.997,2027 French Presidential Election: who will be on the ballot? | Will François Ruffin be on the ballot for the 
+ITA,2026-04-23,2,0.173,25271.351,Next Prime Minister of Italy? | Will Giorgia Meloni be the next Prime Minister of Italy?
+SWE,2026-08-23,2,0.197,25089.027,Next Regional Board Chair of Kronoberg? | Will Henrietta Modig Serrate be the next Regional Board Chair of Reg
+PRT,2024-03-12,2,0.363,25001.046,Portugal Legislative Election | Portugal Legislative Election: Will the Socialist Party (PS) win over 30% of v
+GBR,2026-06-16,2,0.16,24756.529,2026 Aberdeen South By-Election Winner | Will Douglas Lumsden win the 2026 Aberdeen South by-election?
+ESP,2026-11-01,2,0.187,24726.983,Spain General Election: PNV # of seats? | Will PNV win exactly 5 seats in the 2026 Spanish general election?
+DNK,2026-03-24,2,0.201,24302.977,Which parties will be part of the next Government of Denmark? | Will Union Party be part of the next Governmen
+FRA,2026-09-11,2,0.178,23611.056,French Socialist Primary: First Round Winner | Will Raphaël Glucksmann win the first round of the French Socia
+ESP,2026-10-25,2,0.25,23448.26,Spain General Election: Vox # of seats? | Will Vox win 66-70 seats in the 2026 Spanish general election?
+FRA,2026-09-26,2,0.24,22477.284,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+FRA,2026-10-03,2,0.172,22477.284,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+FRA,2026-05-12,2,0.338,22053.957,2027 French Presidential Election: who will be on the ballot? | Will Olivier Faure be on the ballot for the 20
+GBR,2026-07-11,2,0.316,22044.2,Next UK Transport Secretary in 2026? | Will Dan Jarvis be the next Defence Secretary of the UK in 2026?
+DEU,2026-10-19,2,0.16,21882.02,IEA asks Germany to release oil stocks by...? | Will the IEA ask Germany to release oil stocks by December 31?
+SVK,2026-09-03,2,0.27,21575.077,Trnava Region Governor Election Winner | Will Jozef Viskupič win the 2026 Trnava Region gubernatorial election
+DNK,2026-03-30,2,0.31,21079.518,Which parties will be part of the next Government of Denmark? | Will the Social Democrats be part of the next 
+SWE,2026-09-21,2,0.22,20976.657,Who will be in the next Swedish government? | Will Centre Party be a part of the next government in Sweden? Ce
+DNK,2026-05-20,2,0.249,20867.063,Which parties will be part of the next Government of Denmark? | Will Liberal Alliance be part of the next Gove
+FRA,2026-07-11,2,0.235,20771.807,French Presidential Election: who will announce a run in 2026? | Will Éric Zemmour announce their candidacy fo
+GBR,2026-08-21,2,0.35,20376.303,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+SWE,2026-08-20,2,0.235,20024.268,Next Regional Board Chair of Östergötland? | Will Mattias Ottosson be the next Regional Board Chair of Region 
+GBR,2026-09-29,2,0.175,19716.592,British Columbia Premier after the election? | Will Lorne Doerkson become Premier of British Columbia followin
+DEU,2026-09-08,2,0.162,19071.23,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+DEU,2026-09-25,2,0.21,19071.23,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+GBR,2026-07-28,2,0.202,18085.727,"Clacton by-election: Turnout | Will the number of votes cast in the 2026 Clacton by-election be between 20,000"
+GBR,2026-11-19,2,0.192,17982.731,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+FRA,2026-11-04,2,0.178,17645.347,French presidential election: 2nd place (1st round) | Will David Lisnard finish 2nd in the first round of the 
+ESP,2026-11-22,2,0.213,17527.569,Spanish general election: how many seats will Podemos win? | Will Podemos win at least 2 seats in the 2026 Spa
+DNK,2026-05-25,2,0.323,17367.262,Which parties will be part of the next Government of Denmark? | Will Denmark Democrats be part of the next Gov
+DNK,2026-05-26,2,0.262,17367.262,Which parties will be part of the next Government of Denmark? | Will Denmark Democrats be part of the next Gov
+FRA,2026-06-22,2,0.262,16956.512,Next French Presidential Election: who will advance to the 2nd round? | Will Élisabeth Borne advance to the se
+FRA,2026-10-14,2,0.246,16509.31,French Presidential Election First Round: 3rd Place | Will David Lisnard win the third-most votes in the first
+GBR,2026-08-28,2,0.26,16182.19,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+DNK,2026-03-17,2,0.175,15992.56,Which parties will be part of the next Government of Denmark? | Will the Social Democrats be part of the next 
+FRA,2026-05-25,2,0.183,15936.587,2027 French Presidential Election: who will be on the ballot? | Will François Bayrou be on the ballot for the 
+DEU,2026-10-08,2,0.248,15461.648,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+ITA,2026-09-05,2,0.354,15398.403,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+FRA,2026-09-25,2,0.182,15189.801,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+DEU,2026-09-24,2,0.377,14750.69,Berlin State Election: 2nd Place | Will CDU finish 2nd in the 2026 Berlin state election? CDU
+LVA,2026-05-23,2,0.325,14262.36,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+LVA,2026-05-28,2,0.251,14262.36,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+FRA,2026-10-07,2,0.26,13784.32,French Presidential Election: who will announce a run in 2026? | Will Bernard Cazeneuve announce their candida
+FRA,2026-08-21,2,0.361,12868.958,SER Seat Count after French Senate Election? | Will SER hold 56-58 French Senate seats after the 2026 election
+GBR,2026-10-27,2,0.345,12525.62,Next leader of the Conservative Party of British Columbia | Will Lorne Doerkson be the next leader of the Cons
+FRA,2026-08-20,2,0.2,11981.4,Who will appear on the French presidential ballot? | Will Éric Zemmour appear on the official candidate list f
+GBR,2026-10-08,2,0.212,10500.918,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+ROU,2025-01-09,1,0.176,12316645.738,(Old) Romania Election | Will another candidate win the 2024 Romanian Presidential election?
+GBR,2025-09-16,1,0.17,7912817.766,"Starmer out by...? | Starmer out by June 30, 2026?"
+GBR,2026-02-05,1,0.265,7912817.766,"Starmer out by...? | Starmer out by June 30, 2026?"
+GBR,2026-02-09,1,0.205,7912817.766,"Starmer out by...? | Starmer out by June 30, 2026?"
+GBR,2026-06-21,1,0.215,7912817.766,"Starmer out by...? | Starmer out by June 30, 2026?"
+ROU,2025-01-22,1,0.17,7373293.39,Romania Presidential Election Winner | Will Crin Antonescu win the Romanian presidential election?
+PRT,2025-11-21,1,0.165,4148458.218,Portugal Presidential Election | Will Luís Marques Mendes win the 2026 Portugal presidential election?
+ROU,2025-01-19,1,0.176,1973081.098,Romania Presidential Election Winner | Will Daniel Funeriu win the Romanian presidential election?
+BGR,2026-01-24,1,0.285,1947360.243,Bulgaria Presidential Election | Will Iliana Iotova win the next Bulgarian presidential election?
+BGR,2026-06-23,1,0.18,1947360.243,Bulgaria Presidential Election | Will Iliana Iotova win the next Bulgarian presidential election?
+BGR,2026-10-27,1,0.17,1947360.243,Bulgaria Presidential Election | Will Iliana Iotova win the next Bulgarian presidential election?
+BGR,2026-10-31,1,0.185,1947360.243,Bulgaria Presidential Election | Will Iliana Iotova win the next Bulgarian presidential election?
+ROU,2024-12-31,1,0.175,1857159.163,Romania Presidential Election 1st round winner? | Will George Simion win the most votes in the 1st round of th
+ROU,2025-03-12,1,0.17,1857159.163,Romania Presidential Election 1st round winner? | Will George Simion win the most votes in the 1st round of th
+BGR,2026-06-24,1,0.155,1578525.816,Bulgaria Presidential Election | Will Аndrey Gyurov win the next Bulgarian presidential election?
+GBR,2024-10-01,1,0.478,1268433.851,Starmer out as UK prime minister in 2024? | Starmer out as UK prime minister in 2024?
+GBR,2024-10-02,1,0.298,1268433.851,Starmer out as UK prime minister in 2024? | Starmer out as UK prime minister in 2024?
+DNK,2026-01-21,1,0.16,1083723.505,Trump-Denmark Greenland deal signed by March 31? | Trump-Denmark Greenland deal signed by March 31?
+DNK,2026-01-22,1,0.235,1083723.505,Trump-Denmark Greenland deal signed by March 31? | Trump-Denmark Greenland deal signed by March 31?
+GBR,2026-02-12,1,0.23,878483.284,"Starmer out by...? | Starmer out by March 31, 2026?"
+ROU,2025-04-15,1,0.24,869859.033,Which candidates will advance in Romanian Election 1st round? | Will Crin Antonescu advance to the Romanian Pr
+ROU,2025-01-23,1,0.18,735085.982,Which candidates will advance in Romanian Election 1st round? | Will George Simion advance to the Romanian Pre
+ROU,2025-03-13,1,0.31,735085.982,Which candidates will advance in Romanian Election 1st round? | Will George Simion advance to the Romanian Pre
+FRA,2025-04-01,1,0.29,727687.12,French presidential election | Will Marine Le Pen win the 2027 French presidential election? Marine Le Pen
+ROU,2024-11-29,1,0.175,714790.327,Romania Parliamentary Election  | Will AUR win the most seats in the Romanian parliamentary election?
+ESP,2025-05-30,1,0.175,672444.426,Pedro Sánchez out as PM of Spain in 2025? | Pedro Sánchez out as PM of Spain in 2025?
+ESP,2025-06-13,1,0.175,672444.426,Pedro Sánchez out as PM of Spain in 2025? | Pedro Sánchez out as PM of Spain in 2025?
+HUN,2026-03-15,1,0.245,654661.069,# of seats won by TISZA in Hungary parliamentary election? | Will Tisza win <70 seats in the Hungarian Nationa
+HUN,2026-05-18,1,0.23,636224.781,Tamas Sulyok out as President of Hungary by...? | Tamas Sulyok out as President of Hungary by June 30?
+FRA,2024-11-27,1,0.19,630013.988,Michel Barnier out as prime minister of France in 2024? | Michel Barnier out as prime minister of France in 20
+FRA,2024-11-29,1,0.175,630013.988,Michel Barnier out as prime minister of France in 2024? | Michel Barnier out as prime minister of France in 20
+FRA,2024-12-03,1,0.345,630013.988,Michel Barnier out as prime minister of France in 2024? | Michel Barnier out as prime minister of France in 20
+FRA,2024-12-05,1,0.205,630013.988,Michel Barnier out as prime minister of France in 2024? | Michel Barnier out as prime minister of France in 20
+NLD,2025-10-12,1,0.17,627769.34,Dutch parliamentary election: CDA seats | Will CDA win 25–27 seats in the 2025 Netherlands parliamentary elect
+GBR,2024-08-13,1,0.15,598983.999,Next UK leader of the Conservatives? | Tom Tugendhat next Conservative party leader?
+GBR,2026-05-28,1,0.21,579921.981,"Starmer out by...? | Starmer out by June 15, 2026?"
+GBR,2024-06-28,1,0.15,564446.319,Will Reform win 7+ seats in UK Election? | Will Reform win 7+ seats in UK Election?
+GBR,2024-07-02,1,0.195,564446.319,Will Reform win 7+ seats in UK Election? | Will Reform win 7+ seats in UK Election?
+ROU,2024-12-09,1,0.21,542240.22,Georgescu banned from Romania election? | Georgescu banned from Romania election?
+ROU,2026-10-07,1,0.156,520589.541,Next Prime Minister of Romania? | Will Luca Niculescu be the next Prime Minister of Romania?
+ROU,2026-10-19,1,0.2,520589.541,Next Prime Minister of Romania? | Will Luca Niculescu be the next Prime Minister of Romania?
+DNK,2026-03-21,1,0.25,479948.586,Trump x Greenland deal signed by...? | Trump x Greenland deal signed by December 31?
+DNK,2026-05-03,1,0.185,479948.586,Trump x Greenland deal signed by...? | Trump x Greenland deal signed by December 31?
+DNK,2026-05-13,1,0.225,479948.586,Trump x Greenland deal signed by...? | Trump x Greenland deal signed by December 31?
+DNK,2026-09-19,1,0.77,479948.586,Trump x Greenland deal signed by...? | Trump x Greenland deal signed by December 31?
+FRA,2025-09-16,1,0.34,476199.881,"Macron out by...? | Macron out by June 30, 2026?"
+ROU,2026-06-02,1,0.192,472931.009,Next Prime Minister of Romania? | Will Alexandru Nazare be the next Prime Minister of Romania?
+ROU,2026-07-11,1,0.151,472931.009,Next Prime Minister of Romania? | Will Alexandru Nazare be the next Prime Minister of Romania?
+FRA,2025-10-05,1,0.26,420953.664,French election called by...? | French election called by December 31?
+PRT,2025-03-19,1,0.15,391731.264,Next Prime Minister of Portugal after the 2025 election? | Will Pedro Nuno Santos be the next Prime Minister o
+GBR,2024-07-29,1,0.24,375480.881,Next UK leader of the Conservatives? | Will someone else be the next Conservative party leader?
+GBR,2024-07-30,1,0.19,375480.881,Next UK leader of the Conservatives? | Will someone else be the next Conservative party leader?
+PRT,2025-08-07,1,0.15,363931.616,Will any presidential candidate win outright in the first round of the Portugal election? | Will any president
+PRT,2025-08-15,1,0.185,363931.616,Will any presidential candidate win outright in the first round of the Portugal election? | Will any president
+ROU,2026-02-22,1,0.185,362932.224,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by December 31?
+ROU,2026-03-02,1,0.245,362932.224,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by December 31?
+ROU,2026-03-10,1,0.16,362932.224,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by December 31?
+ROU,2026-03-18,1,0.19,362932.224,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by December 31?
+ROU,2026-09-28,1,0.176,362932.224,Romanian PM Bolojan out by...? | Romanian PM Bolojan out by December 31?
+SWE,2026-05-28,1,0.21,308770.278,Sweden Parliamentary Election: 2nd Place | Will the Sweden Democrats (SD) win the second most seats in the 202
+SWE,2026-06-12,1,0.15,308770.278,Sweden Parliamentary Election: 2nd Place | Will the Sweden Democrats (SD) win the second most seats in the 202
+FRA,2026-05-22,1,0.44,298121.51,French presidential election | Will François Hollande win the 2027 French presidential election? François Holl
+BGR,2026-04-12,1,0.155,291380.096,Next Prime Minister of Bulgaria | Will Rumen Radev be the next prime minister of Bulgaria after the 2026 parli
+PRT,2026-02-17,1,0.328,290614.254,Turnout in Portugal Presidential Election Second Round | Will turnout in the second round of the 2026 Portugue
+ESP,2026-03-08,1,0.165,279300.45,Spain election | Who will win the next Spanish general election? People's Party
+NLD,2025-10-24,1,0.18,272055.515,Which Party wins 2nd most seats in Netherlands election? | Will the GreenLeft–Labour Party alliance win the se
+GBR,2024-08-10,1,0.185,261948.526,Next UK leader of the Conservatives? | James Cleverly next Conservative party leader?
+GBR,2024-08-20,1,0.205,261948.526,Next UK leader of the Conservatives? | James Cleverly next Conservative party leader?
+GBR,2024-08-24,1,0.38,261948.526,Next UK leader of the Conservatives? | James Cleverly next Conservative party leader?
+GBR,2024-08-25,1,0.325,261948.526,Next UK leader of the Conservatives? | James Cleverly next Conservative party leader?
+HUN,2026-03-22,1,0.235,255452.338,Hungary Election: TISZA wins___seats? | Will Tisza win at least 120 seats?
+HUN,2026-03-23,1,0.195,255452.338,Hungary Election: TISZA wins___seats? | Will Tisza win at least 120 seats?
+SWE,2026-08-17,1,0.25,249199.575,Sweden Parliamentary Election: Liberals Win Seats? | Sweden Parliamentary Election: Liberals Win Seats?
+SWE,2026-08-26,1,0.15,249199.575,Sweden Parliamentary Election: Liberals Win Seats? | Sweden Parliamentary Election: Liberals Win Seats?
+HUN,2026-07-04,1,0.18,244961.991,Tamas Sulyok out as President of Hungary by...? | Tamas Sulyok out as President of Hungary by July 31?
+HUN,2026-07-05,1,0.23,244961.991,Tamas Sulyok out as President of Hungary by...? | Tamas Sulyok out as President of Hungary by July 31?
+HUN,2026-07-19,1,0.197,244961.991,Tamas Sulyok out as President of Hungary by...? | Tamas Sulyok out as President of Hungary by July 31?
+PRT,2026-01-23,1,0.15,229146.181,Turnout in Portugal Presidential Election Second Round | Will turnout in the second round of the 2026 Portugue
+FRA,2025-09-10,1,0.24,222493.239,Next French confidence vote passes? | Next French confidence vote passes?
+FRA,2024-11-22,1,0.382,206359.007,Macron out as president of France in 2024? | Macron out as president of France in 2024?
+FRA,2024-11-23,1,0.362,206359.007,Macron out as president of France in 2024? | Macron out as president of France in 2024?
+PRT,2026-02-10,1,0.153,204635.501,Turnout in Portugal Presidential Election Second Round | Will turnout in the second round of the 2026 Portugue
+PRT,2026-02-16,1,0.207,204635.501,Turnout in Portugal Presidential Election Second Round | Will turnout in the second round of the 2026 Portugue
+NLD,2025-06-07,1,0.155,195810.804,Which Party wins 2nd most seats in Netherlands election? | Will the Christian Democratic Appeal win the second
+GBR,2024-08-08,1,0.195,179618.466,Next UK leader of the Conservatives? | Kemi Badenoch next Conservative party leader?
+ESP,2026-10-23,1,0.17,177610.465,Spain General Election: Turnout | Will voter turnout be 70% or higher in the 2026 Spanish general election?
+ROU,2025-01-17,1,0.16,173956.411,Old Presidential Election of Romania Margin of Victory? | Will another individual win the Romanian Presidentia
+ROU,2025-03-20,1,0.216,159664.264,Which candidates will advance in Romanian Election 1st round? | Will Anamaria Gavrilă advance to the Romanian 
+PRT,2025-11-29,1,0.18,142977.74,Who will qualify for the second round of the Portugal Presidential Election? | Will Henrique Gouveia e Melo qu
+FRA,2026-02-04,1,0.18,141264.18,French presidential election | Will Bruno Retailleau win the 2027 French presidential election? Bruno Retaille
+FRA,2026-02-05,1,0.18,141264.18,French presidential election | Will Bruno Retailleau win the 2027 French presidential election? Bruno Retaille
+FRA,2025-04-23,1,0.155,138580.075,Bayrou out as French PM by...? | Bayrou out as French PM in 2025?
+FRA,2025-07-16,1,0.165,138580.075,Bayrou out as French PM by...? | Bayrou out as French PM in 2025?
+FRA,2025-08-26,1,0.305,138580.075,Bayrou out as French PM by...? | Bayrou out as French PM in 2025?
+ROU,2026-05-23,1,0.16,137805.268,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be an Independent or a Tech
+ROU,2026-06-07,1,0.165,137805.268,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be an Independent or a Tech
+ROU,2026-06-08,1,0.2,137805.268,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be an Independent or a Tech
+ROU,2026-09-01,1,0.15,137805.268,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be an Independent or a Tech
+NLD,2025-09-14,1,0.16,133706.633,Which Parties will be part of next Government of the Netherlands? | Will VVD be part of the next Government of
+HUN,2026-03-28,1,0.19,131973.105,Turnout in 2026 Hungary Parliamentary Election | Will voter turnout be 71–74% in the 2026 Hungarian parliament
+BGR,2026-09-27,1,0.16,125243.458,Bulgaria Presidential Election First Round: Margin of Victory | Will Iliana Iotova win the 2026 Bulgarian pres
+BGR,2026-10-02,1,0.18,125243.458,Bulgaria Presidential Election First Round: Margin of Victory | Will Iliana Iotova win the 2026 Bulgarian pres
+BGR,2026-10-19,1,0.17,125243.458,Bulgaria Presidential Election First Round: Margin of Victory | Will Iliana Iotova win the 2026 Bulgarian pres
+ROU,2026-05-18,1,0.326,122779.388,Next Prime Minister of Romania? | Will Delia Velculescu be the next Prime Minister of Romania?
+ROU,2026-05-19,1,0.242,122779.388,Next Prime Minister of Romania? | Will Delia Velculescu be the next Prime Minister of Romania?
+FRA,2025-10-22,1,0.195,117068.038,Will any of the stolen Louvre jewels be recovered by...? | Will any of the stolen Louvre jewels be returned by
+FRA,2025-11-30,1,0.16,117068.038,Will any of the stolen Louvre jewels be recovered by...? | Will any of the stolen Louvre jewels be returned by
+GBR,2025-12-10,1,0.24,116606.07,Labour leadership election scheduled by ...? | Labour leadership election scheduled by June 30?
+GBR,2025-12-16,1,0.235,116606.07,Labour leadership election scheduled by ...? | Labour leadership election scheduled by June 30?
+GBR,2026-01-03,1,0.22,116606.07,Labour leadership election scheduled by ...? | Labour leadership election scheduled by June 30?
+GBR,2026-01-04,1,0.26,116606.07,Labour leadership election scheduled by ...? | Labour leadership election scheduled by June 30?
+GBR,2026-02-28,1,0.225,116606.07,Labour leadership election scheduled by ...? | Labour leadership election scheduled by June 30?
+GBR,2026-03-20,1,0.305,116606.07,Labour leadership election scheduled by ...? | Labour leadership election scheduled by June 30?
+FRA,2026-05-30,1,0.155,115747.172,France United Left Primary Winner | Will the 2026 United Left primary for the 2027 French presidential electio
+LVA,2026-06-06,1,0.172,114239.15,Latvian Parliamentary Election Winner | Will Apvienotais Saraksts (AS) win the most seats in the 2026 Latvian 
+LVA,2026-06-12,1,0.197,114239.15,Latvian Parliamentary Election Winner | Will Apvienotais Saraksts (AS) win the most seats in the 2026 Latvian 
+LVA,2026-08-28,1,0.151,114239.15,Latvian Parliamentary Election Winner | Will Apvienotais Saraksts (AS) win the most seats in the 2026 Latvian 
+ROU,2026-05-15,1,0.181,112394.758,Next Prime Minister of Romania? | Will Șerban Matei be the next Prime Minister of Romania?
+ROU,2026-05-16,1,0.463,109941.771,Next Prime Minister of Romania? | Will Dan Motreanu be the next Prime Minister of Romania?
+FRA,2026-11-10,1,0.212,108107.194,2027 French Presidential Election: who will be on the ballot? | Will Teddy Riner be on the ballot for the 2027
+GBR,2026-02-08,1,0.2,106746.78,"UK Cabinet Minister resigns by...? | UK Cabinet Minister resigns by February 28, 2026?"
+GBR,2026-02-10,1,0.19,106746.78,"UK Cabinet Minister resigns by...? | UK Cabinet Minister resigns by February 28, 2026?"
+GBR,2026-02-14,1,0.17,106746.78,"UK Cabinet Minister resigns by...? | UK Cabinet Minister resigns by February 28, 2026?"
+GBR,2024-10-09,1,0.19,104560.095,Next UK leader of the Conservatives? | Robert Jenrick next Conservative party leader?
+FIN,2024-01-19,1,0.257,103857.344,Finland Presidential Election Winner | Finnish Presidential Election: Will Jussi Halla-aho win?
+FIN,2024-01-20,1,0.205,103857.344,Finland Presidential Election Winner | Finnish Presidential Election: Will Jussi Halla-aho win?
+GBR,2025-07-05,1,0.232,91962.299,UK election called by...? | Will the next UK election be called by December 31?
+GBR,2025-07-06,1,0.238,91962.299,UK election called by...? | Will the next UK election be called by December 31?
+CZE,2025-09-05,1,0.17,91913.592,Pirates wins 10% or more of vote in Czech election? | Pirates wins 10% or more of vote in Czech election?
+POL,2025-05-31,1,0.18,85296.738,Polish Presidential Elections: Regions  | Will Rafał Trzaskowski or Karol Nawrocki win Mazowieckie?
+GBR,2026-06-29,1,0.17,82535.445,Next UK Foreign Secretary in 2026? | Will Wes Streeting be the next Foreign Secretary of the UK in 2026?
+NLD,2026-11-11,1,0.169,80589.062,Dutch House of Representatives dissolved in 2026? | Dutch House of Representatives dissolved in 2026?
+ROU,2026-09-22,1,0.181,80480.775,Party of Next Prime Minister of Romania? | Will the next Prime Minister of Romania be a member of PNL?
+GBR,2026-02-19,1,0.155,78687.03,UK elections | Will Reform win the next U.K. election? Reform party
+ESP,2026-07-02,1,0.4,76199.26,Carles Puigdemont back in Spain by...? | Carles Puigdemont back in Spain in 2026?
+ESP,2026-07-04,1,0.3,76199.26,Carles Puigdemont back in Spain by...? | Carles Puigdemont back in Spain in 2026?
+ESP,2026-09-16,1,0.26,76199.26,Carles Puigdemont back in Spain by...? | Carles Puigdemont back in Spain in 2026?
+ESP,2026-09-30,1,0.18,76199.26,Carles Puigdemont back in Spain by...? | Carles Puigdemont back in Spain in 2026?
+FRA,2024-07-10,1,0.43,75135.679,Next French Prime Minister | Gabriel Attal next Prime Minister of France?
+FRA,2024-07-07,1,0.45,74238.393,Next French Prime Minister | Someone else next Prime Minister of France?
+FRA,2024-08-15,1,0.224,74238.393,Next French Prime Minister | Someone else next Prime Minister of France?
+FRA,2024-08-31,1,0.169,74238.393,Next French Prime Minister | Someone else next Prime Minister of France?
+FRA,2024-09-02,1,0.188,74238.393,Next French Prime Minister | Someone else next Prime Minister of France?
+DEU,2026-09-10,1,0.225,73941.817,Will the AfD be part of a German state government in 2026? | Will the AfD be part of a German state government
+DEU,2026-11-20,1,0.19,73941.817,Will the AfD be part of a German state government in 2026? | Will the AfD be part of a German state government
+ITA,2026-06-28,1,0.402,71248.767,Meloni out as Prime Minister of Italy by...? | Meloni out as Prime Minister of Italy by July 31?
+GRC,2025-01-13,1,0.239,70933.945,Next President of Greece? | Will Kostas Karamanlis be next Greek President?
+BGR,2026-01-22,1,0.235,69774.084,Bulgaria Presidential Election | Will Rosen Zhelyazkov win the next Bulgarian presidential election?
+BGR,2026-03-01,1,0.2,69774.084,Bulgaria Presidential Election | Will Rosen Zhelyazkov win the next Bulgarian presidential election?
+FRA,2025-08-29,1,0.265,69529.095,Next French Prime Minister | Will Sébastien Lecornu be the next Prime Minister of France?
+NLD,2025-11-10,1,0.15,68743.208,Which Parties will be part of next Government of the Netherlands? | Will GL/PvdA be part of the next Governmen
+ROU,2025-04-23,1,0.478,68423.479,Will any candidate win outright in 1st round of Romanian Election? | Will any candidate win outright in 1st ro
+ROU,2025-04-24,1,0.474,68423.479,Will any candidate win outright in 1st round of Romanian Election? | Will any candidate win outright in 1st ro
+ROU,2025-03-07,1,0.17,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-05-02,1,0.405,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-05-07,1,0.19,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-05-08,1,0.165,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-05-20,1,0.258,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-05-22,1,0.18,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-07-03,1,0.194,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+ROU,2025-07-05,1,0.151,67572.572,Romanian politician Georgescu guilty in 2025? | Romanian politician Georgescu guilty in 2025?
+GBR,2025-10-26,1,0.245,67040.38,"UK snap election announced? | Will the UK announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+GBR,2026-05-27,1,0.46,67040.38,"UK snap election announced? | Will the UK announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+SWE,2026-06-06,1,0.165,66361.912,Sweden Parliamentary Election: 3rd Place | Will the Sweden Democrats (SD) win the third most seats in the 2026
+GBR,2025-09-25,1,0.24,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-10-02,1,0.21,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-10-08,1,0.209,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-10-09,1,0.191,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-11-08,1,0.163,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-12-04,1,0.164,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-12-18,1,0.194,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GBR,2025-12-19,1,0.194,65423.633,"UK election called by...? | Will the next UK election be called by June 30, 2026?"
+GRC,2026-10-09,1,0.22,59305.964,Kimberly Guilfoyle out as U.S. Ambassador to Greece by...? | Kimberly Guilfoyle out as U.S. Ambassador to Gree
+NLD,2025-09-30,1,0.15,58579.297,Which Party wins 4th most seats in Netherlands election? | Will the Democrats 66 win the fourth most seats in 
+GBR,2024-05-13,1,0.245,58412.274,# of Labour seats after UK Election? (325-450) | Will Labour win 450 or more seats in the next UK Election?
+GBR,2024-05-14,1,0.21,58412.274,# of Labour seats after UK Election? (325-450) | Will Labour win 450 or more seats in the next UK Election?
+GBR,2024-05-23,1,0.325,58412.274,# of Labour seats after UK Election? (325-450) | Will Labour win 450 or more seats in the next UK Election?
+GBR,2024-05-24,1,0.225,58412.274,# of Labour seats after UK Election? (325-450) | Will Labour win 450 or more seats in the next UK Election?
+FRA,2026-10-12,1,0.25,56821.706,2027 French Presidential Election: who will be on the ballot? | Will Raphaël Glucksmann be on the ballot for t
+FRA,2024-07-02,1,0.21,56018.18,Next French Prime Minister | Jordan Bardella next Prime Minister of France?
+HUN,2026-03-16,1,0.175,55477.56,Turnout in 2026 Hungary Parliamentary Election | Will voter turnout be 65–68% in the 2026 Hungarian parliament
+SWE,2026-10-03,1,0.16,55102.804,Which parties will be in next Swedish Government? | Will the Centre Party (C) be in the next Swedish governmen
+NLD,2025-10-01,1,0.15,54057.212,Dutch parliamentary election: CDA seats | Will CDA win 22–24 seats in the 2025 Netherlands parliamentary elect
+SWE,2026-11-23,1,0.185,50590.36,Which parties will be in next Swedish Government? | Will the Moderate Party (M) be in the next Swedish governm
+NLD,2026-01-10,1,0.292,49113.355,Which Parties will be part of next Government of the Netherlands? | Will JA21 be part of the next Government o
+FRA,2026-09-04,1,0.15,47363.247,2027 French Presidential Election: who will be on the ballot? | Will Sarah Knafo be on the ballot for the 2027
+FRA,2026-10-13,1,0.15,47363.247,2027 French Presidential Election: who will be on the ballot? | Will Sarah Knafo be on the ballot for the 2027
+FRA,2026-11-26,1,0.165,47363.247,2027 French Presidential Election: who will be on the ballot? | Will Sarah Knafo be on the ballot for the 2027
+DNK,2026-05-12,1,0.16,46408.075,Which parties will be part of the next Government of Denmark? | Will Green Left be part of the next Government
+DNK,2026-05-24,1,0.16,46408.075,Which parties will be part of the next Government of Denmark? | Will Green Left be part of the next Government
+BGR,2026-03-29,1,0.26,45720.417,Bulgarian Parliamentary Election: Which Parties Enter Parliament? | Will Alliance for Rights and Freedoms (APS
+FRA,2025-09-02,1,0.165,45517.828,French election called by...? | French election called by September 15?
+FRA,2026-07-15,1,0.275,44685.309,Socialist Party of France Presidential Nominee | Will Raphael Glucksmann win the Socialist Party nomination to
+FRA,2026-08-02,1,0.155,44685.309,Socialist Party of France Presidential Nominee | Will Raphael Glucksmann win the Socialist Party nomination to
+PRT,2025-12-08,1,0.18,44579.643,Turnout in 2025 Portugal Presidential Election First Round | Will turnout in the first round of the 2026 Portu
+PRT,2025-12-11,1,0.205,44579.643,Turnout in 2025 Portugal Presidential Election First Round | Will turnout in the first round of the 2026 Portu
+PRT,2025-12-12,1,0.195,44579.643,Turnout in 2025 Portugal Presidential Election First Round | Will turnout in the first round of the 2026 Portu
+SWE,2026-11-15,1,0.21,44274.66,Which parties will be in next Swedish Government? | Will the Christian Democrats (KD) be in the next Swedish g
+BEL,2026-11-05,1,0.375,43902.526,Belgium snap election called by December 31? | Belgium snap election called by December 31?
+GBR,2026-04-25,1,0.185,43287.211,2026 United Kingdom Local Elections: Labour wins ___ seats? | Will the Labour Party win at least 700 council s
+POL,2025-09-29,1,0.245,42591.258,Another Russian incursion in Polish airspace by...? | Another Russian incursion in Polish airspace by October 
+POL,2025-09-30,1,0.2,42591.258,Another Russian incursion in Polish airspace by...? | Another Russian incursion in Polish airspace by October 
+GBR,2026-05-16,1,0.17,40935.088,Candidates in next Labour leadership election? | Will Al Carns be a candidate in the next Labour Party leaders
+GBR,2025-11-26,1,0.23,40564.066,Labour leadership election scheduled by ...? | Labour leadership election scheduled by March 31?
+GBR,2025-11-27,1,0.15,40564.066,Labour leadership election scheduled by ...? | Labour leadership election scheduled by March 31?
+BGR,2026-03-17,1,0.159,39766.157,Next Prime Minister of Bulgaria | Will Dimitar Glavchev be the next prime minister of Bulgaria after the 2026 
+LVA,2026-06-13,1,0.244,38987.808,Latvian Parliamentary Election Winner | Will Progresīvie (PRO) win the most seats in the 2026 Latvian parliame
+DEU,2026-08-22,1,0.165,38894.26,2026 Governing Mayor of Berlin | Will Elif Eralp win the election for Governing Mayor of Berlin by the Berlin 
+DEU,2026-09-04,1,0.27,38894.26,2026 Governing Mayor of Berlin | Will Elif Eralp win the election for Governing Mayor of Berlin by the Berlin 
+GBR,2024-06-09,1,0.165,37952.52,Jeremy Corbyn elected to parliament in UK election? | Jeremy Corbyn elected to parliament in UK election?
+GBR,2024-06-26,1,0.2,37952.52,Jeremy Corbyn elected to parliament in UK election? | Jeremy Corbyn elected to parliament in UK election?
+GRC,2026-10-08,1,0.465,37174.08,Kimberly Guilfoyle out as US Ambassador to Greece | Will Kimberly Guilfoyle be out as US Ambassador to Greece 
+GRC,2026-10-12,1,0.195,37174.08,Kimberly Guilfoyle out as US Ambassador to Greece | Will Kimberly Guilfoyle be out as US Ambassador to Greece 
+ITA,2026-07-15,1,0.195,36489.53,Meloni out as Prime Minister of Italy by...? | Meloni out as Prime Minister of Italy by December 31?
+ITA,2026-07-16,1,0.15,36489.53,Meloni out as Prime Minister of Italy by...? | Meloni out as Prime Minister of Italy by December 31?
+FRA,2025-12-08,1,0.15,35581.523,"Lecornu out as French PM by...? | Lecornu  out as French PM by December 31, 2026?"
+CZE,2025-09-09,1,0.305,35548.921,SPD wins 14% or more of vote in Czech election? | SPD wins 14% or more of vote in Czech election?
+CZE,2025-09-11,1,0.245,35548.921,SPD wins 14% or more of vote in Czech election? | SPD wins 14% or more of vote in Czech election?
+NLD,2025-10-09,1,0.225,34711.819,Dutch parliamentary election: CDA seats | Will CDA win 28 or more seats in the 2025 Netherlands parliamentary 
+CYP,2026-01-15,1,0.195,32500.948,Cyprus House of Representatives Election Winner | Will DISY win the most seats at the Cyprus House of Represen
+CYP,2026-02-14,1,0.155,32500.948,Cyprus House of Representatives Election Winner | Will DISY win the most seats at the Cyprus House of Represen
+FRA,2026-09-03,1,0.16,31446.8,Will France pass a national budget by December 31? | Will France pass a national budget by December 31?
+PRT,2026-01-15,1,0.195,31439.817,Portugal Presidential Election: 1st Round Winner Lisbon District | Will António José Seguro win the 1st round 
+GBR,2024-06-15,1,0.212,31262.217,UK Election: Labour % of the vote? | Labour wins 30-35% of votes?
+GBR,2024-06-17,1,0.187,31262.217,UK Election: Labour % of the vote? | Labour wins 30-35% of votes?
+NLD,2025-09-07,1,0.155,31116.253,Which Parties will be part of next Government of the Netherlands? | Will CU be part of the next Government of 
+NLD,2025-10-20,1,0.185,31116.253,Which Parties will be part of next Government of the Netherlands? | Will CU be part of the next Government of 
+NLD,2025-11-16,1,0.185,31116.253,Which Parties will be part of next Government of the Netherlands? | Will CU be part of the next Government of 
+SVN,2026-04-24,1,0.21,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+SVN,2026-04-27,1,0.16,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+SVN,2026-04-30,1,0.275,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+SVN,2026-05-18,1,0.213,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+SVN,2026-05-20,1,0.593,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+SVN,2026-05-26,1,0.215,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+SVN,2026-05-29,1,0.558,31060.783,Which parties will be part of the next Government of Slovenia? | Will the Slovenian People’s Party (SLS) be pa
+POL,2023-10-16,1,0.295,30789.543,Poland Election | Will TD get over 11% of votes in the 2023 Polish parliamentary election?
+CZE,2025-09-27,1,0.15,30353.811,AUTO % of vote in Czech Election? | Will Motoristé get between 7% and 9% of the vote in the Czech election?
+LVA,2026-03-19,1,0.195,30252.884,Latvian Parliamentary Election Winner | Will Latvija Pirmajā Vietā (LPV) win the most seats in the 2026 Latvia
+LVA,2026-04-06,1,0.175,30252.884,Latvian Parliamentary Election Winner | Will Latvija Pirmajā Vietā (LPV) win the most seats in the 2026 Latvia
+FRA,2026-05-26,1,0.155,29613.266,2027 French Presidential Election: who will be on the ballot? | Will Gabriel Attal be on the ballot for the 20
+ESP,2026-11-20,1,0.245,29527.502,Spain General Election: Cádiz Winner | Will PP win the most seats in Cádiz in the 2026 Spanish general electio
+FRA,2024-07-17,1,0.275,29495.601,Will France recognize Palestine before September? | Will France recognize Palestine before September?
+FRA,2024-07-18,1,0.25,29495.601,Will France recognize Palestine before September? | Will France recognize Palestine before September?
+GBR,2026-05-07,1,0.16,29476.063,2026 United Kingdom Local Elections: Green wins ___ seats? | Will the Green Party win at least 700 council sea
+SWE,2026-09-29,1,0.16,29303.166,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-10-06,1,0.475,29303.166,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-10-08,1,0.275,29303.166,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-10-14,1,0.235,29303.166,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SWE,2026-11-29,1,0.159,29303.166,Next Regional Board Chair of Halland? | Will Mikaela Waltersson be the next Regional Board Chair of Region Hal
+SVN,2026-04-09,1,0.215,29240.731,Which parties will be part of the next Government of Slovenia? | Will the Slovenian Democratic Party (SDS) be 
+CZE,2025-08-27,1,0.165,29175.062,Turnout in 2025 Czech Parliamentary Election? | Will turnout be more than 69% in the Czech election?
+GRC,2026-07-16,1,0.345,29151.762,Next Prime Minister of Greece? | Will Kyriakos Mitsotakis be the next Prime Minister of Greece?
+GRC,2026-07-17,1,0.18,29151.762,Next Prime Minister of Greece? | Will Kyriakos Mitsotakis be the next Prime Minister of Greece?
+LVA,2026-09-08,1,0.22,29142.336,Latvian Parliamentary Election: 2nd Place | Will SV come 2nd place in the next Latvian parliamentary elections
+LVA,2026-09-24,1,0.215,29142.336,Latvian Parliamentary Election: 2nd Place | Will SV come 2nd place in the next Latvian parliamentary elections
+PRT,2024-03-17,1,0.22,27843.643,Portugal Legislative Election | Portugal Legislative Election: Will Chega win over 18% of votes?
+SWE,2026-09-28,1,0.247,27610.253,Next Regional Board Chair of Värmland? | Will Åsa Johansson be the next Regional Board Chair of Region Värmlan
+GBR,2026-04-29,1,0.3,27209.394,2026 United Kingdom Local Elections: Reform wins ___ seats? | Will Reform UK win at least 2000 council seat el
+GBR,2026-04-30,1,0.21,27209.394,2026 United Kingdom Local Elections: Reform wins ___ seats? | Will Reform UK win at least 2000 council seat el
+GBR,2026-05-08,1,0.255,27209.394,2026 United Kingdom Local Elections: Reform wins ___ seats? | Will Reform UK win at least 2000 council seat el
+FRA,2025-12-06,1,0.155,26609.453,"Lecornu out as French PM by...? | Lecornu  out as French PM by June 30, 2026?"
+FRA,2025-12-22,1,0.25,26609.453,"Lecornu out as French PM by...? | Lecornu  out as French PM by June 30, 2026?"
+FRA,2025-12-29,1,0.17,26609.453,"Lecornu out as French PM by...? | Lecornu  out as French PM by June 30, 2026?"
+FRA,2026-01-21,1,0.165,26609.453,"Lecornu out as French PM by...? | Lecornu  out as French PM by June 30, 2026?"
+ESP,2026-10-26,1,0.315,26556.11,Which parties will win a seat in the Spanish general election? | Will Podemos win at least 1 seat in the 2026 
+ROU,2026-07-07,1,0.305,26345.388,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-09-05,1,0.226,26345.388,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-10-16,1,0.224,26345.388,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ITA,2026-06-15,1,0.235,26155.354,Italy Senate approves Nuclear Power Bill by...? | Italy Senate approves Nuclear Power Bill by August 31?
+ITA,2026-07-30,1,0.24,26155.354,Italy Senate approves Nuclear Power Bill by...? | Italy Senate approves Nuclear Power Bill by August 31?
+SWE,2026-09-19,1,0.175,25964.061,Next Regional Board Chair of Blekinge? | Will Lars Markus Hildingsson be the next Regional Board Chair of Regi
+FRA,2026-05-01,1,0.225,25676.325,2027 French Presidential Election: who will be on the ballot? | Will Marine Tondelier be on the ballot for the
+FRA,2026-05-04,1,0.165,25676.325,2027 French Presidential Election: who will be on the ballot? | Will Marine Tondelier be on the ballot for the
+GBR,2026-07-04,1,0.165,25619.077,Norfolk Police and Crime Commissioner By-Election Winner | Will Colin Sutton win the 2026 Norfolk Police and C
+GBR,2026-07-06,1,0.215,25619.077,Norfolk Police and Crime Commissioner By-Election Winner | Will Colin Sutton win the 2026 Norfolk Police and C
+GRC,2026-07-04,1,0.27,25331.293,Greek snap election scheduled in 2026? | Greek snap election scheduled in 2026?
+FRA,2026-06-12,1,0.35,25265.882,Next French Presidential Election: who will advance to the 2nd round? | Will Jordan Bardella advance to the se
+FRA,2026-06-13,1,0.255,25265.882,Next French Presidential Election: who will advance to the 2nd round? | Will Jordan Bardella advance to the se
+POL,2023-10-17,1,0.584,25193.226,Poland Election | Will PiS get over 36% of votes in the 2023 Polish parliamentary election?
+GBR,2026-08-17,1,0.165,25106.409,Who will be the first to leave the Burnham Cabinet? | Will John Healey be the first to leave the Burnham cabin
+GBR,2024-10-11,1,0.355,24750.86,New Scottish referendum | New Scottish referendum called before 2027? Before 2027
+FRA,2026-08-08,1,0.165,23835.527,Next French Presidential Election: who will advance to the 2nd round? | Will Édouard Philippe advance to the s
+FRA,2026-08-11,1,0.155,23835.527,Next French Presidential Election: who will advance to the 2nd round? | Will Édouard Philippe advance to the s
+ROU,2026-06-26,1,0.165,22245.99,Who will be the next Romanian PM? | Will Sorin Grindeanu be the next Prime Minister of Romania? Sorin Grindean
+DNK,2026-04-04,1,0.434,22231.999,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+DNK,2026-04-06,1,0.306,22231.999,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+DNK,2026-04-13,1,0.344,22231.999,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+DNK,2026-04-22,1,0.157,22231.999,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+DNK,2026-04-25,1,0.182,22231.999,Which parties will be part of the next Government of Denmark? | Will Venstre be part of the next Government of
+GBR,2026-06-28,1,0.205,22018.41,Who will be in the Burnham cabinet? | Will Bridget Phillipson be in the Burnham cabinet?
+HUN,2026-03-19,1,0.18,21294.198,Hungary Election: TISZA % of Popular Vote | Will TISZA win 42-46% of the national list votes in the 2026 Hunga
+GBR,2026-06-14,1,0.155,20969.964,Makerfield by-election: Margin of Victory | Will Andy Burnham win the 2026 Makerfield by-election by 9% or mor
+HUN,2026-08-03,1,0.16,20292.126,Next President of Hungary? | Will Adrienn Laczó be the next President of Hungary?
+HUN,2026-08-08,1,0.183,20292.126,Next President of Hungary? | Will Adrienn Laczó be the next President of Hungary?
+SWE,2026-11-18,1,0.19,20037.238,"Riksdag approves Swedish Prime Minister by...? | Riksdag approves Swedish Prime Minister by November 30, 2026?"
+SWE,2026-10-12,1,0.218,19851.066,Next Regional Board Chair of Västra Götaland? | Will My Alnebratt be the next Regional Board Chair of Region V
+GBR,2026-05-21,1,0.46,19808.464,Candidates in next Labour leadership election? | Will Wes Streeting be a candidate in the next Labour Party le
+ROU,2026-06-12,1,0.2,19556.864,Will the next Prime Minister of Romania be a technocrat? | Will the next Prime Minister of Romania be a techno
+DEU,2024-05-24,1,0.23,19503.152,Germany EU Election | Will the AfD receive more than 16% of votes?
+DEU,2024-05-25,1,0.2,19503.152,Germany EU Election | Will the AfD receive more than 16% of votes?
+ROU,2026-10-05,1,0.17,19316.278,Next Romania PM appointed by…? | Will the next Prime Minister of Romania be appointed by October 31?
+GBR,2026-07-24,1,0.15,18749.253,"Clacton by-election: Turnout | Will the number of votes cast in the 2026 Clacton by-election be between 30,000"
+SVK,2026-09-07,1,0.253,18657.013,Bratislava Region Governor Election Winner | Will Juraj Droba win the 2026 Bratislava Region gubernatorial ele
+SVK,2026-09-08,1,0.166,18657.013,Bratislava Region Governor Election Winner | Will Juraj Droba win the 2026 Bratislava Region gubernatorial ele
+LVA,2026-09-11,1,0.19,18297.979,Latvian Parliamentary Election: 2nd Place | Will LPV come 2nd place in the next Latvian parliamentary election
+ESP,2026-07-06,1,0.245,17989.878,No-confidence vote against Spain PM Sanchez by...? | No-confidence vote against Spain PM Sanchez by December 3
+ESP,2026-07-11,1,0.215,17989.878,No-confidence vote against Spain PM Sanchez by...? | No-confidence vote against Spain PM Sanchez by December 3
+ESP,2026-08-01,1,0.505,17989.878,No-confidence vote against Spain PM Sanchez by...? | No-confidence vote against Spain PM Sanchez by December 3
+ESP,2026-08-02,1,0.345,17989.878,No-confidence vote against Spain PM Sanchez by...? | No-confidence vote against Spain PM Sanchez by December 3
+ESP,2026-08-23,1,0.25,17989.878,No-confidence vote against Spain PM Sanchez by...? | No-confidence vote against Spain PM Sanchez by December 3
+ESP,2026-09-07,1,0.15,17989.878,No-confidence vote against Spain PM Sanchez by...? | No-confidence vote against Spain PM Sanchez by December 3
+CZE,2025-08-30,1,0.18,17851.817,SPOLU wins 20% or more of vote in Czech election? | SPOLU wins 20% or more of vote in Czech election?
+DEU,2026-09-12,1,0.205,17835.0,Mecklenburg-Vorpommern parliamentary election party vote share | Will Die Linke receive at least 8% of valid s
+ROU,2026-07-29,1,0.16,17692.866,Which coalition will form the next Romanian government? | Will another result occur for the next governing coa
+ROU,2026-09-16,1,0.26,17692.866,Which coalition will form the next Romanian government? | Will another result occur for the next governing coa
+GBR,2026-07-26,1,0.29,17575.946,Next UK by-election called by…? | Will the next UK parliament by-election be called by September 30?
+SWE,2026-09-27,1,0.17,17296.516,Next Regional Board Chair of Sörmland? | Will Christoffer Öqvist be the next Regional Board Chair of Region Sö
+GBR,2026-05-02,1,0.24,17193.523,2026 United Kingdom Local Elections: Labour wins ___ seats? | Will the Labour Party win at least 600 council s
+FRA,2026-09-13,1,0.165,17147.582,French Socialist Primary: First Round Winner | Will Raphaël Glucksmann win the first round of the French Socia
+ROU,2026-06-30,1,0.285,17005.659,Next Romania PM appointed by…? | Will the next Prime Minister of Romania be appointed by July 31?
+ROU,2026-07-05,1,0.16,17005.659,Next Romania PM appointed by…? | Will the next Prime Minister of Romania be appointed by July 31?
+SWE,2026-10-02,1,0.225,16880.438,Next Regional Board Chair of Västernorrland? | Will Sara Nylund be the next Regional Board Chair of Region Väs
+GBR,2026-06-03,1,0.25,16743.4,Candidates in next Labour leadership election? | Will Angela Rayner be a candidate in the next Labour Party le
+GBR,2026-06-05,1,0.2,16743.4,Candidates in next Labour leadership election? | Will Angela Rayner be a candidate in the next Labour Party le
+GBR,2024-06-14,1,0.15,16268.76,UK Election: Labour % of the vote? | Labour wins 35-40% of votes?
+NLD,2025-10-17,1,0.15,16267.908,Democrats 66 (D66) win 10% or more of votes in Netherlands election? | Democrats 66 (D66) win 10% or more of v
+ROU,2026-05-26,1,0.37,15701.387,Which parties will be part of the next government of Romania? | Will the Save Romania Union (USR) be included 
+ROU,2026-05-30,1,0.295,15701.387,Which parties will be part of the next government of Romania? | Will the Save Romania Union (USR) be included 
+ROU,2026-09-29,1,0.199,15701.387,Which parties will be part of the next government of Romania? | Will the Save Romania Union (USR) be included 
+CZE,2025-09-19,1,0.185,15604.862,ANO % of vote in Czech Election? | Will ANO get between 30% and 33% of the vote in the Czech election?
+CZE,2025-09-20,1,0.175,15604.862,ANO % of vote in Czech Election? | Will ANO get between 30% and 33% of the vote in the Czech election?
+FRA,2026-07-21,1,0.165,15433.539,Socialist Party of France Presidential Nominee | Will Olivier Faure win the Socialist Party nomination to cont
+ESP,2026-10-16,1,0.215,15210.585,Spain General Election: Turnout | Will voter turnout be between 62% and 64% in the 2026 Spanish general electi
+ROU,2026-05-14,1,0.365,15090.255,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-08-07,1,0.22,15090.255,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-09-26,1,0.185,15055.262,Romanian parliament dissolved by...? | Romanian parliament dissolved by December 31?
+ROU,2026-10-02,1,0.165,15055.262,Romanian parliament dissolved by...? | Romanian parliament dissolved by December 31?
+SVN,2026-04-06,1,0.29,14981.541,Which parties will be part of the next Government of Slovenia? | Will the Social Democrats (SD) be part of the
+DNK,2026-03-31,1,0.44,14794.948,Which parties will be part of the next Government of Denmark? | Will Liberal Alliance be part of the next Gove
+ROU,2026-06-01,1,0.195,14752.216,Which parties will be part of the next government of Romania? | Will the National Liberal Party (PNL) be inclu
+ROU,2026-06-22,1,0.155,14752.216,Which parties will be part of the next government of Romania? | Will the National Liberal Party (PNL) be inclu
+ROU,2026-06-25,1,0.165,14752.216,Which parties will be part of the next government of Romania? | Will the National Liberal Party (PNL) be inclu
+ROU,2026-07-13,1,0.19,14752.216,Which parties will be part of the next government of Romania? | Will the National Liberal Party (PNL) be inclu
+LVA,2026-08-16,1,0.173,14672.608,Latvian Parliamentary Election: 2nd Place | Will PRO come 2nd place in the next Latvian parliamentary election
+DNK,2026-03-23,1,0.237,14594.987,Which parties will be part of the next Government of Denmark? | Will the Social Democratic Party (Faroe Island
+FRA,2026-07-30,1,0.155,14456.279,French Presidential Election: who will announce a run in 2026? | Will Éric Zemmour announce their candidacy fo
+FRA,2026-09-10,1,0.18,14456.279,French Presidential Election: who will announce a run in 2026? | Will Éric Zemmour announce their candidacy fo
+GBR,2026-08-09,1,0.31,14228.349,Who will be the first to leave the Burnham Cabinet? | Will Chris Bryant be the first to leave the Burnham cabi
+GBR,2026-08-10,1,0.232,14228.349,Who will be the first to leave the Burnham Cabinet? | Will Chris Bryant be the first to leave the Burnham cabi
+FRA,2026-05-20,1,0.235,14179.688,2027 French Presidential Election: who will be on the ballot? | Will Bernard Cazeneuve be on the ballot for th
+FRA,2026-07-23,1,0.16,14179.688,2027 French Presidential Election: who will be on the ballot? | Will Bernard Cazeneuve be on the ballot for th
+DEU,2026-11-07,1,0.3,14107.712,Next President of Germany? | Will Ilse Aigner be the next President of Germany?
+GBR,2024-06-03,1,0.35,14042.811,# of Labour seats after UK Election? (325-450) | Will Labour win 400-424 seats in the next UK Election?
+NLD,2026-01-05,1,0.374,13797.631,Which Parties will be part of next Government of the Netherlands? | Will 50PLUS be part of the next Government
+NLD,2026-01-06,1,0.37,13797.631,Which Parties will be part of next Government of the Netherlands? | Will 50PLUS be part of the next Government
+DEU,2026-09-03,1,0.16,13638.04,* Next German federal election winner | Will AfD win the next election to the German Bundestag? AfD
+PRT,2026-01-13,1,0.175,13586.831,António José Seguro vote share in Portuguese presidential first round? | Will António José Seguro win more tha
+PRT,2026-01-16,1,0.19,13586.831,António José Seguro vote share in Portuguese presidential first round? | Will António José Seguro win more tha
+ESP,2026-11-18,1,0.16,13554.875,Spain General Election: Huelva Winner | Will PP win the most seats in Huelva in the 2026 Spanish general elect
+NLD,2025-09-06,1,0.15,13328.864,Which Parties will be part of next Government of the Netherlands? | Will SP be part of the next Government of 
+SVK,2026-09-30,1,0.275,13219.304,Žilina Region Governor Election Winner | Will Erika Jurinová win the 2026 Žilina Region gubernatorial election
+SVK,2026-10-03,1,0.435,13219.304,Žilina Region Governor Election Winner | Will Erika Jurinová win the 2026 Žilina Region gubernatorial election
+SVK,2026-10-05,1,0.3,13219.304,Žilina Region Governor Election Winner | Will Erika Jurinová win the 2026 Žilina Region gubernatorial election
+HUN,2026-07-31,1,0.225,12922.698,Next President of Hungary? | Will Ignác Romsics be the next President of Hungary?
+FRA,2026-06-20,1,0.155,12749.895,French Presidential Election: who will announce a run in 2026? | Will Raphaël Glucksmann announce their candid
+CYP,2026-05-12,1,0.165,12748.535,Cyprus House of Representatives Election Winner | Will AKEL win the most seats at the Cyprus House of Represen
+SWE,2026-11-02,1,0.21,12699.414,Next Regional Board Chair of Östergötland? | Will Mattias Ottosson be the next Regional Board Chair of Region 
+SWE,2026-11-04,1,0.44,12699.414,Next Regional Board Chair of Östergötland? | Will Mattias Ottosson be the next Regional Board Chair of Region 
+GBR,2026-09-11,1,0.269,12649.911,Who will be the first to leave the Burnham Cabinet? | Will Pat McFadden be the first to leave the Burnham cabi
+GBR,2026-09-12,1,0.257,12649.911,Who will be the first to leave the Burnham Cabinet? | Will Pat McFadden be the first to leave the Burnham cabi
+GBR,2026-11-28,1,0.3,12649.911,Who will be the first to leave the Burnham Cabinet? | Will Pat McFadden be the first to leave the Burnham cabi
+SVK,2024-02-24,1,0.23,12559.1,Slovakia Presidential Election Winner | Slovakia Presidential Election: Will another candidate win?
+FRA,2026-10-24,1,0.29,12468.347,"Moody's or S&P downgrades France by...? | Moody's or S&P downgrades France by November 30, 2026?"
+FRA,2026-10-25,1,0.15,12468.347,"Moody's or S&P downgrades France by...? | Moody's or S&P downgrades France by November 30, 2026?"
+FRA,2026-11-02,1,0.265,12468.347,"Moody's or S&P downgrades France by...? | Moody's or S&P downgrades France by November 30, 2026?"
+FRA,2026-11-07,1,0.26,12468.347,"Moody's or S&P downgrades France by...? | Moody's or S&P downgrades France by November 30, 2026?"
+FRA,2026-11-21,1,0.215,12468.347,"Moody's or S&P downgrades France by...? | Moody's or S&P downgrades France by November 30, 2026?"
+FRA,2026-11-22,1,0.25,12468.347,"Moody's or S&P downgrades France by...? | Moody's or S&P downgrades France by November 30, 2026?"
+GBR,2026-09-28,1,0.18,12296.77,British Columbia Premier after the election? | Will Lorne Doerkson become Premier of British Columbia followin
+FRA,2026-09-16,1,0.17,12296.334,2027 French Presidential Election: Knafo or Zemmour for Reconquête? | 2027 French Presidential Election: Knafo
+SVN,2026-03-27,1,0.23,12283.928,Which parties will be part of the next Government of Slovenia? | Will The Left (Levica) be part of the next Go
+SVN,2026-05-22,1,0.353,12283.928,Which parties will be part of the next Government of Slovenia? | Will The Left (Levica) be part of the next Go
+SVN,2026-06-03,1,0.214,12283.928,Which parties will be part of the next Government of Slovenia? | Will The Left (Levica) be part of the next Go
+SVN,2026-06-04,1,0.228,12283.928,Which parties will be part of the next Government of Slovenia? | Will The Left (Levica) be part of the next Go
+GBR,2026-04-24,1,0.19,12266.92,2026 United Kingdom Local Elections: Labour wins ___ seats? | Will the Labour Party win at least 500 council s
+POL,2026-11-02,1,0.21,12254.216,Święczkowski charged by December 31? | Święczkowski charged by December 31?
+POL,2026-11-04,1,0.26,12254.216,Święczkowski charged by December 31? | Święczkowski charged by December 31?
+POL,2026-11-19,1,0.43,12254.216,Święczkowski charged by December 31? | Święczkowski charged by December 31?
+POL,2026-11-21,1,0.255,12254.216,Święczkowski charged by December 31? | Święczkowski charged by December 31?
+FRA,2024-08-03,1,0.27,12228.491,Lucie Castets appointed as French PM by August 31? | Lucie Castets appointed as French PM by August 31?
+FRA,2024-08-18,1,0.26,12228.491,Lucie Castets appointed as French PM by August 31? | Lucie Castets appointed as French PM by August 31?
+ITA,2026-07-14,1,0.315,12206.93,Will Futuro Nazionale get at least 3% of the vote in the next Italian general elections? | Will Futuro Naziona
+ITA,2026-07-20,1,0.165,12206.93,Will Futuro Nazionale get at least 3% of the vote in the next Italian general elections? | Will Futuro Naziona
+ROU,2026-08-30,1,0.23,11901.37,Who will be the next Romanian PM? | Will Alexandru Nazare be the next Prime Minister of Romania? Alexandru Naz
+ROU,2026-09-13,1,0.195,11901.37,Who will be the next Romanian PM? | Will Alexandru Nazare be the next Prime Minister of Romania? Alexandru Naz
+ESP,2026-02-07,1,0.24,11741.32,Will Elon Musk be criminally charged in Spain or France? | Will Elon Musk be charged with a crime in Spain or 
+FRA,2026-02-07,1,0.24,11741.32,Will Elon Musk be criminally charged in Spain or France? | Will Elon Musk be charged with a crime in Spain or 
+FRA,2026-10-18,1,0.384,11741.32,Will Elon Musk be criminally charged in Spain or France? | Will Elon Musk be charged with a crime in Spain or 
+FRA,2026-05-09,1,0.185,11693.182,2027 French Presidential Election: who will be on the ballot? | Will Bally Bagayoko be on the ballot for the 2
+GBR,2026-07-29,1,0.43,11654.44,"Clacton by-election: Turnout | Will the number of votes cast in the 2026 Clacton by-election be between 20,000"
+FRA,2025-08-30,1,0.165,11617.809,Next French Prime Minister | Will Bernard Cazeneuve be the next Prime Minister of France?
+FRA,2026-06-30,1,0.157,11595.43,Next French Presidential Election: who will advance to the 2nd round? | Will François Ruffin advance to the se
+SVN,2026-04-03,1,0.2,11446.809,Which parties will be part of the next Government of Slovenia? | Will New Slovenia – Christian Democrats (NSi)
+DEU,2026-09-27,1,0.24,11383.89,Next Minister-President of Saxony-Anhalt | Will Ulrich Siegmund win the Saxony-Anhalt Minister-President elect
+FRA,2026-11-13,1,0.21,11349.631,French Presidential Election: United Right & Center Primary Announced? | French Presidential Election: United 
+FRA,2026-11-20,1,0.225,11349.631,French Presidential Election: United Right & Center Primary Announced? | French Presidential Election: United 
+NLD,2026-11-16,1,0.165,11281.277,Will the D66–VVD–CDA Dutch coalition break in 2026? | Will the D66–VVD–CDA Dutch coalition break in 2026?
+NLD,2026-11-17,1,0.29,11281.277,Will the D66–VVD–CDA Dutch coalition break in 2026? | Will the D66–VVD–CDA Dutch coalition break in 2026?
+FRA,2026-10-05,1,0.22,11212.063,Les Républicains Seat Count after French Senate Election? | Will Les Républicains hold 121-124 French Senate s
+HUN,2026-06-06,1,0.195,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-06-10,1,0.17,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-06-11,1,0.305,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-06-14,1,0.165,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-06-15,1,0.215,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-06-19,1,0.23,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-06-24,1,0.155,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-09-20,1,0.305,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-09-27,1,0.16,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-10-03,1,0.3,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-10-06,1,0.445,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+HUN,2026-10-14,1,0.19,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+ROU,2026-06-14,1,0.165,11048.15,Which parties will be part of the next government of Romania? | Will the Democratic Union of Hungarians in Rom
+ROU,2026-05-29,1,0.205,11026.366,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-07-22,1,0.576,11026.366,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-07-23,1,0.165,11026.366,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ROU,2026-07-28,1,0.17,11026.366,Which coalition will form the next Romanian government? | Will the next governing coalition of Romania include
+ESP,2026-11-19,1,0.16,10979.88,Spain General Election: PP % of vote? | Will PP receive between 30% and 32% of the vote in the 2026 Spanish ge
+ITA,2026-11-17,1,0.17,10880.32,Where will the next Russia-Ukraine senior diplomatic meeting take place? | Will the next Russia-Ukraine senior
+SVN,2026-03-15,1,0.168,10858.225,Turnout in 2026 Slovenian Parliamentary Election | Will turnout in the 2026 Slovenian parliamentary elections 
+LVA,2026-09-13,1,0.32,10642.004,Next Prime Minister of Latvia? | Will Andris Kulbergs be the next Prime Minister of Latvia?
+FRA,2026-05-16,1,0.17,10477.518,French Presidential Election: who will announce a run in 2026? | Will Marine Le Pen announce their candidacy f
+GBR,2026-05-23,1,0.178,10381.16,UK elections | Will Liberal Democratic win the next U.K. election? Liberal Democratic party
+ITA,2026-09-17,1,0.15,10363.883,Reggio di Calabria By-Election Winner | Will Fabio Roscioli win the next Reggio di Calabria by-election?
+GBR,2026-07-01,1,0.17,10305.09,Who will be in the Burnham cabinet? | Will Jess Phillips be in the Burnham cabinet?
+GBR,2026-07-02,1,0.155,10305.09,Who will be in the Burnham cabinet? | Will Jess Phillips be in the Burnham cabinet?
+FRA,2026-08-28,1,0.24,10180.95,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+FRA,2026-09-07,1,0.17,10180.95,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+FRA,2026-10-01,1,0.3,10180.95,French Presidential Election: who will announce a run in 2026? | Will François Hollande announce their candida
+SWE,2026-10-27,1,0.352,10000.193,Next Regional Board Chair of Jämtland Härjedalen? | Will Bengt Bergqvist be the next Regional Board Chair of R
+GBR,2026-08-11,1,0.315,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+GBR,2026-08-12,1,0.315,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+GBR,2026-08-16,1,0.2,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+GBR,2026-08-19,1,0.25,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+GBR,2026-08-22,1,0.37,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+GBR,2026-08-29,1,0.365,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+GBR,2026-09-01,1,0.36,9921.71,How many UK parliamentary by-elections? | Will the total number of UK parliamentary by-elections with polling 
+SWE,2026-08-22,1,0.305,9791.764,Next Regional Board Chair of Kronoberg? | Will Henrietta Modig Serrate be the next Regional Board Chair of Reg
+FRA,2026-11-06,1,0.15,9768.333,2027 French Presidential Election: who will be on the ballot? | Will Fabien Roussel be on the ballot for the 2
+DNK,2026-03-20,1,0.275,9707.99,Which parties will be part of the next Government of Denmark? | Will Union Party be part of the next Governmen
+DNK,2026-04-24,1,0.167,9707.99,Which parties will be part of the next Government of Denmark? | Will Union Party be part of the next Governmen
+SWE,2026-10-25,1,0.359,9568.087,Next Regional Board Chair of Jämtland Härjedalen? | Will Robert Hamberg be the next Regional Board Chair of Re
+SWE,2026-11-03,1,0.177,9568.087,Next Regional Board Chair of Jämtland Härjedalen? | Will Robert Hamberg be the next Regional Board Chair of Re
+DEU,2026-08-26,1,0.17,9402.99,Berlin State Election: 4th Place | Will Die Linke finish 4th in the 2026 Berlin state election? Die Linke
+FRA,2026-09-20,1,0.21,9392.134,National Rally Group Seat Count after French Senate Election? | Will the National Rally group hold 13 or more 
+DEU,2026-08-16,1,0.16,9318.21,2026 Governing Mayor of Berlin | Will Stefan Evers win the election for Governing Mayor of Berlin by the Berli
+DEU,2026-08-19,1,0.22,9318.21,2026 Governing Mayor of Berlin | Will Stefan Evers win the election for Governing Mayor of Berlin by the Berli
+FRA,2026-05-15,1,0.165,9304.062,2027 French Presidential Election: who will be on the ballot? | Will Olivier Faure be on the ballot for the 20
+FRA,2026-07-07,1,0.15,8964.982,Will Gérard Larcher be reelected as President of the French Senate? | Will Gérard Larcher be reelected as Pres
+LVA,2026-05-27,1,0.182,8667.44,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+LVA,2026-08-19,1,0.185,8667.44,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+LVA,2026-08-20,1,0.175,8667.44,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+LVA,2026-09-01,1,0.235,8667.44,Latvia Parliament elections | Will United List win the 2026 Latvia parliamentary elections? United List
+FRA,2026-10-10,1,0.155,8654.179,French Socialist Primary: First Round 2nd Place | Will Ségolène Royal finish second in the first round of the 
+ESP,2026-10-10,1,0.25,8504.21,Spanish general election party vote share | Will Vox receive at least 15% of the popular vote in the 2026 Span
+SWE,2026-06-01,1,0.257,8350.303,Sweden Parliamentary Election: 2nd Place | Will the Left Party (V) win the second most seats in the 2026 Swedi
+FRA,2026-05-31,1,0.245,8319.216,French Presidential Election: who will announce a run in 2026? | Will Sébastien Lecornu announce their candida
+FRA,2026-06-01,1,0.235,8319.216,French Presidential Election: who will announce a run in 2026? | Will Sébastien Lecornu announce their candida
+FRA,2026-06-05,1,0.235,8319.216,French Presidential Election: who will announce a run in 2026? | Will Sébastien Lecornu announce their candida
+GBR,2026-09-18,1,0.4,7851.73,Wales snap election | Will it be reported by any of the Source Agencies that an extraordinary general election
+FRA,2026-08-22,1,0.302,7845.084,Les Républicains Seat Count after French Senate Election? | Will Les Républicains hold 125-128 French Senate s
+DEU,2026-10-05,1,0.265,7774.308,IEA asks Germany to release oil stocks by...? | Will the IEA ask Germany to release oil stocks by December 31?
+DEU,2026-10-09,1,0.15,7774.308,IEA asks Germany to release oil stocks by...? | Will the IEA ask Germany to release oil stocks by December 31?
+DEU,2026-11-28,1,0.18,7774.308,IEA asks Germany to release oil stocks by...? | Will the IEA ask Germany to release oil stocks by December 31?
+DEU,2026-10-06,1,0.16,7687.34,AfD in a German state government | Will it be reported by any of the Source Agencies that the Alternative fuer
+DNK,2026-03-19,1,0.175,7659.272,Which parties will be part of the next Government of Denmark? | Will Denmark Democrats be part of the next Gov
+FRA,2026-06-28,1,0.262,7548.401,Next French Presidential Election: who will advance to the 2nd round? | Will Manuel Bompard advance to the sec
+GBR,2026-04-17,1,0.285,7532.471,2026 United Kingdom Local Elections: Liberal Democrats wins ___ seats? | Will the Liberal Democrats win at lea
+FRA,2026-05-19,1,0.15,7468.792,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+FRA,2026-07-13,1,0.155,7468.792,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+FRA,2026-08-14,1,0.165,7468.792,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+FRA,2026-10-21,1,0.16,7468.792,French Presidential Election: who will announce a run in 2026? | Will Dominique de Villepin announce their can
+GBR,2026-10-05,1,0.24,7332.0,British Columbia Premier after the election? | Will David Eby become Premier of British Columbia following the
+GBR,2026-07-19,1,0.19,7233.361,Who will be in the Burnham cabinet? | Will Alan Campbell be in the Burnham cabinet?
+CZE,2025-09-15,1,0.185,7125.166,STAČILO % of vote in Czech Election? | Will STAČILO! get between 5% and 8% of the vote in the Czech election?
+ESP,2026-11-12,1,0.22,7026.888,Spain General Election: Toledo 2nd Place | Will PSOE win the second-most seats in Toledo in the 2026 Spanish g
+ESP,2026-11-23,1,0.175,7026.888,Spain General Election: Toledo 2nd Place | Will PSOE win the second-most seats in Toledo in the 2026 Spanish g
+ESP,2026-10-22,1,0.17,7023.85,"Spain General Election Voter Turnout | Will at least 25,500,000 ballots be cast in Spain’s November 29, 2026 g"
+SWE,2026-11-14,1,0.46,7003.44,Who will be in the next Swedish government? | Will Sweden Democrats be a part of the next government in Sweden
+FRA,2026-08-29,1,0.185,6877.138,French Senate Election: 2nd Most Seats? | Will SER have the second-most seats after the French Senate Election
+FRA,2026-08-30,1,0.165,6877.138,French Senate Election: 2nd Most Seats? | Will SER have the second-most seats after the French Senate Election
+FRA,2026-09-02,1,0.165,6877.138,French Senate Election: 2nd Most Seats? | Will SER have the second-most seats after the French Senate Election
+SWE,2026-11-26,1,0.28,6716.95,Who will be in the next Swedish government? | Will Christian Democrats be a part of the next government in Swe
+ESP,2026-11-27,1,0.164,6624.659,Spain General Election: Junts # of seats? | Will Junts win fewer than 4 seats in the 2026 Spanish general elec
+GBR,2026-10-04,1,0.16,6605.41,British Columbia general election: 3rd place | Will BC Greens finish 3rd in the 2026 British Columbia general 
+GBR,2026-10-28,1,0.425,6605.41,British Columbia general election: 3rd place | Will BC Greens finish 3rd in the 2026 British Columbia general 
+GBR,2026-11-03,1,0.43,6605.41,British Columbia general election: 3rd place | Will BC Greens finish 3rd in the 2026 British Columbia general 
+GBR,2026-07-30,1,0.269,6431.288,"Clacton by-election: Turnout | Will the number of votes cast in the 2026 Clacton by-election be between 40,000"
+POL,2026-11-07,1,0.17,6399.814,Święczkowski reinstated as Constitutional Tribunal President by...? | Święczkowski reinstated as Constitutiona
+FRA,2026-01-01,1,0.22,6326.67,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+FRA,2026-01-14,1,0.22,6326.67,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+FRA,2026-01-23,1,0.22,6326.67,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+FRA,2026-01-29,1,0.215,6326.67,"French Snap Election | Will France announce a snap election before Jan 2, 2027? Before Jan 2, 2027"
+ROU,2026-08-06,1,0.15,6323.533,Next Romania PM appointed by…? | Will the next Prime Minister of Romania be appointed by September 30?
+FRA,2026-07-05,1,0.3,6315.528,French Presidential Election: who will announce a run in 2026? | Will Bernard Cazeneuve announce their candida
+FRA,2026-07-09,1,0.2,6315.528,French Presidential Election: who will announce a run in 2026? | Will Bernard Cazeneuve announce their candida
+FRA,2026-10-08,1,0.235,6315.528,French Presidential Election: who will announce a run in 2026? | Will Bernard Cazeneuve announce their candida
+ROU,2026-05-20,1,0.415,6312.97,Who will be the next Romanian PM? | Will Eugen Tomac be the next Prime Minister of Romania? Eugen Tomac
+FRA,2026-10-30,1,0.15,6301.047,"2027 French Presidential Election: Attal vs Philippe | Will Édouard Philippe, but not Gabriel Attal, be on the"
+FRA,2026-11-16,1,0.175,6301.047,"2027 French Presidential Election: Attal vs Philippe | Will Édouard Philippe, but not Gabriel Attal, be on the"
+DNK,2026-03-16,1,0.165,6284.57,Which parties will be part of the next Government of Denmark? | Will the Social Democrats be part of the next 
+DNK,2026-03-29,1,0.282,6284.57,Which parties will be part of the next Government of Denmark? | Will the Social Democrats be part of the next 
+GBR,2026-08-27,1,0.175,6260.48,Which wealth taxes will the UK announce? | Will the United Kingdom agree to or announce an increase in any mai
+GBR,2026-09-20,1,0.29,6260.48,Which wealth taxes will the UK announce? | Will the United Kingdom agree to or announce an increase in any mai
+GBR,2026-09-21,1,0.3,6260.48,Which wealth taxes will the UK announce? | Will the United Kingdom agree to or announce an increase in any mai
+GBR,2026-09-26,1,0.29,6260.48,Which wealth taxes will the UK announce? | Will the United Kingdom agree to or announce an increase in any mai
+GBR,2026-10-20,1,0.155,6260.48,Which wealth taxes will the UK announce? | Will the United Kingdom agree to or announce an increase in any mai
+ITA,2026-08-01,1,0.43,6044.318,Meloni out as Prime Minister of Italy by...? | Meloni out as Prime Minister of Italy by September 30?
+DNK,2026-04-29,1,0.414,5999.513,Which parties will be part of the next Government of Denmark? | Will Danish People’s Party be part of the next
+DNK,2026-04-30,1,0.28,5999.513,Which parties will be part of the next Government of Denmark? | Will Danish People’s Party be part of the next
+FRA,2026-05-08,1,0.19,5816.499,French Presidential Election: who will announce a run in 2026? | Will Élisabeth Borne announce their candidacy
+FRA,2026-05-18,1,0.195,5816.499,French Presidential Election: who will announce a run in 2026? | Will Élisabeth Borne announce their candidacy
+GBR,2026-11-27,1,0.196,5708.55,Who will be the first to leave the Burnham Cabinet? | Will Angela Eagle be the first to leave the Burnham cabi
+SWE,2026-10-30,1,0.204,5666.724,Next Regional Board Chair of Värmland? | Will Sara Gunnarsson be the next Regional Board Chair of Region Värml
+SWE,2026-10-31,1,0.214,5666.724,Next Regional Board Chair of Värmland? | Will Sara Gunnarsson be the next Regional Board Chair of Region Värml
+ESP,2026-11-26,1,0.175,5600.09,Spain General Election: EH Bildu # of seats? | Will EH Bildu win exactly 8 seats in the 2026 Spanish general e
+SVN,2026-04-15,1,0.361,5567.639,Which parties will be part of the next Government of Slovenia? | Will Our Country (ND) be part of the next Gov
+FRA,2026-09-14,1,0.245,5488.98,Who will appear on the French presidential ballot? | Will Éric Zemmour appear on the official candidate list f
+DEU,2026-09-16,1,0.18,5350.19,Next Minister-President of Saxony-Anhalt | Will Sven Schulze win the Saxony-Anhalt Minister-President election
+GBR,2026-10-23,1,0.255,5332.82,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+GBR,2026-11-17,1,0.225,5332.82,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+IRL,2026-10-23,1,0.255,5332.82,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+IRL,2026-10-26,1,0.27,5332.82,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+IRL,2026-11-17,1,0.225,5332.82,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+IRL,2026-11-19,1,0.225,5332.82,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+GBR,2026-09-16,1,0.365,5243.687,Holborn and St Pancras By-Election: Vote Share Margin of Victory | Will the Labour candidate win the Holborn a
+FRA,2026-08-24,1,0.18,5222.363,SER Seat Count after French Senate Election? | Will SER hold 62-64 French Senate seats after the 2026 election
+ITA,2026-05-23,1,0.268,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-05-25,1,0.274,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-08-28,1,0.335,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-09-25,1,0.164,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-09-26,1,0.154,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-11-14,1,0.288,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-11-16,1,0.155,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+ITA,2026-11-25,1,0.464,5034.52,Italy chamber of deputies | Who will win the next Italian Chamber of Deputies election? Democratic Party
+IRL,2026-10-08,1,0.225,5016.0,Next UK by-election announced? | Will it be reported by Clerk of the Crown in Chancery and the Clerk of the Cr
+FRA,2026-09-23,1,0.255,5008.85,Union Centriste Seat Count after French Senate Election? | Will Union Centriste hold 59-61 French Senate seats

@@ -103,7 +103,7 @@ def fit_cell(d, fe, xcol, extra=(), ctrl=None):
     return d, X, inv, sdx, sdy
 
 
-def one_cell(args):
+def one_cell(args, p_only=False):
     o, fam, x, d = args                                    # d: iso3, time_key, year, value, x, x_lead, ctrl, years_between
     fe = "time" if fam == "election" else "country+time"; extra = ("years_between",) if fam == "election" else ()
     f = fit_cell(d, fe, "x", extra)
@@ -111,6 +111,8 @@ def one_cell(args):
         return None
     dd, X, inv, sdx, sdy = f
     y = dd.value.to_numpy(float); r = wild(X, y, inv, [0])[0]
+    if p_only:
+        return r["p"]
     row = {"outcome": o, "family": fam, "input": x, "n": len(dd), "countries": int(dd.iso3.nunique()), "sd_x": sdx, "sd_y": sdy,
            "beta_sd": r["coef"], "lo_sd": r["lo"], "hi_sd": r["hi"], "p": r["p"], "beta_nat": r["coef"] / sdx, "lo_nat": r["lo"] / sdx, "hi_nat": r["hi"] / sdx, "std_beta": r["coef"] / sdy}
     row["loo_share"] = loo_share(dd, fe, extra, sdx, np.sign(r["coef"]))
