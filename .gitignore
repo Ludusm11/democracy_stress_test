@@ -16,3 +16,8 @@ data/raw/evs_wvs_joint_2017_2022_v5/EVS_WVS_Joint_Csv_v5_0.csv
 
 # GESIS Eurobarometer respondent files: terms of use bar redistribution, and some exceed GitHub's 100 MB limit
 /data/new/
+
+# Local files and tool setup
+.DS_Store
+.claude/
+.impeccable/

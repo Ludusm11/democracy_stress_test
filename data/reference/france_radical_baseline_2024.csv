@@ -1,0 +1,4 @@
+version,radical_vote_pct,parties_included,note
+lower_bound_strict,35.3,"RN 29.26; UXD 3.96; Reconquete 0.75; AED 0.19; AEG 1.14","PPEG first round 30 June 2024, parties in data/reference/radical_parties.csv without a DISPUTED or PARTIAL note. Lower bound: radical parties inside the NFP alliance are not counted."
+with_disputed_LR,41.9,"lower bound + LR 6.57","PopuList 4.0 codes LR far right; disputed within the team"
+upper_bound_with_all_NFP,63.5,"lower bound + whole NFP alliance 28.21","Upper bound only: NFP includes PS and Ecologists, who are not radical. The true share lies between the lower bound and this."

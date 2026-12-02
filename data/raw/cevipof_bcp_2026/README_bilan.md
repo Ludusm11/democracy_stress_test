@@ -1,0 +1,3 @@
+# CEVIPOF, 15-year review of the Barometer of Political Trust
+
+`cevipof_bilan_15ans_2009_2024.pdf`: "Bilan 15 ans" of the CEVIPOF Baromètre de la confiance politique, downloaded 25 November 2026 from `https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/Bilan%2015ans%20Baro_FC_BD.pdf` (2.1 MB, 12 pages, images only: no extractable text). It gives 2009 (or 2010) and 2024 values only, not a series. The values read from pages 3 and 5 are in `data/processed/cevipof_trust_france_published.csv`. The per-wave PDFs (waves 1-17) on the CEVIPOF site would give the full series but each holds only the wave-to-wave comparison.

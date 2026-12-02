@@ -90,12 +90,3 @@ Annual growth, unemployment, inflation and public-debt figures. Useful for
 describing the 2008 financial crisis and other background conditions. These
 country figures alone do not show what caused a change in trust or voting.
 Source: https://ec.europa.eu/eurostat/
-
-UNUSED DOWNLOADS (shocks/)
-
-World Bank GDP growth, EM-DAT disaster deaths and UCDP organized violence were
-downloaded for a shock timeline that is not part of the current website or
-pipeline (src/build_shocks.py is not run). They are kept for later work.
-Sources: https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG
-https://ourworldindata.org/grapher/natural-disasters-deaths
-https://ucdp.uu.se/downloads/
