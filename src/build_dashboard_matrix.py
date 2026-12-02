@@ -1,4 +1,4 @@
-"""Build archive/dashboard_matrix_latest/data.js for the "what moves democracy" dashboard from outputs/model/matrix.csv.
+"""Build dashboard_matrix_latest/data.js for the "what moves democracy" dashboard from outputs/model/matrix.csv.
 
 Reads the matrix (input x outcome cells with grades), the outcome metadata and France's latest value for each outcome (a baseline for context).
 Run: PYTHONPATH=src .venv/bin/python src/build_dashboard_matrix.py
@@ -40,5 +40,5 @@ cal = pd.read_csv(OUT / "matrix_calibration.csv"); weak_fdr = float(cal[cal.p_th
 D = {"meta": {"built": "2026-11-27", "families": FAMILY, "cells": len(cells), "tests": int(len(R)), "fdr": 0.10, "draws": 999, "perms": 60, "n_cal": int(R.grade.isin(["robust", "probable"]).sum()), "n_len": int(R.grade_len.isin(["robust", "probable"]).sum()), "weak_fdr": round(weak_fdr, 2),
               "years": [int(inp.year.min()), int(inp.year.max())], "countries": 26, "held_out": "France"},
      "inputs": inputs, "outcomes": outcomes, "cells": cells}
-(ROOT / "archive/dashboard_matrix_latest/data.js").write_text("// Built by src/build_dashboard_matrix.py from outputs/model/matrix.csv. Do not edit by hand.\nwindow.MATRIX = " + json.dumps(D, separators=(",", ":")) + ";\n", encoding="utf8")
+(ROOT / "dashboard_matrix_latest/data.js").write_text("// Built by src/build_dashboard_matrix.py from outputs/model/matrix.csv. Do not edit by hand.\nwindow.MATRIX = " + json.dumps(D, separators=(",", ":")) + ";\n", encoding="utf8")
 print(len(cells), "cells,", len(outcomes), "outcomes,", len(inputs), "inputs")

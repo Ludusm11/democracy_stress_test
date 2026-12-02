@@ -20,7 +20,7 @@ The shared survey panel is built from GESIS Eurobarometer respondent files by [`
 
 ### Rebuild the current S2 and evidence files
 
-With the source tables above in place, run these from the repository root using the [project’s Python environment](../README.md#rebuild-the-analysis).
+With the source tables above in place, run these from the repository root using the [project’s Python environment](../README.md#set-up).
 
 ```bash
 .venv/bin/python src/build_s2_gdp_dashboard.py
