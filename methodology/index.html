@@ -75,12 +75,12 @@ p{margin:0 0 10px;max-width:68ch}
     <p class="sub">How we estimate changes after a shock</p>
 
     <h3>1. Find past shocks and measure their severity</h3>
-    <p class="def"><b>Government collapse:</b> We use PPEG cabinet records and our case reviews to count days without a full government, earlier falls in the previous 24 months and whether an early election followed. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/notebooks/Shock_1_gov_collapse.ipynb">Shock rule</a></p>
-    <p class="def"><b>Energy-price shock:</b> Eurostat’s energy price index (HICP) shows how much and how long prices rose. We flag periods above 15.6% year on year, the top 10% of EU months. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/docs/E_decisions.md">Shock rule</a></p>
-    <p class="def"><b>Financial crisis:</b> We use Eurostat unemployment and real GDP to compare the worst readings in 2008–2014 with their 2007 levels. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_s2_gdp_dashboard.py#L33-L43">Severity rule</a></p>
+    <p class="def"><b>Government collapse:</b> We use PPEG cabinet records and our case reviews to count days without a full government, earlier falls in the previous 24 months and whether an early election followed. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/notebooks/Shock_1_gov_collapse.ipynb">Shock rule</a></p>
+    <p class="def"><b>Energy-price shock:</b> Eurostat’s energy price index (HICP) shows how much and how long prices rose. We flag periods above 15.6% year on year, the top 10% of EU months. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/docs/E_decisions.md">Shock rule</a></p>
+    <p class="def"><b>Financial crisis:</b> We use Eurostat unemployment and real GDP to compare the worst readings in 2008–2014 with their 2007 levels. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_s2_gdp_dashboard.py#L33-L43">Severity rule</a></p>
 
     <h3>2. Measure what changed</h3>
-    <p>We use weighted Standard Eurobarometer surveys from GESIS to measure trust in government, parliament and parties, and satisfaction with democracy. For each follow-up <var>h</var>, we subtract the pre-shock survey level, or baseline, and report the change in percentage points. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_eb_panel.py">Survey panel</a></p>
+    <p>We use weighted Standard Eurobarometer surveys from GESIS to measure trust in government, parliament and parties, and satisfaction with democracy. For each follow-up <var>h</var>, we subtract the pre-shock survey level, or baseline, and report the change in percentage points. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_eb_panel.py">Survey panel</a></p>
     <div class="eq" role="math" aria-label="Delta y sub i h equals y sub i h minus y sub i before">
       <span class="m">Δ<var>y</var><sub>i,h</sub><span class="op">=</span><var>y</var><sub>i,h</sub><span class="op">−</span><var>y</var><sub>i, <span class="up">before</span></sub></span>
       <small>Changes within ±4.4 points may be survey noise.</small>
@@ -93,7 +93,7 @@ p{margin:0 0 10px;max-width:68ch}
       <span class="m">Δ<var>ŷ</var><sub>i,h</sub><span class="op">=</span>α<sub>h</sub><span class="op">+</span><span class="sig">∑</span><sub>j</sub> β<sub>j,h</sub><var>x</var><sub>ij</sub></span>
       <small>Simplified: plus country, wave and economic controls.</small>
     </div>
-    <p>We choose the weights by ordinary least squares, which makes the sum of squared gaps between the observed and fitted changes as small as possible. For gov collapse and energy shocks, we compare survey waves with and without a shock. For the financial crisis, we compare how hard different countries were hit during the same crisis. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/scenario_dashboard/README.md#scenario-calculations">Model details</a></p>
+    <p>We choose the weights by ordinary least squares, which makes the sum of squared gaps between the observed and fitted changes as small as possible. For gov collapse and energy shocks, we compare survey waves with and without a shock. For the financial crisis, we compare how hard different countries were hit during the same crisis. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/scenario_dashboard/README.md#scenario-calculations">Model details</a></p>
 
     <h3>4. Read the result for France</h3>
     <p>Move the sliders to set the size of the shock. We compare the fitted change at those settings with the fitted change at the reference setting, which represents no shock or zero crisis severity.</p>
@@ -105,27 +105,27 @@ p{margin:0 0 10px;max-width:68ch}
     <h2 id="wmd">What moves democracy?</h2>
     <p class="sub">How we build the evidence map</p>
     <p style="margin-top:14px">Each dot shows how a condition and a democratic outcome moved together. We make 517 comparisons in 26 EU countries (2000–2026), leaving France out of fitting.</p>
-    <p class="def"><b>Inputs (15):</b> We use Eurostat for jobs, prices, GDP, housing, government finances, inequality, poverty and asylum, and our PPEG-based review for government falls. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_annual_inputs.py">Input data</a></p>
-    <p class="def"><b>Outcomes (35):</b> We use Eurobarometer (GESIS) and European Social Survey rounds 1–11 for trust and attitudes, V-Dem v16 for democracy indices, ParlGov and PPEG for elections, and The PopuList 4.0 for party labels. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_outcome_panels.py">Outcome data</a></p>
+    <p class="def"><b>Inputs (15):</b> We use Eurostat for jobs, prices, GDP, housing, government finances, inequality, poverty and asylum, and our PPEG-based review for government falls. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_annual_inputs.py">Input data</a></p>
+    <p class="def"><b>Outcomes (35):</b> We use Eurobarometer (GESIS) and European Social Survey rounds 1–11 for trust and attitudes, V-Dem v16 for democracy indices, ParlGov and PPEG for elections, and The PopuList 4.0 for party labels. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_outcome_panels.py">Outcome data</a></p>
 
     <h3>1. Estimate the size of each link</h3>
     <p>For surveys and democracy scores, <var>ŷ</var> is the fitted outcome in country <var>c</var> and period <var>t</var>. The country term α captures lasting differences, and the period term λ captures changes shared across countries.</p>
     <div class="eq" role="math" aria-label="y hat sub c t equals alpha sub c plus lambda sub t plus beta times x sub c t over s sub x">
       <span class="m"><var>ŷ</var><sub>ct</sub><span class="op">=</span>α<sub>c</sub><span class="op">+</span>λ<sub>t</sub><span class="op">+</span>β(<var>x</var><sub>ct</sub> / <var>s</var><sub>x</sub>)</span>
     </div>
-    <p>β is the estimated change for one typical swing of the input <var>x</var>. That swing, <var>s</var><sub>x</sub>, is one standard deviation after adjustment. For elections, we model changes in both input and outcome and account for the period and years between elections. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_matrix.py#L92-L111">Model code</a></p>
+    <p>β is the estimated change for one typical swing of the input <var>x</var>. That swing, <var>s</var><sub>x</sub>, is one standard deviation after adjustment. For elections, we model changes in both input and outcome and account for the period and years between elections. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_matrix.py#L92-L111">Model code</a></p>
 
     <h3>2. Calculate the uncertainty range</h3>
-    <p>We rerun the model 999 times, each time randomly flipping the sign of each country’s unexplained variation. The 90% range comes from their spread. If it includes zero, the direction is unclear. S1 and E do the same; S2 resamples countries 4,000 times. <a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_matrix.py#L48-L65">Range code</a></p>
+    <p>We rerun the model 999 times, each time randomly flipping the sign of each country’s unexplained variation. The 90% range comes from their spread. If it includes zero, the direction is unclear. S1 and E do the same; S2 resamples countries 4,000 times. <a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/build_matrix.py#L48-L65">Range code</a></p>
 
     <h3>3. Check how often results look clear by chance</h3>
     <p>We shuffle countries’ input histories 60 times to see how many links the model flags by chance. We count the results that pass the same p-value cutoff in the shuffled runs and in the real data.</p>
     <div class="eq" role="math" aria-label="Estimated chance share equals average count passing in shuffled runs divided by count passing in real data">
       <span class="m words">Estimated chance share<span class="op">=</span><span class="frac"><span>average count passing in shuffled runs</span><span>count passing in real data</span></span></span>
     </div>
-    <p>We cap the ratio at 100%. A dot’s <var>q</var> is the lowest share across cutoffs at or above its p-value. “Strict” measurement uses <var>q</var> ≤ 10%. “Lenient” measurement uses <a class="src" href="https://en.wikipedia.org/wiki/False_discovery_rate#Benjamini%E2%80%93Hochberg_procedure">Benjamini–Hochberg</a>.</p>
+    <p>We cap the ratio at 100%. A dot’s <var>q</var> is the lowest share across cutoffs at or above its p-value. “Strict” measurement uses <var>q</var> ≤ 10%. “Lenient” measurement uses <a class="src" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/False_discovery_rate#Benjamini%E2%80%93Hochberg_procedure">Benjamini–Hochberg</a>.</p>
 
-    <h3><a class="src" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/calibrate_matrix.py#L22-L37">How we grade the evidence</a></h3>
+    <h3><a class="src" target="_blank" rel="noopener" href="https://github.com/Ludusm11/democracy_stress_test/blob/main/src/calibrate_matrix.py#L22-L37">How we grade the evidence</a></h3>
     <table class="grades">
       <thead><tr><th scope="col">Grade</th><th scope="col">What it means</th></tr></thead>
       <tbody>
