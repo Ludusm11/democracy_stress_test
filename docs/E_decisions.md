@@ -1,6 +1,6 @@
 # Energy-price shock (E): decisions and open points
 
-Notebook: `notebooks/Shock_E_energy_price.ipynb`. Outputs: `outputs/model/e_*.csv`. Dashboard build: `src/build_dashboard_data.py`.
+Notebook: `notebooks/Shock_E_energy_price.ipynb`. Outputs: `outputs/model/e_*.csv`. Dashboard data: `scenario_dashboard/data.js`, a saved build (the script that wrote it, `src/build_dashboard_data.py`, was removed in commit 7d51f8e and is in the git history).
 
 ## Decisions, and why
 
