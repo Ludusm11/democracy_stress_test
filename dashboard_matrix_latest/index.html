@@ -95,35 +95,41 @@ h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
 .ov td{padding:0;text-align:center;height:36px}
 .ov td.rn{text-align:left;padding:0 14px;font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--card);border-right:1px solid var(--line);cursor:pointer}
 .ov tr:hover td,.ov tr:hover td.rn{background:var(--soft)}
+.ov-mobile-only{display:none}
 .dot{display:inline-block;border-radius:50%;cursor:pointer;vertical-align:middle;background:var(--col);transition:transform .2s var(--ease)}.dot:hover{transform:scale(1.35)}
 .dot.w{--col:var(--red)}.dot.g{--col:var(--green)}
 .dot.lik{background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(255,255,255,.5) 3px 5px)}
 .dot.weak{background:transparent;border:2px dashed var(--col)}
-.ov-mobile{display:none}
-.ov-mobile label{display:block;margin-bottom:6px;color:var(--ink2);font-weight:600}
-.ov-mobile select{min-height:44px}
-.ov-list{list-style:none;padding:0;margin:0}
-.ov-list li+li{border-top:1px solid var(--line)}
-.ov-result{
-  display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;
-  width:100%;min-height:54px;padding:8px 4px;border:0;border-radius:8px;
-  background:none;color:var(--ink);font:inherit;text-align:left;
-}
-button.ov-result{cursor:pointer}
-button.ov-result:hover{background:var(--soft)}
-.ov-mark{display:grid;place-items:center;color:var(--mute)}
-.ov-mark .dot{transform:none}
-.ov-name{display:block;font-weight:600;line-height:1.3}
-.ov-grade{display:block;margin-top:3px;color:var(--ink2);font-size:13px}
-.ov-arrow{color:var(--mute);font-size:20px;line-height:1}
 details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px}
 summary{cursor:pointer;padding:16px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mute);transition:transform .2s}details[open] summary::after{content:"−"}
 .dbody{padding:0 22px 20px;font-size:14px;color:var(--ink2)}.dbody h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 0 6px}
 .dbody ul{margin:0;padding-left:20px}.dbody li{margin-bottom:6px}
 @media (max-width:760px){.sticky{position:static}.two{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 14px 48px}.card{padding:16px}h1{font-size:24px}
-  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .track{grid-column:1/-1;order:3}.row .v{order:2}.chk{margin-left:0;width:100%}
-  .icon{flex-shrink:0}.ov-desktop{display:none}.ov-mobile{display:block}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .track{grid-column:1/-1;order:3}.row .v{order:2}.chk{margin-left:0;width:100%}}
+@media (max-width:760px){
+  .ov-desktop-only{display:none}
+  .ov-mobile-only{display:inline}
+  .ov{overscroll-behavior-inline:contain}
+  .ov table{width:max-content}
+  .ov :is(thead th:first-child,td.rn){
+    --input-column-width:clamp(104px,26vw,124px);
+    position:sticky;left:0;z-index:1;background:var(--card);
+    width:var(--input-column-width);min-width:var(--input-column-width);max-width:var(--input-column-width);
+  }
+  .ov td.rn{padding:3px 6px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:break-word}
+  .ov th.fam{padding:5px 4px;font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+  .ov th.c{height:auto;min-width:32px;max-width:32px;padding:4px 0 7px}
+  .ov th.c div{
+    width:auto;margin:0 auto;font-size:11px;line-height:1.2;
+    writing-mode:vertical-rl;transform:rotate(180deg);transform-origin:center;
+  }
+  .ov .dot{position:relative}
+  .ov .dot:hover{transform:none}
+  .ov .dot::after{
+    content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;
+    transform:translate(-50%,-50%);
+  }
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -167,21 +173,14 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";color:va
       <div class="legend"><span><i style="background:var(--red)"></i>worse for democracy</span><span><i style="background:var(--green)"></i>better</span><span>Line with ends: likely range</span><span>Striped: likely · Dashed: weak sign, mostly luck</span></div>
       <div id="nonebox"></div>
     </section>
-    <section class="card" id="detail" tabindex="-1" style="margin-top:16px"></section>
+    <section class="card" id="detail" style="margin-top:16px"></section>
   </div>
 
   <div id="view-ov" class="view" hidden>
     <section class="card">
-      <div class="ov-desktop">
-        <p class="cap" style="margin:0 0 12px;font-size:14px">One dot per input and outcome. Bigger dot, stronger effect. Click a dot to open it. Empty: no clear effect.</p>
-        <div class="ov" id="ov"></div>
-        <div class="legend"><span><i style="background:var(--red);border-radius:50%;width:11px"></i>worse</span><span><i style="background:var(--green);border-radius:50%;width:11px"></i>better</span><span>Solid: solid evidence · striped: likely · dashed ring: weak sign</span></div>
-      </div>
-      <div class="ov-mobile">
-        <label for="ov-input">Input to explore</label>
-        <select id="ov-input"></select>
-        <div id="ov-results"></div>
-      </div>
+      <p class="cap" style="margin:0 0 12px;font-size:14px"><span class="ov-desktop-only">One dot per input and outcome. Bigger dot, stronger effect. Click a dot to open it. Empty: no clear effect.</span><span class="ov-mobile-only">Bigger dots show stronger effects. Swipe for more outcomes and tap a dot for details. Empty cells show no clear effect.</span></p>
+      <div class="ov" id="ov"></div>
+      <div class="legend"><span><i style="background:var(--red);border-radius:50%;width:11px"></i>worse</span><span><i style="background:var(--green);border-radius:50%;width:11px"></i>better</span><span>Solid: solid evidence · striped: likely · dashed ring: weak sign</span></div>
     </section>
   </div>
 
@@ -354,64 +353,18 @@ function detail(info){
 }
 
 /* ---------- overview ---------- */
-function overviewDot(c,attributes=''){
-  if(!c||c.g==='n')return '';
-  const d=dirOf(c),size=c.g==='s'?10:Math.round(10+Math.min(1,Math.abs(c.s)/0.5)*16);
-  const style=c.g==='p'?' lik':c.g==='s'?' weak':'';
-  return `<span class="dot ${d}${style}" style="width:${size}px;height:${size}px" ${attributes}></span>`;
-}
-function openOverviewOutcome(input,outcome){
-  state.i=input;state.o=outcome;state.x=1;state.tab='out';render();
-}
-function overviewResults(outcomes){
-  const input=$('ov-input').value;
-  const groups=Object.entries(FAMS).map(([family,label])=>{
-    const results=outcomes.filter(o=>o.family===family);
-    if(!results.length)return '';
-    const rows=results.map(o=>{
-      const c=CELL[input+'|'+o.id];
-      let grade=c?BADGE[c.g][0]:'No estimate';
-      if(c&&c.g!=='n'){
-        const direction=dirOf(c)==='w'?'worse':'better';
-        grade+=` · ${fmt(c.b)} ${U(o)} · ${direction}`;
-      }
-      const content=`<span class="ov-mark" aria-hidden="true">${overviewDot(c)||'–'}</span>
-        <span><span class="ov-name">${esc(clean(o.label))}</span><span class="ov-grade">${grade}</span></span>`;
-      return c
-        ? `<li><button type="button" class="ov-result" data-o="${o.id}">${content}<span class="ov-arrow" aria-hidden="true">›</span></button></li>`
-        : `<li><div class="ov-result">${content}</div></li>`;
-    }).join('');
-    return `<h2>${esc(label)}</h2><ul class="ov-list">${rows}</ul>`;
-  });
-  $('ov-results').innerHTML=groups.join('');
-}
-$('ov-input').onchange=()=>overviewResults(visible());
-$('ov-results').onclick=event=>{
-  const button=event.target.closest('button[data-o]');
-  if(!button)return;
-  openOverviewOutcome($('ov-input').value,button.dataset.o);
-  $('detail').focus({preventScroll:true});
-  $('detail').scrollIntoView();
-};
 function overview(){
   const V=visible(),fams=Object.keys(FAMS).filter(f=>V.some(o=>o.family===f)),O=fams.flatMap(f=>V.filter(o=>o.family===f));
   const score=i=>O.reduce((s,o)=>{const c=CELL[i.id+'|'+o.id];return s+(isClear(c)?Math.abs(c.s):0);},0),I=D.inputs.slice().sort((a,b)=>score(b)-score(a));
   let h='<table><thead><tr><th></th>'+fams.map(f=>`<th class="fam" colspan="${V.filter(o=>o.family===f).length}">${esc(FAMS[f])}</th>`).join('')+'</tr><tr><th></th>'+O.map(o=>`<th class="c"><div title="${esc(clean(o.label))}">${esc(clean(o.label).replace(/ \(change at the next election\)/,'').slice(0,28))}</div></th>`).join('')+'</tr></thead><tbody>';
-  I.forEach(i=>{h+=`<tr><td class="rn" data-i="${i.id}">${esc(i.label)}</td>`;
-    O.forEach(o=>{
-      const c=CELL[i.id+'|'+o.id];
-      const attributes=c&&c.g!=='n'
-        ? `tabindex="0" data-i="${i.id}" data-o="${o.id}" title="${esc(i.label)} → ${esc(clean(o.label))}: ${BADGE[c.g][0]}"`
-        : '';
-      h+=`<td>${overviewDot(c,attributes)}</td>`;
-    });h+='</tr>';});
+  I.forEach(i=>{h+=`<tr><td class="rn" data-i="${i.id}"><span class="ov-desktop-only">${esc(i.label)}</span><span class="ov-mobile-only">${esc(SHORT[i.id]||i.label)}</span></td>`;
+    O.forEach(o=>{const c=CELL[i.id+'|'+o.id];let cell='';
+      if(c&&c.g!=='n'){const d=dirOf(c),sz=c.g==='s'?10:Math.round(10+Math.min(1,Math.abs(c.s)/0.5)*16),cls=c.g==='p'?' lik':c.g==='s'?' weak':'';
+        cell=`<span class="dot ${d}${cls}" tabindex="0" style="width:${sz}px;height:${sz}px" data-i="${i.id}" data-o="${o.id}" title="${esc(i.label)} → ${esc(clean(o.label))}: ${BADGE[c.g][0]}"></span>`;}
+      h+=`<td>${cell}</td>`;});h+='</tr>';});
   $('ov').innerHTML=h+'</tbody></table>';
-  $('ov').querySelectorAll('.dot').forEach(e=>{e.onclick=()=>{openOverviewOutcome(e.dataset.i,e.dataset.o);window.scrollTo({top:0,behavior:'smooth'});};e.onkeydown=ev=>{if(ev.key==='Enter')e.click();};});
+  $('ov').querySelectorAll('.dot').forEach(e=>{e.onclick=()=>{state.o=e.dataset.o;state.i=e.dataset.i;state.x=1;state.tab='out';render();window.scrollTo({top:0,behavior:'smooth'});};e.onkeydown=ev=>{if(ev.key==='Enter')e.click();};});
   $('ov').querySelectorAll('td.rn').forEach(e=>e.onclick=()=>{state.i=e.dataset.i;state.xn=null;state.tab='inp';render();window.scrollTo({top:0,behavior:'smooth'});});
-  const picker=$('ov-input'),selected=picker.value||state.i||I[0].id;
-  picker.innerHTML=I.map(i=>`<option value="${i.id}">${esc(i.label)}</option>`).join('');
-  picker.value=selected;
-  overviewResults(V);
 }
 
 /* ---------- render ---------- */
